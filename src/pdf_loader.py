@@ -1,18 +1,17 @@
-
 import pymupdf
 
 
 def extract_text_from_pdf(pdf_path):
 
-    document = pymupdf.open(pdf_path)  #Loads the PDF and provides access to its pages.
+    document = pymupdf.open(pdf_path)
 
     extracted_pages = []
 
-    for page_number, page in enumerate(document):   #enumerate() gives us both the page index and the page object.
+    for page_number, page in enumerate(document):
 
-        text = page.get_text("text")   #Extracts the textual content of that page.
+        text = page.get_text("text")
 
-        extracted_pages.append({         #Preserving metadata
+        extracted_pages.append({
             "page": page_number + 1,
             "text": text
         })
