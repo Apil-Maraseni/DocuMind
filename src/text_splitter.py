@@ -1,18 +1,16 @@
 
-import tiktoken
+def chunk_pages(pages, tokenizer, chunk_size=200, overlap=40):
 
-
-def chunk_pages(pages, chunk_size=300, overlap=50):
-
-    tokenizer = tiktoken.get_encoding("cl100k_base")
-
-    # Combine page text while tracking token boundaries
     all_tokens = []
     token_page_mapping = []
 
+    # Tokenize each page using the embedding model's tokenizer
     for page in pages:
 
-        page_tokens = tokenizer.encode(page["text"])
+        page_tokens = tokenizer.encode(
+            page["text"],
+            add_special_tokens=False
+        )
 
         all_tokens.extend(page_tokens)
 
@@ -21,7 +19,6 @@ def chunk_pages(pages, chunk_size=300, overlap=50):
         )
 
     chunks = []
-
     start = 0
 
     while start < len(all_tokens):
@@ -30,13 +27,18 @@ def chunk_pages(pages, chunk_size=300, overlap=50):
 
         chunk_tokens = all_tokens[start:end]
 
-        chunk_text = tokenizer.decode(chunk_tokens)
+        # Convert token IDs back into readable text
+        text = tokenizer.decode(
+            chunk_tokens,
+            skip_special_tokens=True
+        )
 
-        # Identify all source pages represented in this chunk
-        source_pages = sorted(set(token_page_mapping[start:end]))
+        source_pages = sorted(
+            set(token_page_mapping[start:end])
+        )
 
         chunks.append({
-            "text": chunk_text,
+            "text": text,
             "pages": source_pages
         })
 
