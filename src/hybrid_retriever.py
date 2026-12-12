@@ -14,7 +14,8 @@ def hybrid_retrieve(
     embeddings,
     model,
     top_k=5,
-    rrf_k=60
+    rrf_k=60,
+    diagnostics=False
 ):
 
     # 1. Tokenize document chunks
@@ -66,23 +67,51 @@ def hybrid_retrieve(
         cosine_scores
     )[::-1]
 
-    # 5. RRF fusion using top-20 candidates
+    if diagnostics:
+
+        print("\n--- Dense Retrieval: Top 10 ---")
+
+        for rank, index in enumerate(dense_ranking[:10], start=1):
+            print(
+            f"Rank {rank} | Index: {index} | "
+            f"Pages: {chunks[index]['pages']} | "
+            f"Cosine: {cosine_scores[index]:.4f}"
+        )
+
+        print("\n--- BM25 Retrieval: Top 10 ---")
+
+        for rank, index in enumerate(bm25_ranking[:10], start=1):
+            print(
+            f"Rank {rank} | Index: {index} | "
+            f"Pages: {chunks[index]['pages']} | "
+            f"BM25: {bm25_scores[index]:.4f}"
+        )
+
+    
+# 5. Reciprocal Rank Fusion (RRF)
+
     rrf_scores = {}
 
-    dense_candidates = dense_ranking[:20]
-    bm25_candidates = bm25_ranking[:20]
-
-    for rank, index in enumerate(dense_candidates):
+    for rank, index in enumerate(dense_ranking):
         rrf_scores[index] = (
             rrf_scores.get(index, 0)
             + 1 / (rrf_k + rank + 1)
-        )
+    )
 
-    for rank, index in enumerate(bm25_candidates):
+    for rank, index in enumerate(bm25_ranking):
         rrf_scores[index] = (
             rrf_scores.get(index, 0)
             + 1 / (rrf_k + rank + 1)
-        )
+    )
+
+# 6. Final ranking
+
+    ranked_indices = sorted(
+        rrf_scores,
+        key=rrf_scores.get,
+        reverse=True
+)[:top_k]
+
 
     # 6. Final ranking
     ranked_indices = sorted(

@@ -2,7 +2,7 @@
 ground_truth = {
 
     "Which machine learning algorithms were used in the project?": [
-        7, 8, 9, 94, 95, 101, 102
+        7, 8, 101, 102
     ],
 
     "What factors were used for landslide susceptibility mapping?": [
