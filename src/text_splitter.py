@@ -1,50 +1,129 @@
 
 def chunk_pages(pages, tokenizer, chunk_size=200, overlap=40):
 
-    all_tokens = []
-    token_page_mapping = []
+    chunks = []
 
-    # Tokenize each page using the embedding model's tokenizer
+    separator_tokens = tokenizer.encode(
+        "\n\n",
+        add_special_tokens=False
+    )
+
     for page in pages:
 
-        page_tokens = tokenizer.encode(
-            page["text"],
-            add_special_tokens=False
-        )
+        page_number = page["page"]
+        blocks = page["blocks"]
 
-        all_tokens.extend(page_tokens)
+        current_tokens = []
 
-        token_page_mapping.extend(
-            [page["page"]] * len(page_tokens)
-        )
+        def save_chunk(tokens):
 
-    chunks = []
-    start = 0
+            if not tokens:
+                return
 
-    while start < len(all_tokens):
+            text = tokenizer.decode(
+                tokens,
+                skip_special_tokens=True
+            ).strip()
 
-        end = min(start + chunk_size, len(all_tokens))
+            if text:
+                chunks.append({
+                    "text": text,
+                    "pages": [page_number]
+                })
 
-        chunk_tokens = all_tokens[start:end]
+        for block in blocks:
 
-        # Convert token IDs back into readable text
-        text = tokenizer.decode(
-            chunk_tokens,
-            skip_special_tokens=True
-        )
+            block_tokens = tokenizer.encode(
+                block,
+                add_special_tokens=False
+            )
 
-        source_pages = sorted(
-            set(token_page_mapping[start:end])
-        )
+            if not block_tokens:
+                continue
 
-        chunks.append({
-            "text": text,
-            "pages": source_pages
-        })
+            # Handle unusually long blocks
+            if len(block_tokens) > chunk_size:
 
-        if end == len(all_tokens):
-            break
+                start = 0
 
-        start += chunk_size - overlap
+                # Preserve a short preceding heading
+                if current_tokens and len(current_tokens) <= 40:
+
+                    prefix = current_tokens + separator_tokens
+
+                    first_capacity = chunk_size - len(prefix)
+
+                    if first_capacity > 0:
+
+                        save_chunk(
+                            prefix + block_tokens[:first_capacity]
+                        )
+
+                        start = max(0, first_capacity - overlap)
+
+                    else:
+                        save_chunk(current_tokens)
+
+                else:
+                    save_chunk(current_tokens)
+
+                current_tokens = []
+
+                # Split the remaining long block with overlap
+                while start < len(block_tokens):
+
+                    end = min(
+                        start + chunk_size,
+                        len(block_tokens)
+                    )
+
+                    save_chunk(block_tokens[start:end])
+
+                    if end == len(block_tokens):
+                        break
+
+                    start += chunk_size - overlap
+
+                continue
+
+            candidate = (
+                current_tokens
+                + (separator_tokens if current_tokens else [])
+                + block_tokens
+            )
+
+            # Add block if it fits
+            if len(candidate) <= chunk_size:
+
+                current_tokens = candidate
+
+            else:
+
+                save_chunk(current_tokens)
+
+                # Carry previous context forward
+                previous_overlap = (
+                    current_tokens[-overlap:] if overlap else []
+                )
+
+                if (
+                    len(previous_overlap)
+                    + len(separator_tokens)
+                    + len(block_tokens)
+                    <= chunk_size
+                ):
+
+                    current_tokens = (
+                        previous_overlap
+                        + separator_tokens
+                        + block_tokens
+                    )
+
+                else:
+
+                    current_tokens = block_tokens
+
+        # Save remaining content from the page
+        save_chunk(current_tokens)
 
     return chunks

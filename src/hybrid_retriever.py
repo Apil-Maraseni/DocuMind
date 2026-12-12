@@ -66,56 +66,32 @@ def hybrid_retrieve(
         cosine_scores
     )[::-1]
 
-    # 5. Retrieval diagnostics
-    print("\n========== RETRIEVAL DIAGNOSTICS ==========")
-
-    print("\n--- Dense Retrieval ---")
-
-    for rank, index in enumerate(dense_ranking[:10], 1):
-        print(
-            f"Rank {rank} | "
-            f"Pages: {chunks[index]['pages']} | "
-            f"Cosine: {cosine_scores[index]:.4f}"
-        )
-
-    print("\n--- BM25 Retrieval ---")
-
-    for rank, index in enumerate(bm25_ranking[:10], 1):
-        print(
-            f"Rank {rank} | "
-            f"Pages: {chunks[index]['pages']} | "
-            f"BM25: {bm25_scores[index]:.4f}"
-        )
-
-    print("\n--- Model Information ---")
-    print("Model max sequence length:", model.max_seq_length)
-    print("Tokenizer:", model.tokenizer.name_or_path)
-
-    print("\n============================================")
-
-    # 6. Reciprocal Rank Fusion (RRF)
+    # 5. RRF fusion using top-20 candidates
     rrf_scores = {}
 
-    for rank, index in enumerate(dense_ranking):
+    dense_candidates = dense_ranking[:20]
+    bm25_candidates = bm25_ranking[:20]
+
+    for rank, index in enumerate(dense_candidates):
         rrf_scores[index] = (
             rrf_scores.get(index, 0)
             + 1 / (rrf_k + rank + 1)
         )
 
-    for rank, index in enumerate(bm25_ranking):
+    for rank, index in enumerate(bm25_candidates):
         rrf_scores[index] = (
             rrf_scores.get(index, 0)
             + 1 / (rrf_k + rank + 1)
         )
 
-    # 7. Final ranking
+    # 6. Final ranking
     ranked_indices = sorted(
         rrf_scores,
         key=rrf_scores.get,
         reverse=True
     )[:top_k]
 
-    # 8. Return results
+    # 7. Return results
     results = []
 
     for index in ranked_indices:
@@ -127,7 +103,8 @@ def hybrid_retrieve(
             ),
             "rrf_score": float(
                 rrf_scores[index]
-            )
+            ),
+            "chunk_index": int(index)
         })
 
     return results
