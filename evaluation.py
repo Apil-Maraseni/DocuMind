@@ -1,8 +1,7 @@
 
 ground_truth = {
-
-    "Which machine learning algorithms were used in the project?": [
-        7, 8, 101, 102
+    "Which algorithms were implemented for landslide susceptibility mapping, and how do Random Forest and XGBoost work?": [
+        101, 102, 103, 104
     ],
 
     "What factors were used for landslide susceptibility mapping?": [

@@ -28,7 +28,7 @@ CHUNK_SIZE = 200
 CHUNK_OVERLAP = 40
 
 BASELINE_TOP_K = 5
-RERANK_CANDIDATE_K = 20
+RERANK_CANDIDATE_K = 50
 FINAL_TOP_K = 5
 
 DIAGNOSTIC_QUERY = (
@@ -273,7 +273,13 @@ for query, relevant_indices in ground_truth.items():
         chunks,
         embeddings,
         model,
-        top_k=len(chunks)
+        top_k=len(chunks),
+        diagnostics=(query == DIAGNOSTIC_QUERY),
+        diagnostic_indices=(
+        relevant_indices
+        if query == DIAGNOSTIC_QUERY
+        else None
+        )
     )
 
     # Diagnose relevant chunk positions for the first query
