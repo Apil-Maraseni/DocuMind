@@ -24,16 +24,10 @@ queries = [
     "What are the limitations of the proposed study?"
 ]
 
-for query in queries:
+start = 125
+end = 150
 
-    print("\n" + "=" * 80)
-    print("QUERY:", query)
-    print("=" * 80)
-
-    for i, chunk in enumerate(chunks):
-
-        print(
-            f"\nChunk {i} | Pages: {chunk['pages']}"
-        )
-
-        print(chunk["text"][:150])
+for i in range(start, min(end, len(chunks))):
+    chunk = chunks[i]
+    print(f"\nChunk {i} | Pages: {chunk['pages']}")
+    print(chunk["text"][:250])
