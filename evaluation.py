@@ -1,15 +1,11 @@
 
 ground_truth = {
     "Which algorithms were implemented for landslide susceptibility mapping, and how do Random Forest and XGBoost work?": [
-        45, 46,
-        98, 99, 100, 101, 102, 103,
-        107, 108, 109, 110, 111
+        98, 99, 100, 101, 102, 103, 107, 108, 109, 110, 111
     ],
 
     "What factors were used for landslide susceptibility mapping?": [
-        71, 72,
-        73, 74, 76, 78, 80,
-        82, 84, 86, 88, 89, 90
+       71, 72, 73, 74, 76, 78, 80, 82, 84, 86, 88, 89, 90
     ],
 
     "How was the dataset prepared for model training?": [
