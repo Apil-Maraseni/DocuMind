@@ -13,31 +13,51 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 
-def expand_query(query):
+
+import time
+from google.genai import errors
+
+
+def expand_query(query, retries=3):
 
     prompt = f"""
-    Generate 3 alternative search queries for the user's question.
+    Generate exactly 3 alternative search queries for the original question.
 
-    Requirements:
-    - Preserve the original meaning.
-    - Use different relevant terminology.
+    Strict requirements:
+    - Preserve the exact meaning and intent of the original question.
+    - Keep the central subject and technical concepts unchanged.
+    - Use synonyms and alternative sentence structures only.
+    - Do not replace technical terms with related but different concepts.
+    - Do not introduce new topics or assumptions.
     - Do not answer the question.
-    - Do not assume information not present in the question.
-    - Return only the 3 queries, one per line.
-    - Do not number them.
+    - Return exactly 3 queries, one per line.
+    - Do not number the queries.
+
+    Important:
+    "Landslide susceptibility" must remain "landslide susceptibility".
+    Never replace it with vulnerability, hazard, risk, or terrain stability.
 
     Original question: {query}
     """
 
-    response = client.models.generate_content(
-        model="gemini-3.5-flash-lite",
-        contents=prompt
-    )
+    for attempt in range(retries):
+        try:
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt
+            )
 
-    expanded_queries = [
-        line.strip()
-        for line in response.text.splitlines()
-        if line.strip()
-    ]
+            expanded_queries = [
+                line.strip()
+                for line in response.text.splitlines()
+                if line.strip()
+            ]
 
-    return [query] + expanded_queries
+            return [query] + expanded_queries[:3]
+
+        except errors.ServerError:
+            if attempt == retries - 1:
+                print("Gemini unavailable. Using original query.")
+                return [query]
+
+            time.sleep(2 ** attempt)
