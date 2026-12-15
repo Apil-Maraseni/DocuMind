@@ -5,8 +5,9 @@ ground_truth = {
     ],
 
     "What factors were used for landslide susceptibility mapping?": [
-       71, 72, 73, 74, 76, 78, 80, 82, 84, 86, 88, 89, 90
-    ],
+    6,
+    71, 72, 73, 74, 76, 78, 80, 82, 84, 86, 88, 89, 90,
+    115, 116, 138    ],
 
     "How was the dataset prepared for model training?": [
         71, 72,

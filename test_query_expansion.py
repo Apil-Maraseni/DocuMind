@@ -1,77 +1,89 @@
 
-from main import build_chunks
+from src.query_expansion import expand_query
 from src.embeddings import load_embedding_model, generate_embeddings
 from src.hybrid_retriever import hybrid_retrieve
-from evaluation import ground_truth
+from sentence_transformers import CrossEncoder
+from main import build_chunks
 
+# Load document and models
 model = load_embedding_model()
 pages, chunks = build_chunks(model)
 embeddings = generate_embeddings(chunks, model)
 
-original_query = (
-    "What factors were used for landslide susceptibility mapping?"
-)
+# Original question
+query = "What factors were used for landslide susceptibility mapping?"
 
-expanded_query = (
-    "Landslide conditioning factors including elevation, slope, "
-    "aspect, topographic wetness index, terrain ruggedness index, "
-    "flow accumulation, distance to roads, distance to rivers, "
-    "and land cover."
-)
+# Generate alternative queries
+queries = expand_query(query)
 
-relevant = ground_truth[original_query]
+print("\n========== GENERATED QUERIES ==========")
+for q in queries:
+    print("-", q)
 
-for label, query in [
-    ("ORIGINAL QUERY", original_query),
-    ("EXPANDED QUERY", expanded_query)
-]:
+# Retrieve candidates from every query
+candidate_dict = {}
+
+for q in queries:
     results = hybrid_retrieve(
-        query,
+        q,
         chunks,
         embeddings,
         model,
-        top_k=50
+        top_k=10
     )
 
-    retrieved = [result["chunk_index"] for result in results]
-    found = [idx for idx in relevant if idx in retrieved]
+    for result in results:
+        idx = result["chunk_index"]
+        candidate_dict[idx] = result
 
-    print(f"\n========== {label} ==========")
-    print("Relevant chunks retrieved:", len(found), "/", len(relevant))
-    print("Retrieved relevant indices:", found)
-    print("Top 10:", retrieved[:10])
+candidates = list(candidate_dict.values())
 
+print("\nTotal unique candidates:", len(candidates))
 
-results = hybrid_retrieve(
-    expanded_query,
-    chunks,
-    embeddings,
-    model,
-    top_k=50
-)
-
-from sentence_transformers import CrossEncoder
-
+# Rerank combined candidates
 reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 
 pairs = [
-    (expanded_query, result["text"])
-    for result in results
+    (query, result["text"])
+    for result in candidates
 ]
 
 scores = reranker.predict(pairs)
 
 ranked = sorted(
-    zip(results, scores),
+    zip(candidates, scores),
     key=lambda x: x[1],
     reverse=True
 )
 
-print("\n========== EXPANDED QUERY: RERANKED TOP 10 ==========")
+print("\n========== FINAL RERANKED RESULTS ==========")
 
 for result, score in ranked[:10]:
     print(
-        f"Chunk {result['chunk_index']} | "
+        f"\nChunk {result['chunk_index']} | "
         f"Score: {score:.4f} | "
         f"Pages: {result['pages']}"
     )
+    print(result["text"][:400])
+
+from evaluation import ground_truth
+
+relevant = set(ground_truth[query])
+
+retrieved_top5 = {
+    result["chunk_index"]
+    for result, score in ranked[:5]
+}
+
+retrieved_top10 = {
+    result["chunk_index"]
+    for result, score in ranked[:10]
+}
+
+print("\n========== RETRIEVAL EVALUATION ==========")
+
+for k, retrieved in [(5, retrieved_top5), (10, retrieved_top10)]:
+    found = retrieved & relevant
+
+    print(f"\nRecall@{k}: {len(found)}/{len(relevant)}")
+    print("Relevant chunks:", sorted(found))
