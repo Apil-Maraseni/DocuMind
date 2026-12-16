@@ -59,7 +59,14 @@ ranked = sorted(
 retrieved_chunks = [
     result for result, score in ranked[:5]
 ]
+print("\n========== SOURCES SENT TO GEMINI ==========")
 
+for chunk in retrieved_chunks:
+    print(
+        f"\nChunk {chunk['chunk_index']} | "
+        f"Pages: {chunk['pages']}"
+    )
+    print(chunk["text"])
 # 6. Generate answer
 answer = generate_answer(query, retrieved_chunks)
 
