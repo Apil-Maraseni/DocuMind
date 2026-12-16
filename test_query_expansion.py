@@ -29,7 +29,7 @@ for q in queries:
         chunks,
         embeddings,
         model,
-        top_k=10
+        top_k=75
     )
 
     for result in results:
