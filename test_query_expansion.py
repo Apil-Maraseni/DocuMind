@@ -38,13 +38,33 @@ for q in queries:
 
 candidates = list(candidate_dict.values())
 
+from evaluation import ground_truth
+
+relevant = set(ground_truth[query])
+
+candidate_indices = {
+    result["chunk_index"] for result in candidates
+}
+
+found = candidate_indices & relevant
+
+print("\n========== CANDIDATE RECALL ==========")
+print(f"Relevant candidates: {len(found)}/{len(relevant)}")
+print("Found:", sorted(found))
+print("Missing:", sorted(relevant - candidate_indices))
 print("\nTotal unique candidates:", len(candidates))
 
 # Rerank combined candidates
 reranker = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2")
 
+rerank_query = (
+    "Identify the landslide conditioning factors or input variables "
+    "used in landslide susceptibility mapping. "
+    "Find passages that list or describe these factors."
+)
+
 pairs = [
-    (query, result["text"])
+    (rerank_query, result["text"])
     for result in candidates
 ]
 
