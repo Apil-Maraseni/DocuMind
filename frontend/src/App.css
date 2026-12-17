@@ -1,0 +1,669 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #252525;
+  background: #ffffff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  background: #fff;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 255px;
+  min-height: 100vh;
+  border-right: 1px solid #eeeeee;
+  padding: 28px 18px;
+  display: flex;
+  flex-direction: column;
+  background: #fcfcfb;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 7px;
+  margin-bottom: 36px;
+}
+
+.brand-icon {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: #252525;
+  color: white;
+  border-radius: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.brand h2 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.new-chat {
+  width: 100%;
+  border: 1px solid #e6e6e6;
+  background: white;
+  border-radius: 8px;
+  padding: 11px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  transition: background 0.2s;
+}
+
+.new-chat:hover {
+  background: #f3f3f3;
+}
+
+.sidebar-section {
+  margin-top: 42px;
+}
+
+.section-label,
+.suggestions > p {
+  color: #999;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin: 0 8px 13px;
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 10px;
+  margin-bottom: 4px;
+  border-radius: 7px;
+  color: #777;
+  font-size: 13px;
+}
+
+.sidebar-item.active {
+  background: #f0efed;
+  color: #252525;
+  font-weight: 600;
+}
+
+.sidebar-item span {
+  font-size: 16px;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 17px 5px 0;
+  border-top: 1px solid #ededed;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.profile-icon {
+  width: 34px;
+  height: 34px;
+  background: #e8e5df;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.sidebar-bottom strong {
+  font-size: 12px;
+}
+
+.sidebar-bottom p {
+  color: #999;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+/* Main area */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 68px;
+  border-bottom: 1px solid #eeeeee;
+  padding: 0 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.breadcrumb,
+.separator {
+  color: #999;
+}
+
+.topbar strong {
+  font-weight: 600;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #777;
+  font-size: 12px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: #399c69;
+  border-radius: 50%;
+}
+
+/* Welcome section */
+
+.chat-area {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 55px 24px;
+}
+
+.welcome {
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+}
+
+.welcome-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 22px;
+  border: 1px solid #e8e6e1;
+  border-radius: 17px;
+  display: grid;
+  place-items: center;
+  font-size: 29px;
+  color: #555;
+}
+
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #999;
+  margin-bottom: 14px;
+}
+
+.welcome h1 {
+  font-family: 'Manrope', sans-serif;
+  font-size: clamp(27px, 4vw, 39px);
+  font-weight: 700;
+  letter-spacing: -1.8px;
+}
+
+.subtitle {
+  max-width: 430px;
+  margin: 14px auto 35px;
+  color: #888;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Upload card */
+
+.upload-box {
+  border: 1px dashed #d5d5d5;
+  border-radius: 12px;
+  padding: 29px 20px 25px;
+  background: #fdfdfc;
+}
+
+.upload-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f0efed;
+  margin: 0 auto 13px;
+  font-size: 22px;
+}
+
+.upload-box h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.upload-box > p {
+  font-size: 12px;
+  color: #999;
+  margin-top: 7px;
+}
+
+.upload-button {
+  display: block;
+  margin: 20px auto 10px;
+  padding: 10px 19px;
+  border: none;
+  border-radius: 7px;
+  background: #252525;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.upload-button:hover {
+  background: #444;
+}
+
+.file-hint {
+  color: #aaa;
+  font-size: 10px;
+}
+
+/* Suggestions */
+
+.suggestions {
+  margin-top: 35px;
+}
+
+.suggestions > p {
+  margin-bottom: 15px;
+}
+
+.suggestion-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.suggestion-list div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ededed;
+  border-radius: 7px;
+  padding: 9px 11px;
+  color: #777;
+  font-size: 12px;
+}
+
+.suggestion-list div:first-letter {
+  color: #333;
+}
+
+/* Footer */
+
+.footer {
+  padding: 17px;
+  border-top: 1px solid #eeeeee;
+  text-align: center;
+  color: #aaa;
+  font-size: 10px;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 18px;
+  }
+
+  .chat-area {
+    padding: 35px 18px;
+  }
+
+  .suggestion-list {
+    flex-direction: column;
+  }
+
+  .suggestion-list div {
+    justify-content: center;
+  }
+}
+
+
+/* Question section */
+
+.question-section {
+  width: 100%;
+  max-width: 680px;
+  margin: 40px auto 0;
+  text-align: left;
+}
+
+.question-section h2 {
+  font-family: "Manrope", sans-serif;
+  font-size: 22px;
+  margin-bottom: 6px;
+  color: #202124;
+}
+
+.question-section > p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.question-input {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.question-input textarea {
+  width: 100%;
+  border: none;
+  outline: none;
+  resize: vertical;
+  font: inherit;
+  font-size: 14px;
+  color: #333;
+  background: transparent;
+  min-height: 75px;
+}
+
+.question-input textarea::placeholder {
+  color: #aaa;
+}
+
+.question-input .upload-button {
+  display: block;
+  margin-left: auto;
+}
+
+.upload-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Answer section */
+
+.answer-box {
+  margin-top: 24px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.answer-box h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #202124;
+}
+
+.answer-text {
+  color: #444;
+  font-size: 14px;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.sources {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #eee;
+}
+
+.sources h4 {
+  font-size: 13px;
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.source-item {
+  display: inline-block;
+  padding: 7px 11px;
+  margin: 4px 6px 4px 0;
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #555;
+  font-size: 12px;
+}
+
+
+/* Conversation history */
+
+.conversation-history {
+  margin-bottom: 28px;
+}
+
+.conversation-item {
+  margin-bottom: 28px;
+}
+
+.user-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 14px;
+}
+
+.user-message strong {
+  font-size: 12px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.user-message p {
+  background: #eeeef2;
+  color: #333;
+  padding: 13px 17px;
+  border-radius: 14px 14px 3px 14px;
+  max-width: 85%;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.conversation-item .answer-box {
+  margin-top: 0;
+}
+
+.question-input {
+  position: sticky;
+  bottom: 12px;
+  z-index: 2;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.conversation-history {
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .user-message p {
+    max-width: 95%;
+  }
+
+  .answer-box {
+    padding: 18px;
+  }
+}
+
+
+/* Chat layout refinement */
+
+.main {
+  height: 100vh;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.topbar {
+  flex-shrink: 0;
+}
+
+.chat-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  align-items: flex-start;
+}
+
+.welcome {
+  width: 100%;
+  padding-bottom: 30px;
+}
+
+.question-section {
+  width: 100%;
+  max-width: 760px;
+  margin: 40px auto 0;
+}
+
+.conversation-history {
+  width: 100%;
+}
+
+.question-input {
+  position: sticky;
+  bottom: 0;
+  background: #fff;
+  z-index: 5;
+  margin-top: 20px;
+}
+
+.footer {
+  flex-shrink: 0;
+}
+
+/* Smooth scrollbar */
+
+.chat-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-area::-webkit-scrollbar-thumb {
+  background: #d8d8d8;
+  border-radius: 10px;
+}
+
+.chat-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* Markdown answer formatting */
+
+.markdown-content {
+  line-height: 1.8;
+  color: #444;
+  font-size: 14px;
+}
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3 {
+  font-family: "Manrope", sans-serif;
+  color: #222;
+  margin: 20px 0 10px;
+}
+
+.markdown-content h1 {
+  font-size: 21px;
+}
+
+.markdown-content h2 {
+  font-size: 18px;
+}
+
+.markdown-content h3 {
+  font-size: 16px;
+}
+
+.markdown-content p {
+  margin-bottom: 12px;
+}
+
+.markdown-content ul,
+.markdown-content ol {
+  padding-left: 24px;
+  margin: 10px 0 16px;
+}
+
+.markdown-content li {
+  margin-bottom: 6px;
+}
+
+.markdown-content strong {
+  color: #222;
+  font-weight: 700;
+}
+
+.markdown-content code {
+  background: #f1f1f1;
+  padding: 3px 6px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.markdown-content pre {
+  background: #f5f5f5;
+  padding: 16px;
+  border-radius: 10px;
+  overflow-x: auto;
+  margin: 14px 0;
+}
+
+.markdown-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.markdown-content blockquote {
+  border-left: 3px solid #ccc;
+  padding-left: 14px;
+  color: #666;
+  margin: 14px 0;
+}
