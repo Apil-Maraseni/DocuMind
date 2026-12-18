@@ -4,6 +4,16 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import "./App.css";
 
+function createConversation() {
+  return {
+    id: crypto.randomUUID(),
+    title: "New conversation",
+    messages: [],
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  };
+}
+
 function App() {
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
@@ -20,15 +30,65 @@ function App() {
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
 
-  const [messages, setMessages] = useState(() => {
+  // Load conversations and migrate the previous single-chat history.
+  const [chatState, setChatState] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("documind_messages")) || [];
+      const savedConversations = JSON.parse(
+        localStorage.getItem("documind_conversations")
+      );
+
+      if (Array.isArray(savedConversations) && savedConversations.length > 0) {
+        const savedActiveId = localStorage.getItem(
+          "documind_active_conversation"
+        );
+
+        return {
+          conversations: savedConversations,
+          activeId: savedConversations.some(
+            (chat) => chat.id === savedActiveId
+          )
+            ? savedActiveId
+            : savedConversations[0].id,
+        };
+      }
+
+      // Migrate messages from the previous version.
+      const oldMessages = JSON.parse(
+        localStorage.getItem("documind_messages")
+      );
+
+      const initialChat = createConversation();
+
+      if (Array.isArray(oldMessages) && oldMessages.length > 0) {
+        initialChat.messages = oldMessages;
+        initialChat.title = oldMessages[0].question.slice(0, 35);
+        if (oldMessages[0].question.length > 35) {
+          initialChat.title += "...";
+        }
+      }
+
+      return {
+        conversations: [initialChat],
+        activeId: initialChat.id,
+      };
     } catch {
-      return [];
+      const initialChat = createConversation();
+
+      return {
+        conversations: [initialChat],
+        activeId: initialChat.id,
+      };
     }
   });
 
-  // Save document details whenever they change.
+  const activeConversation =
+    chatState.conversations.find(
+      (chat) => chat.id === chatState.activeId
+    ) || null;
+
+  const messages = activeConversation?.messages || [];
+
+  // Persist document information.
   useEffect(() => {
     localStorage.setItem(
       "documind_document",
@@ -36,14 +96,75 @@ function App() {
     );
   }, [uploadedDocument]);
 
-  // Save conversation history whenever messages change.
+  // Persist all conversations and the selected conversation.
   useEffect(() => {
     localStorage.setItem(
-      "documind_messages",
-      JSON.stringify(messages)
+      "documind_conversations",
+      JSON.stringify(chatState.conversations)
     );
-  }, [messages]);
 
+    localStorage.setItem(
+      "documind_active_conversation",
+      chatState.activeId
+    );
+  }, [chatState]);
+
+  // Create a new conversation.
+  function handleNewChat() {
+    const newChat = createConversation();
+
+    setChatState((prev) => ({
+      conversations: [newChat, ...prev.conversations],
+      activeId: newChat.id,
+    }));
+
+    setQuestion("");
+    setError("");
+  }
+
+  // Switch between conversations.
+  function handleSelectChat(chatId) {
+    setChatState((prev) => ({
+      ...prev,
+      activeId: chatId,
+    }));
+
+    setQuestion("");
+    setError("");
+  }
+
+  // Delete a conversation.
+  function handleDeleteChat(e, chatId) {
+    e.stopPropagation();
+
+    setChatState((prev) => {
+      const remaining = prev.conversations.filter(
+        (chat) => chat.id !== chatId
+      );
+
+      if (remaining.length === 0) {
+        const newChat = createConversation();
+
+        return {
+          conversations: [newChat],
+          activeId: newChat.id,
+        };
+      }
+
+      return {
+        conversations: remaining,
+        activeId:
+          prev.activeId === chatId
+            ? remaining[0].id
+            : prev.activeId,
+      };
+    });
+
+    setQuestion("");
+    setError("");
+  }
+
+  // Upload PDF.
   async function handleUpload() {
     if (!file || uploading) return;
 
@@ -67,8 +188,15 @@ function App() {
 
       setUploadedDocument(data);
       setFile(null);
-      setMessages([]);
       setQuestion("");
+
+      // Start fresh when the active PDF is replaced.
+      const newChat = createConversation();
+
+      setChatState({
+        conversations: [newChat],
+        activeId: newChat.id,
+      });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -76,10 +204,19 @@ function App() {
     }
   }
 
+  // Ask a question.
   async function handleAsk() {
-    if (!question.trim() || !uploadedDocument || asking) return;
+    if (
+      !question.trim() ||
+      !uploadedDocument ||
+      !activeConversation ||
+      asking
+    ) {
+      return;
+    }
 
     const currentQuestion = question.trim();
+    const conversationId = activeConversation.id;
 
     setAsking(true);
     setError("");
@@ -99,14 +236,38 @@ function App() {
         throw new Error(data.detail || "Unable to get an answer.");
       }
 
-      setMessages((prev) => [
+      setChatState((prev) => ({
         ...prev,
-        {
-          question: currentQuestion,
-          answer: data.answer,
-          sources: data.sources || [],
-        },
-      ]);
+        conversations: prev.conversations.map((chat) => {
+          if (chat.id !== conversationId) return chat;
+
+          const updatedMessages = [
+            ...chat.messages,
+            {
+              question: currentQuestion,
+              answer: data.answer,
+              sources: data.sources || [],
+            },
+          ];
+
+          let updatedTitle = chat.title;
+
+          if (chat.messages.length === 0) {
+            updatedTitle = currentQuestion.slice(0, 35);
+
+            if (currentQuestion.length > 35) {
+              updatedTitle += "...";
+            }
+          }
+
+          return {
+            ...chat,
+            title: updatedTitle,
+            messages: updatedMessages,
+            updatedAt: Date.now(),
+          };
+        }),
+      }));
 
       setQuestion("");
     } catch (err) {
@@ -116,12 +277,7 @@ function App() {
     }
   }
 
-  function handleNewChat() {
-    setMessages([]);
-    setQuestion("");
-    setError("");
-  }
-
+  // Validate selected PDF.
   function handleFileChange(e) {
     const selectedFile = e.target.files[0];
 
@@ -138,6 +294,10 @@ function App() {
     setError("");
   }
 
+  const sortedConversations = [...chatState.conversations].sort(
+    (a, b) => b.updatedAt - a.updatedAt
+  );
+
   return (
     <div className="app">
       <aside className="sidebar">
@@ -152,8 +312,42 @@ function App() {
 
         <div className="sidebar-section">
           <p className="section-label">WORKSPACE</p>
-          <div className="sidebar-item active">▤ Document chat</div>
-          <div className="sidebar-item">◷ Recent conversations</div>
+
+          <div className="sidebar-item active">
+            ▤ Document chat
+          </div>
+
+          <div className="sidebar-item">
+            ◷ Recent conversations
+          </div>
+
+          <p className="section-label conversation-heading">
+            YOUR CONVERSATIONS
+          </p>
+
+          <div className="conversation-list">
+            {sortedConversations.map((chat) => (
+              <div
+                key={chat.id}
+                className={`conversation-sidebar-item ${
+                  chat.id === chatState.activeId ? "selected" : ""
+                }`}
+                onClick={() => handleSelectChat(chat.id)}
+              >
+                <span className="conversation-title">
+                  {chat.title}
+                </span>
+
+                <button
+                  className="delete-chat"
+                  title="Delete conversation"
+                  onClick={(e) => handleDeleteChat(e, chat.id)}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
 
         <div className="sidebar-bottom">
@@ -182,8 +376,11 @@ function App() {
         <section className="chat-area">
           <div className="welcome">
             <div className="welcome-icon">✳</div>
+
             <p className="eyebrow">YOUR AI STUDY ASSISTANT</p>
+
             <h1>Understand your documents.</h1>
+
             <p className="subtitle">
               Upload a PDF, ask questions, and get answers grounded
               in your documents.
@@ -232,6 +429,7 @@ function App() {
               {file && (
                 <>
                   <p>Selected: {file.name}</p>
+
                   <button
                     className="upload-button"
                     onClick={handleUpload}
@@ -277,7 +475,7 @@ function App() {
                           </ReactMarkdown>
                         </div>
 
-                        {message.sources.length > 0 && (
+                        {message.sources?.length > 0 && (
                           <div className="sources">
                             <h4>Sources</h4>
 
@@ -325,6 +523,7 @@ function App() {
             {!uploadedDocument && (
               <div className="suggestions">
                 <p>WHAT YOU CAN DO</p>
+
                 <div className="suggestion-list">
                   <div>⌕ <span>Find important information</span></div>
                   <div>≡ <span>Summarise complex sections</span></div>
