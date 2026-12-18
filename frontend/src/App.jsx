@@ -4,6 +4,8 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import "./App.css";
 
+const API_URL = "http://127.0.0.1:8000";
+
 function createConversation() {
   return {
     id: crypto.randomUUID(),
@@ -17,27 +19,26 @@ function createConversation() {
 function App() {
   const [file, setFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+  const [documents, setDocuments] = useState([]);
+  const [checkingDocuments, setCheckingDocuments] = useState(true);
 
-  const [uploadedDocument, setUploadedDocument] = useState(() => {
-    try {
-      return JSON.parse(localStorage.getItem("documind_document")) || null;
-    } catch {
-      return null;
-    }
-  });
+  // null means all documents are selected.
+  const [selectedDocumentIds, setSelectedDocumentIds] = useState(null);
 
   const [error, setError] = useState("");
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
 
-  // Load conversations and migrate the previous single-chat history.
   const [chatState, setChatState] = useState(() => {
     try {
       const savedConversations = JSON.parse(
         localStorage.getItem("documind_conversations")
       );
 
-      if (Array.isArray(savedConversations) && savedConversations.length > 0) {
+      if (
+        Array.isArray(savedConversations) &&
+        savedConversations.length > 0
+      ) {
         const savedActiveId = localStorage.getItem(
           "documind_active_conversation"
         );
@@ -52,7 +53,6 @@ function App() {
         };
       }
 
-      // Migrate messages from the previous version.
       const oldMessages = JSON.parse(
         localStorage.getItem("documind_messages")
       );
@@ -62,6 +62,7 @@ function App() {
       if (Array.isArray(oldMessages) && oldMessages.length > 0) {
         initialChat.messages = oldMessages;
         initialChat.title = oldMessages[0].question.slice(0, 35);
+
         if (oldMessages[0].question.length > 35) {
           initialChat.title += "...";
         }
@@ -88,15 +89,48 @@ function App() {
 
   const messages = activeConversation?.messages || [];
 
-  // Persist document information.
-  useEffect(() => {
-    localStorage.setItem(
-      "documind_document",
-      JSON.stringify(uploadedDocument)
-    );
-  }, [uploadedDocument]);
+  const allSelected = selectedDocumentIds === null;
 
-  // Persist all conversations and the selected conversation.
+  const selectedCount = allSelected
+    ? documents.length
+    : selectedDocumentIds.length;
+
+  // Fetch all documents from backend.
+  async function fetchDocuments() {
+    setCheckingDocuments(true);
+
+    try {
+      const response = await fetch(`${API_URL}/documents`);
+
+      if (!response.ok) {
+        throw new Error("Unable to fetch documents.");
+      }
+
+      const data = await response.json();
+      const fetchedDocuments = data.documents || [];
+
+      setDocuments(fetchedDocuments);
+
+      setSelectedDocumentIds((previous) => {
+        if (previous === null) return null;
+
+        return previous.filter((id) =>
+          fetchedDocuments.some((doc) => doc.document_id === id)
+        );
+      });
+    } catch (err) {
+      console.error("Document fetch failed:", err);
+      setError(err.message);
+    } finally {
+      setCheckingDocuments(false);
+    }
+  }
+
+  useEffect(() => {
+    fetchDocuments();
+  }, []);
+
+  // Persist conversations.
   useEffect(() => {
     localStorage.setItem(
       "documind_conversations",
@@ -109,12 +143,11 @@ function App() {
     );
   }, [chatState]);
 
-  // Create a new conversation.
   function handleNewChat() {
     const newChat = createConversation();
 
-    setChatState((prev) => ({
-      conversations: [newChat, ...prev.conversations],
+    setChatState((previous) => ({
+      conversations: [newChat, ...previous.conversations],
       activeId: newChat.id,
     }));
 
@@ -122,10 +155,9 @@ function App() {
     setError("");
   }
 
-  // Switch between conversations.
   function handleSelectChat(chatId) {
-    setChatState((prev) => ({
-      ...prev,
+    setChatState((previous) => ({
+      ...previous,
       activeId: chatId,
     }));
 
@@ -133,12 +165,11 @@ function App() {
     setError("");
   }
 
-  // Delete a conversation.
   function handleDeleteChat(e, chatId) {
     e.stopPropagation();
 
-    setChatState((prev) => {
-      const remaining = prev.conversations.filter(
+    setChatState((previous) => {
+      const remaining = previous.conversations.filter(
         (chat) => chat.id !== chatId
       );
 
@@ -154,9 +185,9 @@ function App() {
       return {
         conversations: remaining,
         activeId:
-          prev.activeId === chatId
+          previous.activeId === chatId
             ? remaining[0].id
-            : prev.activeId,
+            : previous.activeId,
       };
     });
 
@@ -164,7 +195,7 @@ function App() {
     setError("");
   }
 
-  // Upload PDF.
+  // Upload an additional PDF.
   async function handleUpload() {
     if (!file || uploading) return;
 
@@ -175,7 +206,7 @@ function App() {
     formData.append("file", file);
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/upload", {
+      const response = await fetch(`${API_URL}/upload`, {
         method: "POST",
         body: formData,
       });
@@ -186,17 +217,16 @@ function App() {
         throw new Error(data.detail || "Upload failed.");
       }
 
-      setUploadedDocument(data);
       setFile(null);
-      setQuestion("");
 
-      // Start fresh when the active PDF is replaced.
-      const newChat = createConversation();
+      // Add the newly uploaded document to the current selection.
+      setSelectedDocumentIds((previous) => {
+        if (previous === null) return null;
 
-      setChatState({
-        conversations: [newChat],
-        activeId: newChat.id,
+        return [...previous, data.document_id];
       });
+
+      await fetchDocuments();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -204,11 +234,72 @@ function App() {
     }
   }
 
-  // Ask a question.
+  // Select or deselect a document.
+  function handleDocumentToggle(documentId) {
+    setSelectedDocumentIds((previous) => {
+      const currentlySelected =
+        previous === null
+          ? documents.map((doc) => doc.document_id)
+          : previous;
+
+      const updated = currentlySelected.includes(documentId)
+        ? currentlySelected.filter((id) => id !== documentId)
+        : [...currentlySelected, documentId];
+
+      if (updated.length === documents.length) {
+        return null;
+      }
+
+      return updated;
+    });
+  }
+
+  function handleSelectAll() {
+    setSelectedDocumentIds(null);
+  }
+
+  // Delete an individual PDF.
+  async function handleDeleteDocument(documentId, filename) {
+    const confirmed = window.confirm(
+      `Delete "${filename}"? This will permanently remove the document from DocuMind.`
+    );
+
+    if (!confirmed) return;
+
+    setError("");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/documents/${documentId}`,
+        { method: "DELETE" }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || "Unable to delete document.");
+      }
+
+      setDocuments((previous) =>
+        previous.filter((doc) => doc.document_id !== documentId)
+      );
+
+      setSelectedDocumentIds((previous) =>
+        previous === null
+          ? null
+          : previous.filter((id) => id !== documentId)
+      );
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  // Ask a question using selected documents.
   async function handleAsk() {
     if (
       !question.trim() ||
-      !uploadedDocument ||
+      documents.length === 0 ||
+      selectedCount === 0 ||
       !activeConversation ||
       asking
     ) {
@@ -222,12 +313,21 @@ function App() {
     setError("");
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/ask", {
+      const requestBody = {
+        question: currentQuestion,
+      };
+
+      // Omit document_ids to search all documents.
+      if (!allSelected) {
+        requestBody.document_ids = selectedDocumentIds;
+      }
+
+      const response = await fetch(`${API_URL}/ask`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ question: currentQuestion }),
+        body: JSON.stringify(requestBody),
       });
 
       const data = await response.json();
@@ -236,9 +336,9 @@ function App() {
         throw new Error(data.detail || "Unable to get an answer.");
       }
 
-      setChatState((prev) => ({
-        ...prev,
-        conversations: prev.conversations.map((chat) => {
+      setChatState((previous) => ({
+        ...previous,
+        conversations: previous.conversations.map((chat) => {
           if (chat.id !== conversationId) return chat;
 
           const updatedMessages = [
@@ -277,7 +377,6 @@ function App() {
     }
   }
 
-  // Validate selected PDF.
   function handleFileChange(e) {
     const selectedFile = e.target.files[0];
 
@@ -382,30 +481,16 @@ function App() {
             <h1>Understand your documents.</h1>
 
             <p className="subtitle">
-              Upload a PDF, ask questions, and get answers grounded
+              Upload PDFs, ask questions, and get answers grounded
               in your documents.
             </p>
 
+            {/* Document upload */}
             <div className="upload-box">
               <div className="upload-icon">↑</div>
 
-              {uploadedDocument ? (
-                <>
-                  <h3>Document ready!</h3>
-                  <p>{uploadedDocument.filename}</p>
-                  <p>
-                    {uploadedDocument.pages} pages · {uploadedDocument.chunks} chunks
-                  </p>
-                  <p className="file-hint">
-                    Your document is ready for questions.
-                  </p>
-                </>
-              ) : (
-                <>
-                  <h3>Upload your document</h3>
-                  <p>Start by adding a PDF to your workspace.</p>
-                </>
-              )}
+              <h3>Upload a PDF</h3>
+              <p>Add documents to your workspace.</p>
 
               <input
                 type="file"
@@ -423,7 +508,7 @@ function App() {
                   window.document.getElementById("pdf-upload").click()
                 }
               >
-                {uploadedDocument ? "Replace PDF" : "Choose PDF"}
+                Choose PDF
               </button>
 
               {file && (
@@ -435,11 +520,7 @@ function App() {
                     onClick={handleUpload}
                     disabled={uploading}
                   >
-                    {uploading
-                      ? "Processing document..."
-                      : uploadedDocument
-                        ? "Confirm replacement"
-                        : "Upload document"}
+                    {uploading ? "Processing PDF..." : "Upload PDF"}
                   </button>
                 </>
               )}
@@ -449,11 +530,98 @@ function App() {
               <span className="file-hint">PDF documents only</span>
             </div>
 
-            {uploadedDocument && (
+            {/* Document library */}
+            <div className="document-library">
+              <div className="document-library-header">
+                <div>
+                  <h2>Your documents</h2>
+                  <p>
+                    {checkingDocuments
+                      ? "Loading documents..."
+                      : `${documents.length} PDF${documents.length !== 1 ? "s" : ""} in your workspace`}
+                  </p>
+                </div>
+
+                {documents.length > 0 && (
+                  <button
+                    className="select-all-button"
+                    onClick={handleSelectAll}
+                  >
+                    Select all
+                  </button>
+                )}
+              </div>
+
+              {!checkingDocuments && documents.length === 0 && (
+                <p className="empty-documents">
+                  No documents uploaded yet.
+                </p>
+              )}
+
+              <div className="document-list">
+                {documents.map((doc) => {
+                  const isSelected =
+                    allSelected ||
+                    selectedDocumentIds.includes(doc.document_id);
+
+                  return (
+                    <div
+                      className={`document-item ${
+                        isSelected ? "document-selected" : ""
+                      }`}
+                      key={doc.document_id}
+                    >
+                      <label className="document-checkbox">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() =>
+                            handleDocumentToggle(doc.document_id)
+                          }
+                        />
+
+                        <span className="document-icon">PDF</span>
+
+                        <span className="document-info">
+                          <strong>{doc.filename}</strong>
+                          <small>
+                            {doc.pages} pages · {doc.chunks} chunks
+                          </small>
+                        </span>
+                      </label>
+
+                      <button
+                        className="delete-document"
+                        title={`Delete ${doc.filename}`}
+                        onClick={() =>
+                          handleDeleteDocument(
+                            doc.document_id,
+                            doc.filename
+                          )
+                        }
+                      >
+                        ×
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {documents.length > 0 && (
+                <p className="selection-hint">
+                  {allSelected
+                    ? "All documents selected for search."
+                    : `${selectedCount} of ${documents.length} documents selected.`}
+                </p>
+              )}
+            </div>
+
+            {/* Question and conversation area */}
+            {documents.length > 0 && (
               <div className="question-section">
                 {messages.length === 0 && (
                   <>
-                    <h2>Ask your document</h2>
+                    <h2>Ask your documents</h2>
                     <p>What would you like to know?</p>
                   </>
                 )}
@@ -480,9 +648,17 @@ function App() {
                             <h4>Sources</h4>
 
                             {message.sources.map((source, sourceIndex) => (
-                              <div className="source-item" key={sourceIndex}>
-                                Chunk {source.chunk_index} · Pages{" "}
-                                {source.pages?.join(", ")}
+                              <div
+                                className="source-item"
+                                key={sourceIndex}
+                              >
+                                <strong>
+                                  {source.filename || "Document"}
+                                </strong>
+                                <span>
+                                  Chunk {source.chunk_index} · Pages{" "}
+                                  {source.pages?.join(", ")}
+                                </span>
                               </div>
                             ))}
                           </div>
@@ -502,15 +678,23 @@ function App() {
                         handleAsk();
                       }
                     }}
-                    placeholder="Ask anything about your PDF..."
+                    placeholder={
+                      selectedCount === 0
+                        ? "Select at least one document first..."
+                        : "Ask anything about your documents..."
+                    }
                     rows={3}
-                    disabled={asking}
+                    disabled={asking || selectedCount === 0}
                   />
 
                   <button
                     className="upload-button"
                     onClick={handleAsk}
-                    disabled={asking || !question.trim()}
+                    disabled={
+                      asking ||
+                      !question.trim() ||
+                      selectedCount === 0
+                    }
                   >
                     {asking ? "Thinking..." : "Ask question"}
                   </button>
@@ -520,7 +704,7 @@ function App() {
               </div>
             )}
 
-            {!uploadedDocument && (
+            {!checkingDocuments && documents.length === 0 && (
               <div className="suggestions">
                 <p>WHAT YOU CAN DO</p>
 

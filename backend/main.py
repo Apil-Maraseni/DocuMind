@@ -3,7 +3,10 @@ import os
 import shutil
 import tempfile
 import pickle
+import uuid
+
 from pathlib import Path
+from datetime import datetime, timezone
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -25,7 +28,7 @@ from src.answer_generator import generate_answer
 app = FastAPI(
     title="DocuMind API",
     description="AI-powered PDF question-answering system",
-    version="1.0.0"
+    version="2.0.0"
 )
 
 app.add_middleware(
@@ -47,72 +50,99 @@ app.add_middleware(
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 STORAGE_DIR = BASE_DIR / "data" / "processed"
-STORAGE_FILE = STORAGE_DIR / "document.pkl"
+DOCUMENTS_DIR = STORAGE_DIR / "documents"
 
-document_store = {
-    "chunks": None,
-    "embeddings": None,
-    "filename": None,
-    "pages": None
-}
+# Legacy storage from the previous version.
+LEGACY_FILE = STORAGE_DIR / "document.pkl"
+
+# Each document is stored independently.
+documents = {}
 
 
-def save_document():
-    """Persist the currently active document."""
+def save_document(document):
+    """Save one document independently."""
 
-    STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+    DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    data = {
-        "chunks": document_store["chunks"],
-        "embeddings": document_store["embeddings"],
-        "filename": document_store["filename"],
-        "pages": document_store["pages"]
-    }
+    document_id = document["document_id"]
+    storage_file = DOCUMENTS_DIR / f"{document_id}.pkl"
 
     temp_path = None
 
     try:
         with tempfile.NamedTemporaryFile(
             mode="wb",
-            dir=STORAGE_DIR,
+            dir=DOCUMENTS_DIR,
             delete=False,
             suffix=".tmp"
         ) as temp_file:
 
             temp_path = temp_file.name
-            pickle.dump(data, temp_file)
+            pickle.dump(document, temp_file)
 
-        os.replace(temp_path, STORAGE_FILE)
+        os.replace(temp_path, storage_file)
 
     finally:
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
 
 
-def load_saved_document():
-    """Restore the previously uploaded document."""
+def load_saved_documents():
+    """Restore all previously uploaded documents."""
 
-    if not STORAGE_FILE.exists():
-        print("No previously processed document found.")
-        return
+    DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
 
-    try:
-        with open(STORAGE_FILE, "rb") as file:
-            data = pickle.load(file)
+    loaded_count = 0
 
-        document_store["chunks"] = data["chunks"]
-        document_store["embeddings"] = data["embeddings"]
-        document_store["filename"] = data["filename"]
-        document_store["pages"] = data["pages"]
+    # Load independently stored documents.
+    for storage_file in DOCUMENTS_DIR.glob("*.pkl"):
 
-        print("Previously processed document restored.")
-        print(f"Filename: {document_store['filename']}")
-        print(f"Pages: {document_store['pages']}")
-        print(f"Chunks: {len(document_store['chunks'])}")
+        try:
+            with open(storage_file, "rb") as file:
+                document = pickle.load(file)
 
-    except Exception as e:
-        print(f"Could not restore saved document: {e}")
-        print("Please upload the PDF again.")
+            document_id = document["document_id"]
+
+            documents[document_id] = document
+            loaded_count += 1
+
+            print(
+                f"Restored: {document['filename']} "
+                f"({len(document['chunks'])} chunks)"
+            )
+
+        except Exception as e:
+            print(f"Could not restore {storage_file.name}: {e}")
+
+    # Migrate the previous single-document storage.
+    if loaded_count == 0 and LEGACY_FILE.exists():
+
+        print("Migrating previous single-document storage...")
+
+        try:
+            with open(LEGACY_FILE, "rb") as file:
+                old_data = pickle.load(file)
+
+            document_id = str(uuid.uuid4())
+
+            document = {
+                "document_id": document_id,
+                "filename": old_data["filename"],
+                "pages": old_data["pages"],
+                "chunks": old_data["chunks"],
+                "embeddings": old_data["embeddings"],
+                "uploaded_at": datetime.now(timezone.utc).isoformat()
+            }
+
+            save_document(document)
+            documents[document_id] = document
+
+            print("Previous document migrated successfully.")
+
+        except Exception as e:
+            print(f"Document migration failed: {e}")
+
+    print(f"Total documents restored: {len(documents)}")
 
 
 # --------------------------------------------------
@@ -121,11 +151,102 @@ def load_saved_document():
 
 @app.get("/health")
 def health_check():
+
     return {
         "status": "healthy",
-        "document_loaded": document_store["chunks"] is not None,
-        "filename": document_store["filename"]
+        "document_count": len(documents),
+        "documents_loaded": len(documents) > 0
     }
+
+
+# --------------------------------------------------
+# DOCUMENT INFORMATION
+# --------------------------------------------------
+
+@app.get("/documents")
+def get_documents():
+
+    document_list = []
+
+    for document in documents.values():
+
+        document_list.append({
+            "document_id": document["document_id"],
+            "filename": document["filename"],
+            "pages": document["pages"],
+            "chunks": len(document["chunks"]),
+            "uploaded_at": document["uploaded_at"]
+        })
+
+    document_list.sort(
+        key=lambda x: x["uploaded_at"],
+        reverse=True
+    )
+
+    return {
+        "total_documents": len(document_list),
+        "documents": document_list
+    }
+
+
+# Keep the old endpoint working for the existing frontend.
+@app.get("/document")
+def get_document_info():
+
+    if not documents:
+        return {
+            "document_loaded": False,
+            "message": "No document uploaded."
+        }
+
+    document = max(
+        documents.values(),
+        key=lambda x: x["uploaded_at"]
+    )
+
+    return {
+        "document_loaded": True,
+        "document_id": document["document_id"],
+        "filename": document["filename"],
+        "pages": document["pages"],
+        "chunks": len(document["chunks"])
+    }
+
+
+# --------------------------------------------------
+# DOCUMENT DELETION
+# --------------------------------------------------
+
+@app.delete("/documents/{document_id}")
+def delete_document(document_id: str):
+
+    document = documents.get(document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found."
+        )
+
+    storage_file = DOCUMENTS_DIR / f"{document_id}.pkl"
+
+    try:
+        if storage_file.exists():
+            storage_file.unlink()
+
+        documents.pop(document_id)
+
+        return {
+            "message": "Document deleted successfully.",
+            "document_id": document_id,
+            "filename": document["filename"]
+        }
+
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )
 
 
 # --------------------------------------------------
@@ -145,8 +266,8 @@ def load_models():
 
     print("Models loaded successfully.")
 
-    print("Checking for previously saved document...")
-    load_saved_document()
+    print("Restoring saved documents...")
+    load_saved_documents()
 
 
 # --------------------------------------------------
@@ -156,7 +277,7 @@ def load_models():
 @app.post("/upload")
 async def upload_pdf(file: UploadFile = File(...)):
 
-    if not file.filename.lower().endswith(".pdf"):
+    if not (file.filename or "").lower().endswith(".pdf"):
         raise HTTPException(
             status_code=400,
             detail="Only PDF files are supported."
@@ -172,6 +293,8 @@ async def upload_pdf(file: UploadFile = File(...)):
 
             shutil.copyfileobj(file.file, temp_file)
             temp_path = temp_file.name
+
+        print(f"Processing PDF: {file.filename}")
 
         print("Extracting PDF text...")
         pages = extract_text_from_pdf(temp_path)
@@ -201,27 +324,28 @@ async def upload_pdf(file: UploadFile = File(...)):
         print("Generating embeddings...")
         embeddings = generate_embeddings(chunks, model)
 
-        # Keep the existing document until the new one
-        # has been completely processed and saved.
+        # Create a unique document ID.
+        document_id = str(uuid.uuid4())
 
-        previous_document = document_store.copy()
+        document = {
+            "document_id": document_id,
+            "filename": file.filename,
+            "pages": len(pages),
+            "chunks": chunks,
+            "embeddings": embeddings,
+            "uploaded_at": datetime.now(timezone.utc).isoformat()
+        }
 
-        document_store["chunks"] = chunks
-        document_store["embeddings"] = embeddings
-        document_store["filename"] = file.filename
-        document_store["pages"] = len(pages)
+        # Save before adding it to active memory.
+        save_document(document)
 
-        try:
-            save_document()
+        documents[document_id] = document
 
-        except Exception:
-            document_store.update(previous_document)
-            raise
-
-        print("Document saved successfully.")
+        print(f"Document saved: {document_id}")
 
         return {
             "message": "PDF uploaded and processed successfully.",
+            "document_id": document_id,
             "filename": file.filename,
             "pages": len(pages),
             "chunks": len(chunks)
@@ -249,6 +373,7 @@ async def upload_pdf(file: UploadFile = File(...)):
 
 class QuestionRequest(BaseModel):
     question: str
+    document_ids: list[str] | None = None
 
 
 # --------------------------------------------------
@@ -266,13 +391,37 @@ def ask_question(request: QuestionRequest):
             detail="Question cannot be empty."
         )
 
-    chunks = document_store["chunks"]
-    embeddings = document_store["embeddings"]
-
-    if chunks is None or embeddings is None:
+    if not documents:
         raise HTTPException(
             status_code=400,
             detail="Please upload a PDF first."
+        )
+
+    # If IDs are supplied, search only those documents.
+    # Otherwise, search across all uploaded documents.
+    if request.document_ids is not None:
+
+        selected_documents = []
+
+        for document_id in request.document_ids:
+
+            document = documents.get(document_id)
+
+            if document is None:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Document not found: {document_id}"
+                )
+
+            selected_documents.append(document)
+
+    else:
+        selected_documents = list(documents.values())
+
+    if not selected_documents:
+        raise HTTPException(
+            status_code=400,
+            detail="No documents selected."
         )
 
     model = app.state.embedding_model
@@ -285,18 +434,42 @@ def ask_question(request: QuestionRequest):
         print("Retrieving relevant chunks...")
         candidates = {}
 
-        for expanded_query in expanded_queries:
+        for document in selected_documents:
 
-            results = hybrid_retrieve(
-                query=expanded_query,
-                chunks=chunks,
-                embeddings=embeddings,
-                model=model,
-                top_k=75
-            )
+            for expanded_query in expanded_queries:
 
-            for result in results:
-                candidates[result["chunk_index"]] = result
+                results = hybrid_retrieve(
+                    query=expanded_query,
+                    chunks=document["chunks"],
+                    embeddings=document["embeddings"],
+                    model=model,
+                    top_k=75
+                )
+
+                for result in results:
+
+                    chunk_index = result["chunk_index"]
+
+                    # Chunk indices can repeat across PDFs.
+                    # Combine document ID and chunk index.
+                    candidate_id = (
+                        document["document_id"],
+                        chunk_index
+                    )
+
+                    if candidate_id not in candidates:
+
+                        enriched_result = result.copy()
+
+                        enriched_result["document_id"] = (
+                            document["document_id"]
+                        )
+
+                        enriched_result["filename"] = (
+                            document["filename"]
+                        )
+
+                        candidates[candidate_id] = enriched_result
 
         candidates = list(candidates.values())
 
@@ -307,6 +480,7 @@ def ask_question(request: QuestionRequest):
             )
 
         print("Reranking candidates...")
+
         pairs = [
             [question, chunk["text"]]
             for chunk in candidates
@@ -326,6 +500,7 @@ def ask_question(request: QuestionRequest):
         retrieved_chunks = ranked_chunks[:5]
 
         print("Generating answer...")
+
         answer = generate_answer(
             question,
             retrieved_chunks
@@ -333,6 +508,8 @@ def ask_question(request: QuestionRequest):
 
         sources = [
             {
+                "document_id": chunk["document_id"],
+                "filename": chunk["filename"],
                 "chunk_index": chunk["chunk_index"],
                 "pages": chunk["pages"],
                 "rerank_score": chunk["rerank_score"]
