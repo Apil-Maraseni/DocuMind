@@ -29,6 +29,10 @@ function App() {
   const [question, setQuestion] = useState("");
   const [asking, setAsking] = useState(false);
 
+  // PDF preview state.
+  const [previewDocument, setPreviewDocument] = useState(null);
+  const [previewPage, setPreviewPage] = useState(1);
+
   const [chatState, setChatState] = useState(() => {
     try {
       const savedConversations = JSON.parse(
@@ -219,7 +223,6 @@ function App() {
 
       setFile(null);
 
-      // Add the newly uploaded document to the current selection.
       setSelectedDocumentIds((previous) => {
         if (previous === null) return null;
 
@@ -258,6 +261,33 @@ function App() {
     setSelectedDocumentIds(null);
   }
 
+  // Open a PDF at a specific page.
+  function handlePreview(documentId, page = 1) {
+    const doc = documents.find(
+      (item) => item.document_id === documentId
+    );
+
+    if (!doc) {
+      setError("Document not found.");
+      return;
+    }
+
+    if (!doc.preview_available) {
+      setError("PDF preview unavailable. Please re-upload this document.");
+      return;
+    }
+
+    setError("");
+    setPreviewDocument(doc);
+    setPreviewPage(Math.max(1, Number(page) || 1));
+  }
+
+  // Close PDF preview.
+  function closePreview() {
+    setPreviewDocument(null);
+    setPreviewPage(1);
+  }
+
   // Delete an individual PDF.
   async function handleDeleteDocument(documentId, filename) {
     const confirmed = window.confirm(
@@ -289,6 +319,10 @@ function App() {
           ? null
           : previous.filter((id) => id !== documentId)
       );
+
+      if (previewDocument?.document_id === documentId) {
+        closePreview();
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -591,6 +625,21 @@ function App() {
                       </label>
 
                       <button
+                        className="preview-document"
+                        onClick={() =>
+                          handlePreview(doc.document_id)
+                        }
+                        disabled={!doc.preview_available}
+                        title={
+                          doc.preview_available
+                            ? "Preview PDF"
+                            : "Re-upload to enable preview"
+                        }
+                      >
+                        Preview
+                      </button>
+
+                      <button
                         className="delete-document"
                         title={`Delete ${doc.filename}`}
                         onClick={() =>
@@ -647,20 +696,42 @@ function App() {
                           <div className="sources">
                             <h4>Sources</h4>
 
-                            {message.sources.map((source, sourceIndex) => (
-                              <div
-                                className="source-item"
-                                key={sourceIndex}
-                              >
-                                <strong>
-                                  {source.filename || "Document"}
-                                </strong>
-                                <span>
-                                  Chunk {source.chunk_index} · Pages{" "}
-                                  {source.pages?.join(", ")}
-                                </span>
-                              </div>
-                            ))}
+                            {message.sources.map((source, sourceIndex) => {
+                              const sourceDocument = documents.find(
+                                (doc) =>
+                                  doc.document_id === source.document_id
+                              );
+
+                              const previewAvailable =
+                                sourceDocument?.preview_available;
+
+                              return (
+                                <button
+                                  className="source-item clickable-source"
+                                  key={sourceIndex}
+                                  onClick={() =>
+                                    handlePreview(
+                                      source.document_id,
+                                      source.pages?.[0] || 1
+                                    )
+                                  }
+                                  disabled={!previewAvailable}
+                                  title={
+                                    previewAvailable
+                                      ? "Open source in PDF preview"
+                                      : "Re-upload this PDF to enable preview"
+                                  }
+                                >
+                                  <strong>
+                                    {source.filename || "Document"}
+                                  </strong>
+                                  <span>
+                                    Chunk {source.chunk_index} · Pages{" "}
+                                    {source.pages?.join(", ") || "N/A"}
+                                  </span>
+                                </button>
+                              );
+                            })}
                           </div>
                         )}
                       </div>
@@ -717,6 +788,41 @@ function App() {
             )}
           </div>
         </section>
+
+        {/* PDF Preview Modal */}
+        {previewDocument && (
+          <div
+            className="pdf-modal-overlay"
+            onClick={closePreview}
+          >
+            <div
+              className="pdf-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="pdf-modal-header">
+                <div>
+                  <strong>{previewDocument.filename}</strong>
+                  <p>Page {previewPage}</p>
+                </div>
+
+                <button
+                  onClick={closePreview}
+                  className="close-preview"
+                  title="Close preview"
+                >
+                  ×
+                </button>
+              </div>
+
+              <iframe
+                key={`${previewDocument.document_id}-${previewPage}`}
+                src={`${API_URL}/documents/${previewDocument.document_id}/pdf#page=${previewPage}`}
+                title="PDF Preview"
+                className="pdf-frame"
+              />
+            </div>
+          </div>
+        )}
 
         <footer className="footer">
           <p>DocuMind · AI-powered document understanding</p>
