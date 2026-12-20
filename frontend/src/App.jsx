@@ -1,8 +1,11 @@
-
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import * as pdfjsLib from "pdfjs-dist";
+import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import "./App.css";
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 const API_URL = "http://127.0.0.1:8000";
 
@@ -21,8 +24,6 @@ function App() {
   const [uploading, setUploading] = useState(false);
   const [documents, setDocuments] = useState([]);
   const [checkingDocuments, setCheckingDocuments] = useState(true);
-
-  // null means all documents are selected.
   const [selectedDocumentIds, setSelectedDocumentIds] = useState(null);
 
   const [error, setError] = useState("");
@@ -35,6 +36,16 @@ function App() {
   const [previewPageInput, setPreviewPageInput] = useState("1");
   const [previewZoom, setPreviewZoom] = useState(100);
   const [previewFullscreen, setPreviewFullscreen] = useState(false);
+  const [previewLocations, setPreviewLocations] = useState([]);
+
+  // PDF.js state.
+  const [pdfInstance, setPdfInstance] = useState(null);
+  const [highlightBoxes, setHighlightBoxes] = useState([]);
+  const [pdfLoading, setPdfLoading] = useState(false);
+  const [pdfError, setPdfError] = useState("");
+
+  const canvasRef = useRef(null);
+  const renderTaskRef = useRef(null);
 
   const [chatState, setChatState] = useState(() => {
     try {
@@ -95,14 +106,13 @@ function App() {
     ) || null;
 
   const messages = activeConversation?.messages || [];
-
   const allSelected = selectedDocumentIds === null;
 
   const selectedCount = allSelected
     ? documents.length
     : selectedDocumentIds.length;
 
-  // Fetch all documents from backend.
+  // Fetch documents.
   async function fetchDocuments() {
     setCheckingDocuments(true);
 
@@ -202,7 +212,7 @@ function App() {
     setError("");
   }
 
-  // Upload an additional PDF.
+  // Upload PDF.
   async function handleUpload() {
     if (!file || uploading) return;
 
@@ -228,7 +238,6 @@ function App() {
 
       setSelectedDocumentIds((previous) => {
         if (previous === null) return null;
-
         return [...previous, data.document_id];
       });
 
@@ -240,7 +249,6 @@ function App() {
     }
   }
 
-  // Select or deselect a document.
   function handleDocumentToggle(documentId) {
     setSelectedDocumentIds((previous) => {
       const currentlySelected =
@@ -252,11 +260,7 @@ function App() {
         ? currentlySelected.filter((id) => id !== documentId)
         : [...currentlySelected, documentId];
 
-      if (updated.length === documents.length) {
-        return null;
-      }
-
-      return updated;
+      return updated.length === documents.length ? null : updated;
     });
   }
 
@@ -264,8 +268,8 @@ function App() {
     setSelectedDocumentIds(null);
   }
 
-  // Open a PDF at a specific page.
-  function handlePreview(documentId, page = 1) {
+  // Open PDF preview. Pass source locations when opening from a citation.
+  function handlePreview(documentId, page = 1, locations = []) {
     const doc = documents.find(
       (item) => item.document_id === documentId
     );
@@ -286,23 +290,34 @@ function App() {
     );
 
     setError("");
+    setPdfError("");
+    setPdfInstance(null);
     setPreviewDocument(doc);
     setPreviewPage(targetPage);
     setPreviewPageInput(String(targetPage));
     setPreviewZoom(100);
     setPreviewFullscreen(false);
+    setPreviewLocations(Array.isArray(locations) ? locations : []);
+    setHighlightBoxes([]);
   }
 
-  // Close PDF preview.
   function closePreview() {
+    if (renderTaskRef.current) {
+      renderTaskRef.current.cancel();
+      renderTaskRef.current = null;
+    }
+
     setPreviewDocument(null);
+    setPdfInstance(null);
     setPreviewPage(1);
     setPreviewPageInput("1");
     setPreviewZoom(100);
     setPreviewFullscreen(false);
+    setPreviewLocations([]);
+    setHighlightBoxes([]);
+    setPdfError("");
   }
 
-  // Navigate between PDF pages.
   function changePreviewPage(page) {
     if (!previewDocument) return;
 
@@ -315,7 +330,6 @@ function App() {
     setPreviewPageInput(String(targetPage));
   }
 
-  // Navigate to manually entered page.
   function goToPreviewPage() {
     if (!previewDocument) return;
 
@@ -333,14 +347,157 @@ function App() {
     changePreviewPage(page);
   }
 
-  // Zoom controls.
   function changeZoom(amount) {
     setPreviewZoom((previous) =>
       Math.min(200, Math.max(50, previous + amount))
     );
   }
 
-  // PDF keyboard shortcuts.
+  // Load the selected PDF using PDF.js.
+  useEffect(() => {
+    if (!previewDocument) return;
+
+    let cancelled = false;
+    let loadingTask;
+
+    async function loadPdf() {
+      setPdfLoading(true);
+      setPdfError("");
+      setPdfInstance(null);
+
+      try {
+        loadingTask = pdfjsLib.getDocument({
+          url: `${API_URL}/documents/${previewDocument.document_id}/pdf`,
+        });
+
+        const pdf = await loadingTask.promise;
+
+        if (!cancelled) {
+          setPdfInstance(pdf);
+        }
+      } catch (err) {
+        if (!cancelled) {
+          console.error("PDF loading failed:", err);
+          setPdfError("Unable to load this PDF. Please try again.");
+        }
+      } finally {
+        if (!cancelled) {
+          setPdfLoading(false);
+        }
+      }
+    }
+
+    loadPdf();
+
+    return () => {
+      cancelled = true;
+
+      if (loadingTask) {
+        loadingTask.destroy();
+      }
+    };
+  }, [previewDocument]);
+
+  // Render the selected page and calculate highlight positions.
+  useEffect(() => {
+    if (!pdfInstance || !canvasRef.current) return;
+
+    let cancelled = false;
+
+    async function renderPage() {
+      try {
+        if (renderTaskRef.current) {
+          renderTaskRef.current.cancel();
+          renderTaskRef.current = null;
+        }
+
+        setHighlightBoxes([]);
+
+        const page = await pdfInstance.getPage(previewPage);
+
+        if (cancelled) return;
+
+        const scale = previewZoom / 100;
+        const viewport = page.getViewport({ scale });
+
+        const canvas = canvasRef.current;
+        const context = canvas.getContext("2d");
+        const pixelRatio = window.devicePixelRatio || 1;
+
+        canvas.width = Math.floor(viewport.width * pixelRatio);
+        canvas.height = Math.floor(viewport.height * pixelRatio);
+
+        canvas.style.width = `${viewport.width}px`;
+        canvas.style.height = `${viewport.height}px`;
+
+        context.setTransform(
+          pixelRatio,
+          0,
+          0,
+          pixelRatio,
+          0,
+          0
+        );
+
+        const renderTask = page.render({
+          canvasContext: context,
+          viewport,
+        });
+
+        renderTaskRef.current = renderTask;
+
+        await renderTask.promise;
+
+        if (cancelled) return;
+
+        // Convert PyMuPDF bounding boxes to PDF.js viewport coordinates.
+        const boxes = previewLocations
+          .filter((location) => location.page === previewPage)
+          .map((location, index) => {
+            const [x0, y0, x1, y1] = location.bbox;
+            const pageTop = page.view[3];
+            const pageLeft = page.view[0];
+
+            const point1 = viewport.convertToViewportPoint(
+              pageLeft + x0,
+              pageTop - y0
+            );
+            const point2 = viewport.convertToViewportPoint(
+              pageLeft + x1,
+              pageTop - y1
+            );
+
+            return {
+              id: index,
+              left: Math.min(point1[0], point2[0]),
+              top: Math.min(point1[1], point2[1]),
+              width: Math.abs(point2[0] - point1[0]),
+              height: Math.abs(point2[1] - point1[1]),
+            };
+          });
+
+        setHighlightBoxes(boxes);
+      } catch (err) {
+        if (err?.name !== "RenderingCancelledException" && !cancelled) {
+          console.error("PDF rendering failed:", err);
+          setPdfError("Unable to render this PDF page.");
+        }
+      }
+    }
+
+    renderPage();
+
+    return () => {
+      cancelled = true;
+
+      if (renderTaskRef.current) {
+        renderTaskRef.current.cancel();
+        renderTaskRef.current = null;
+      }
+    };
+  }, [pdfInstance, previewPage, previewZoom, previewLocations]);
+
+  // Keyboard shortcuts.
   useEffect(() => {
     if (!previewDocument) return;
 
@@ -369,7 +526,7 @@ function App() {
     };
   }, [previewDocument, previewPage]);
 
-  // Delete an individual PDF.
+  // Delete document.
   async function handleDeleteDocument(documentId, filename) {
     const confirmed = window.confirm(
       `Delete "${filename}"? This will permanently remove the document from DocuMind.`
@@ -409,7 +566,7 @@ function App() {
     }
   }
 
-  // Ask a question using selected documents.
+  // Ask question.
   async function handleAsk() {
     if (
       !question.trim() ||
@@ -432,7 +589,6 @@ function App() {
         question: currentQuestion,
       };
 
-      // Omit document_ids to search all documents.
       if (!allSelected) {
         requestBody.document_ids = selectedDocumentIds;
       }
@@ -707,9 +863,7 @@ function App() {
 
                       <button
                         className="preview-document"
-                        onClick={() =>
-                          handlePreview(doc.document_id)
-                        }
+                        onClick={() => handlePreview(doc.document_id)}
                         disabled={!doc.preview_available}
                         title={
                           doc.preview_available
@@ -746,7 +900,7 @@ function App() {
               )}
             </div>
 
-            {/* Question and conversation area */}
+            {/* Conversation area */}
             {documents.length > 0 && (
               <div className="question-section">
                 {messages.length === 0 && (
@@ -793,19 +947,21 @@ function App() {
                                   onClick={() =>
                                     handlePreview(
                                       source.document_id,
-                                      source.pages?.[0] || 1
+                                      source.pages?.[0] || 1,
+                                      source.locations || []
                                     )
                                   }
                                   disabled={!previewAvailable}
                                   title={
                                     previewAvailable
-                                      ? "Open source in PDF preview"
+                                      ? "Open source with highlighted passages"
                                       : "Re-upload this PDF to enable preview"
                                   }
                                 >
                                   <strong>
                                     {source.filename || "Document"}
                                   </strong>
+
                                   <span>
                                     Chunk {source.chunk_index} · Pages{" "}
                                     {source.pages?.join(", ") || "N/A"}
@@ -870,7 +1026,7 @@ function App() {
           </div>
         </section>
 
-        {/* Enhanced PDF Preview Modal */}
+        {/* PDF.js Preview Modal */}
         {previewDocument && (
           <div
             className="pdf-modal-overlay"
@@ -1000,12 +1156,51 @@ function App() {
                 </span>
               </div>
 
-              <iframe
-                key={`${previewDocument.document_id}-${previewPage}-${previewZoom}`}
-                src={`${API_URL}/documents/${previewDocument.document_id}/pdf#page=${previewPage}&zoom=${previewZoom}`}
-                title="PDF Preview"
-                className="pdf-frame"
-              />
+              <div className="pdf-viewer">
+                {pdfLoading && (
+                  <p className="pdf-loading">Loading PDF...</p>
+                )}
+
+                {pdfError && (
+                  <p className="pdf-error">{pdfError}</p>
+                )}
+
+                <div className="pdf-page-wrapper">
+                  <div className="pdf-canvas-container">
+                    <canvas
+                      ref={canvasRef}
+                      className="pdf-canvas"
+                    />
+
+                    <div className="pdf-highlight-layer">
+                      {highlightBoxes.map((box) => (
+                        <div
+                          key={box.id}
+                          className="pdf-highlight"
+                          style={{
+                            left: `${box.left}px`,
+                            top: `${box.top}px`,
+                            width: `${box.width}px`,
+                            height: `${box.height}px`,
+                          }}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                {previewLocations.length > 0 && (
+                  <div className="pdf-highlight-legend">
+                    <span className="pdf-highlight-swatch"></span>
+                    Retrieved source passage
+                    <span>
+                      {highlightBoxes.length > 0
+                        ? `${highlightBoxes.length} highlighted block${highlightBoxes.length !== 1 ? "s" : ""}`
+                        : "No highlighted blocks on this page"}
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         )}
