@@ -32,6 +32,9 @@ function App() {
   // PDF preview state.
   const [previewDocument, setPreviewDocument] = useState(null);
   const [previewPage, setPreviewPage] = useState(1);
+  const [previewPageInput, setPreviewPageInput] = useState("1");
+  const [previewZoom, setPreviewZoom] = useState(100);
+  const [previewFullscreen, setPreviewFullscreen] = useState(false);
 
   const [chatState, setChatState] = useState(() => {
     try {
@@ -277,16 +280,94 @@ function App() {
       return;
     }
 
+    const targetPage = Math.min(
+      Math.max(1, Number(page) || 1),
+      doc.pages
+    );
+
     setError("");
     setPreviewDocument(doc);
-    setPreviewPage(Math.max(1, Number(page) || 1));
+    setPreviewPage(targetPage);
+    setPreviewPageInput(String(targetPage));
+    setPreviewZoom(100);
+    setPreviewFullscreen(false);
   }
 
   // Close PDF preview.
   function closePreview() {
     setPreviewDocument(null);
     setPreviewPage(1);
+    setPreviewPageInput("1");
+    setPreviewZoom(100);
+    setPreviewFullscreen(false);
   }
+
+  // Navigate between PDF pages.
+  function changePreviewPage(page) {
+    if (!previewDocument) return;
+
+    const targetPage = Math.min(
+      Math.max(1, Number(page) || 1),
+      previewDocument.pages
+    );
+
+    setPreviewPage(targetPage);
+    setPreviewPageInput(String(targetPage));
+  }
+
+  // Navigate to manually entered page.
+  function goToPreviewPage() {
+    if (!previewDocument) return;
+
+    const page = Number.parseInt(previewPageInput, 10);
+
+    if (
+      !Number.isInteger(page) ||
+      page < 1 ||
+      page > previewDocument.pages
+    ) {
+      setPreviewPageInput(String(previewPage));
+      return;
+    }
+
+    changePreviewPage(page);
+  }
+
+  // Zoom controls.
+  function changeZoom(amount) {
+    setPreviewZoom((previous) =>
+      Math.min(200, Math.max(50, previous + amount))
+    );
+  }
+
+  // PDF keyboard shortcuts.
+  useEffect(() => {
+    if (!previewDocument) return;
+
+    function handlePreviewKeyboard(e) {
+      if (e.target.tagName === "INPUT") return;
+
+      if (e.key === "Escape") {
+        closePreview();
+      }
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        changePreviewPage(previewPage + 1);
+      }
+
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        changePreviewPage(previewPage - 1);
+      }
+    }
+
+    window.addEventListener("keydown", handlePreviewKeyboard);
+
+    return () => {
+      window.removeEventListener("keydown", handlePreviewKeyboard);
+    };
+  }, [previewDocument, previewPage]);
 
   // Delete an individual PDF.
   async function handleDeleteDocument(documentId, filename) {
@@ -789,34 +870,139 @@ function App() {
           </div>
         </section>
 
-        {/* PDF Preview Modal */}
+        {/* Enhanced PDF Preview Modal */}
         {previewDocument && (
           <div
             className="pdf-modal-overlay"
             onClick={closePreview}
           >
             <div
-              className="pdf-modal"
+              className={`pdf-modal ${
+                previewFullscreen ? "pdf-fullscreen" : ""
+              }`}
               onClick={(e) => e.stopPropagation()}
             >
               <div className="pdf-modal-header">
-                <div>
+                <div className="pdf-file-details">
                   <strong>{previewDocument.filename}</strong>
-                  <p>Page {previewPage}</p>
+                  <p>
+                    PDF Document · {previewDocument.pages} pages
+                  </p>
                 </div>
 
-                <button
-                  onClick={closePreview}
-                  className="close-preview"
-                  title="Close preview"
-                >
-                  ×
-                </button>
+                <div className="pdf-header-actions">
+                  <button
+                    className="fullscreen-button"
+                    onClick={() =>
+                      setPreviewFullscreen((previous) => !previous)
+                    }
+                    title={
+                      previewFullscreen
+                        ? "Exit fullscreen"
+                        : "Fullscreen"
+                    }
+                  >
+                    {previewFullscreen ? "⤢ Exit" : "⛶ Fullscreen"}
+                  </button>
+
+                  <button
+                    onClick={closePreview}
+                    className="close-preview"
+                    title="Close preview"
+                  >
+                    ×
+                  </button>
+                </div>
+              </div>
+
+              <div className="pdf-toolbar">
+                <div className="pdf-toolbar-group">
+                  <button
+                    className="pdf-control"
+                    onClick={() => changePreviewPage(previewPage - 1)}
+                    disabled={previewPage <= 1}
+                    title="Previous page"
+                  >
+                    ←
+                  </button>
+
+                  <input
+                    type="number"
+                    className="pdf-page-input"
+                    min="1"
+                    max={previewDocument.pages}
+                    value={previewPageInput}
+                    onChange={(e) =>
+                      setPreviewPageInput(e.target.value)
+                    }
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        goToPreviewPage();
+                        e.currentTarget.blur();
+                      }
+                    }}
+                    onBlur={goToPreviewPage}
+                  />
+
+                  <span className="pdf-page-total">
+                    / {previewDocument.pages}
+                  </span>
+
+                  <button
+                    className="pdf-control"
+                    onClick={() => changePreviewPage(previewPage + 1)}
+                    disabled={previewPage >= previewDocument.pages}
+                    title="Next page"
+                  >
+                    →
+                  </button>
+
+                  <button
+                    className="pdf-control pdf-go-button"
+                    onClick={goToPreviewPage}
+                  >
+                    Go
+                  </button>
+                </div>
+
+                <div className="pdf-toolbar-divider"></div>
+
+                <div className="pdf-toolbar-group">
+                  <button
+                    className="pdf-control"
+                    onClick={() => changeZoom(-25)}
+                    disabled={previewZoom <= 50}
+                    title="Zoom out"
+                  >
+                    −
+                  </button>
+
+                  <button
+                    className="pdf-zoom-value"
+                    onClick={() => setPreviewZoom(100)}
+                    title="Reset zoom"
+                  >
+                    {previewZoom}%
+                  </button>
+
+                  <button
+                    className="pdf-control"
+                    onClick={() => changeZoom(25)}
+                    disabled={previewZoom >= 200}
+                    title="Zoom in"
+                  >
+                    +
+                  </button>
+                </div>
+
+                <span className="pdf-keyboard-hint">
+                  ← → Navigate · Esc Close
+                </span>
               </div>
 
               <iframe
-                key={`${previewDocument.document_id}-${previewPage}`}
-                src={`${API_URL}/documents/${previewDocument.document_id}/pdf#page=${previewPage}`}
+                key={`${previewDocument.document_id}-${previewPage}-${previewZoom}`}
+                src={`${API_URL}/documents/${previewDocument.document_id}/pdf#page=${previewPage}&zoom=${previewZoom}`}
                 title="PDF Preview"
                 className="pdf-frame"
               />

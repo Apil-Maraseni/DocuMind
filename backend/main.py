@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sentence_transformers import CrossEncoder
 
@@ -28,7 +29,7 @@ from src.answer_generator import generate_answer
 app = FastAPI(
     title="DocuMind API",
     description="AI-powered PDF question-answering system",
-    version="2.0.0"
+    version="2.1.0"
 )
 
 app.add_middleware(
@@ -52,15 +53,20 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 STORAGE_DIR = BASE_DIR / "data" / "processed"
 DOCUMENTS_DIR = STORAGE_DIR / "documents"
 
+# Original uploaded PDFs are stored separately.
+PDF_STORAGE_DIR = BASE_DIR / "data" / "documents"
+
 # Legacy storage from the previous version.
 LEGACY_FILE = STORAGE_DIR / "document.pkl"
 
-# Each document is stored independently.
 documents = {}
+
+DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
+PDF_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def save_document(document):
-    """Save one document independently."""
+    """Save one document independently using atomic replacement."""
 
     DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -94,7 +100,6 @@ def load_saved_documents():
 
     loaded_count = 0
 
-    # Load independently stored documents.
     for storage_file in DOCUMENTS_DIR.glob("*.pkl"):
 
         try:
@@ -170,12 +175,15 @@ def get_documents():
 
     for document in documents.values():
 
+        pdf_path = PDF_STORAGE_DIR / f"{document['document_id']}.pdf"
+
         document_list.append({
             "document_id": document["document_id"],
             "filename": document["filename"],
             "pages": document["pages"],
             "chunks": len(document["chunks"]),
-            "uploaded_at": document["uploaded_at"]
+            "uploaded_at": document["uploaded_at"],
+            "preview_available": pdf_path.exists()
         })
 
     document_list.sort(
@@ -189,7 +197,7 @@ def get_documents():
     }
 
 
-# Keep the old endpoint working for the existing frontend.
+# Keep the old endpoint working for compatibility.
 @app.get("/document")
 def get_document_info():
 
@@ -214,6 +222,40 @@ def get_document_info():
 
 
 # --------------------------------------------------
+# PDF PREVIEW
+# --------------------------------------------------
+
+@app.get("/documents/{document_id}/pdf")
+def preview_document(document_id: str):
+
+    document = documents.get(document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found."
+        )
+
+    pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
+
+    if not pdf_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail=(
+                "Original PDF is unavailable. "
+                "Please upload this document again to enable preview."
+            )
+        )
+
+    return FileResponse(
+        path=str(pdf_path),
+        media_type="application/pdf",
+        filename=Path(document["filename"]).name,
+        content_disposition_type="inline"
+    )
+
+
+# --------------------------------------------------
 # DOCUMENT DELETION
 # --------------------------------------------------
 
@@ -229,8 +271,12 @@ def delete_document(document_id: str):
         )
 
     storage_file = DOCUMENTS_DIR / f"{document_id}.pkl"
+    pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
 
     try:
+        if pdf_path.exists():
+            pdf_path.unlink()
+
         if storage_file.exists():
             storage_file.unlink()
 
@@ -283,21 +329,18 @@ async def upload_pdf(file: UploadFile = File(...)):
             detail="Only PDF files are supported."
         )
 
-    temp_path = None
+    document_id = str(uuid.uuid4())
+    pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
 
     try:
-        with tempfile.NamedTemporaryFile(
-            delete=False,
-            suffix=".pdf"
-        ) as temp_file:
-
-            shutil.copyfileobj(file.file, temp_file)
-            temp_path = temp_file.name
+        # Permanently save the original PDF.
+        with open(pdf_path, "wb") as destination:
+            shutil.copyfileobj(file.file, destination)
 
         print(f"Processing PDF: {file.filename}")
 
         print("Extracting PDF text...")
-        pages = extract_text_from_pdf(temp_path)
+        pages = extract_text_from_pdf(str(pdf_path))
 
         if not pages:
             raise HTTPException(
@@ -324,9 +367,6 @@ async def upload_pdf(file: UploadFile = File(...)):
         print("Generating embeddings...")
         embeddings = generate_embeddings(chunks, model)
 
-        # Create a unique document ID.
-        document_id = str(uuid.uuid4())
-
         document = {
             "document_id": document_id,
             "filename": file.filename,
@@ -336,9 +376,8 @@ async def upload_pdf(file: UploadFile = File(...)):
             "uploaded_at": datetime.now(timezone.utc).isoformat()
         }
 
-        # Save before adding it to active memory.
+        # Save processed data before adding it to active memory.
         save_document(document)
-
         documents[document_id] = document
 
         print(f"Document saved: {document_id}")
@@ -352,18 +391,20 @@ async def upload_pdf(file: UploadFile = File(...)):
         }
 
     except HTTPException:
+        if pdf_path.exists():
+            pdf_path.unlink()
         raise
 
     except Exception as e:
+        if pdf_path.exists():
+            pdf_path.unlink()
+
         raise HTTPException(
             status_code=500,
             detail=str(e)
         )
 
     finally:
-        if temp_path and os.path.exists(temp_path):
-            os.remove(temp_path)
-
         await file.close()
 
 
@@ -397,8 +438,7 @@ def ask_question(request: QuestionRequest):
             detail="Please upload a PDF first."
         )
 
-    # If IDs are supplied, search only those documents.
-    # Otherwise, search across all uploaded documents.
+    # Search selected documents, or all documents if IDs are omitted.
     if request.document_ids is not None:
 
         selected_documents = []
@@ -450,8 +490,7 @@ def ask_question(request: QuestionRequest):
 
                     chunk_index = result["chunk_index"]
 
-                    # Chunk indices can repeat across PDFs.
-                    # Combine document ID and chunk index.
+                    # Chunk indices can repeat across different PDFs.
                     candidate_id = (
                         document["document_id"],
                         chunk_index
