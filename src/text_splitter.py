@@ -56,7 +56,10 @@ def chunk_pages(pages, tokenizer, chunk_size=200, overlap=40):
             if candidate == segment_tokens:
                 match_start = i
                 break
-
+        print("\n--- HIGHLIGHT DEBUG ---")
+        print("SEGMENT:", segment[:200])
+        print("PDF WORDS:", [w["text"] for w in words[:40]])
+        print("MATCH FOUND:", match_start is not None)
         # Fallback when text normalization prevents exact matching
         if match_start is None:
             return [{

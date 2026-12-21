@@ -1,7 +1,12 @@
 
 import os
+import time
+import re
+
 from dotenv import load_dotenv
 from google import genai
+from google.genai import errors
+
 
 load_dotenv()
 
@@ -13,32 +18,36 @@ if not api_key:
 client = genai.Client(api_key=api_key)
 
 
-
-import time
-from google.genai import errors
-
-
 def expand_query(query, retries=3):
+    """
+    Generate alternative search queries while preserving
+    the original question's technical meaning.
+    """
 
     prompt = f"""
-    Generate exactly 3 alternative search queries for the original question.
+You are a search query reformulation system.
 
-    Strict requirements:
-    - Preserve the exact meaning and intent of the original question.
-    - Keep the central subject and technical concepts unchanged.
-    - Use synonyms and alternative sentence structures only.
-    - Do not replace technical terms with related but different concepts.
-    - Do not introduce new topics or assumptions.
-    - Do not answer the question.
-    - Return exactly 3 queries, one per line.
-    - Do not number the queries.
+Generate exactly 3 alternative search queries for the
+original question.
 
-    Important:
-    "Landslide susceptibility" must remain "landslide susceptibility".
-    Never replace it with vulnerability, hazard, risk, or terrain stability.
+STRICT REQUIREMENTS:
+1. Preserve the original meaning and intent.
+2. Keep all important technical terms unchanged.
+3. Use synonyms and alternative sentence structures.
+4. Do not introduce additional topics or assumptions.
+5. Do not answer the question.
+6. Do not broaden or narrow the question's scope.
+7. Return exactly 3 queries, one per line.
+8. Do not number the queries or add explanations.
 
-    Original question: {query}
-    """
+IMPORTANT TERMINOLOGY:
+- "Landslide susceptibility" must remain "landslide susceptibility".
+- Never replace it with vulnerability, hazard, risk,
+  or terrain stability.
+
+Original question:
+{query}
+"""
 
     for attempt in range(retries):
         try:
@@ -47,17 +56,57 @@ def expand_query(query, retries=3):
                 contents=prompt
             )
 
-            expanded_queries = [
+            if not response.text:
+                raise ValueError("Empty query expansion response.")
+
+            lines = [
                 line.strip()
                 for line in response.text.splitlines()
                 if line.strip()
             ]
 
-            return [query] + expanded_queries[:3]
+            expanded_queries = []
 
-        except errors.ServerError:
+            for line in lines:
+                # Remove accidental numbering or bullet formatting.
+                cleaned = re.sub(
+                    r"^\s*(?:\d+[\.\)]\s*|[-*]\s*)",
+                    "",
+                    line
+                ).strip()
+
+                if not cleaned:
+                    continue
+
+                # Avoid duplicates, including the original query.
+                if cleaned.casefold() == query.casefold():
+                    continue
+
+                if cleaned.casefold() not in {
+                    q.casefold() for q in expanded_queries
+                }:
+                    expanded_queries.append(cleaned)
+
+            # Accept only a complete set of three alternatives.
+            if len(expanded_queries) != 3:
+                raise ValueError(
+                    f"Expected 3 unique alternatives, "
+                    f"received {len(expanded_queries)}."
+                )
+
+            # Keep original query as the first retrieval query.
+            return [query] + expanded_queries
+
+        except errors.ServerError as e:
             if attempt == retries - 1:
-                print("Gemini unavailable. Using original query.")
-                return [query]
+                print(f"Query expansion unavailable: {e}")
+                break
 
             time.sleep(2 ** attempt)
+
+        except Exception as e:
+            print(f"Query expansion failed: {e}")
+            break
+
+    # Safe fallback: original query only.
+    return [query]

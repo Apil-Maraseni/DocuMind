@@ -472,6 +472,8 @@ def ask_question(request: QuestionRequest):
         expanded_queries = expand_query(question)
 
         print("Retrieving relevant chunks...")
+        
+        print("Retrieving relevant chunks...")
         candidates = {}
 
         for document in selected_documents:
@@ -490,7 +492,6 @@ def ask_question(request: QuestionRequest):
 
                     chunk_index = result["chunk_index"]
 
-                    # Chunk indices can repeat across different PDFs.
                     candidate_id = (
                         document["document_id"],
                         chunk_index
@@ -508,9 +509,30 @@ def ask_question(request: QuestionRequest):
                             document["filename"]
                         )
 
+                        enriched_result["retrieval_evidence"] = []
+
                         candidates[candidate_id] = enriched_result
 
+                    candidates[candidate_id]["retrieval_evidence"].append({
+                        "query": expanded_query,
+                        "rrf_score": result["rrf_score"],
+                        "cosine_similarity": result["cosine_similarity"]
+                    })
+
         candidates = list(candidates.values())
+
+        # Aggregate retrieval evidence across query variants.
+        for chunk in candidates:
+
+            evidence = chunk["retrieval_evidence"]
+
+            chunk["aggregated_rrf_score"] = sum(
+                item["rrf_score"]
+                for item in evidence
+            )
+
+            chunk["query_match_count"] = len(evidence)
+
 
         if not candidates:
             raise HTTPException(
