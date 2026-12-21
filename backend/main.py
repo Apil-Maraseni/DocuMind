@@ -551,6 +551,12 @@ def ask_question(request: QuestionRequest):
                 "filename": chunk["filename"],
                 "chunk_index": chunk["chunk_index"],
                 "pages": chunk["pages"],
+                "locations": selected_documents[
+                    next(
+                        i for i, doc in enumerate(selected_documents)
+                        if doc["document_id"] == chunk["document_id"]
+                    )
+                ]["chunks"][chunk["chunk_index"]].get("locations", []),
                 "rerank_score": chunk["rerank_score"]
             }
             for chunk in retrieved_chunks

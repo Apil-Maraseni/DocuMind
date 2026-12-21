@@ -11,11 +11,9 @@ def extract_text_from_pdf(pdf_path):
 
     for page_number, page in enumerate(document):
 
-        # Extract original text blocks
         raw_blocks = page.get_text("blocks")
-
-        # Extract formatting information
         dict_blocks = page.get_text("dict")["blocks"]
+        raw_words = page.get_text("words")
 
         text_blocks = [
             block for block in raw_blocks
@@ -37,13 +35,11 @@ def extract_text_from_pdf(pdf_path):
             if not block_text:
                 continue
 
-            # Remove standalone page numbers
             if re.fullmatch(r"\d+|[ivxlcdm]+", block_text.lower()):
                 continue
 
             page_blocks.append(block_text)
 
-            # Get formatting metadata
             metadata = (
                 formatting_blocks[i]
                 if i < len(formatting_blocks)
@@ -69,6 +65,25 @@ def extract_text_from_pdf(pdf_path):
                 for span in spans
             )
 
+            # Extract words belonging to this text block
+            x0, y0, x1, y1 = block[:4]
+
+            block_words = [
+                {
+                    "text": word[4],
+                    "bbox": list(word[:4]),
+                    "line": word[6]
+                }
+                for word in raw_words
+                if (
+                    word[5] == block[5]
+                    and word[0] >= x0 - 1
+                    and word[1] >= y0 - 1
+                    and word[2] <= x1 + 1
+                    and word[3] <= y1 + 1
+                )
+            ]
+
             structured_blocks.append({
 
                 "text": block_text,
@@ -76,6 +91,8 @@ def extract_text_from_pdf(pdf_path):
                 "page": page_number + 1,
 
                 "bbox": block[:4],
+
+                "words": block_words,
 
                 "font_size": max(font_sizes, default=0),
 
@@ -89,8 +106,7 @@ def extract_text_from_pdf(pdf_path):
                         r"\d+(?:\.\d+)*\s+[A-Z][A-Za-z0-9\s,&()/\-]*",
                         block_text.strip()
                     ))
-)
-
+                )
 
             })
 
@@ -115,27 +131,22 @@ def extract_text_from_pdf(pdf_path):
 
 def normalize_text(text):
 
-    # Repair words split across lines by PDF hyphenation
     text = re.sub(
         r"(?<=[A-Za-z])-\s*\n\s*(?=[a-z])",
         "",
         text
     )
 
-    # Normalize line endings
     text = text.replace("\r\n", "\n").replace("\r", "\n")
 
-    # Join ordinary wrapped lines
     text = re.sub(
         r"(?<!\n)\n(?!\n)(?!\s*[•▪◦])",
         " ",
         text
     )
 
-    # Remove excessive spaces
     text = re.sub(r"[ \t]+", " ", text)
 
-    # Limit excessive blank lines
     text = re.sub(r"\n{3,}", "\n\n", text)
 
     return text.strip()
