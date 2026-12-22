@@ -929,7 +929,7 @@ function App() {
                             remarkPlugins={[remarkGfm, remarkMath]}
                             rehypePlugins={[rehypeKatex]}
                           >
-                            {message.content}
+                            {message.answer}
                           </ReactMarkdown>
                         </div>
 
