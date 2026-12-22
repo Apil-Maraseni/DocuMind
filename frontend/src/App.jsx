@@ -4,6 +4,9 @@ import remarkGfm from "remark-gfm";
 import * as pdfjsLib from "pdfjs-dist";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import "./App.css";
+import "katex/dist/katex.min.css";
+import remarkMath from "remark-math";
+import rehypeKatex from "rehype-katex";
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -922,8 +925,11 @@ function App() {
                         <h3>DocuMind</h3>
 
                         <div className="answer-text markdown-content">
-                          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                            {message.answer}
+                          <ReactMarkdown
+                            remarkPlugins={[remarkGfm, remarkMath]}
+                            rehypePlugins={[rehypeKatex]}
+                          >
+                            {message.content}
                           </ReactMarkdown>
                         </div>
 
