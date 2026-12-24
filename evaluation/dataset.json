@@ -1,0 +1,131 @@
+
+{
+  "document": "Sample.pdf",
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What is the general objective of the project?",
+      "relevant_chunks": [39]
+    },
+    {
+      "id": "Q02",
+      "question": "Why was Ilam District selected as the study area?",
+      "relevant_chunks": [65]
+    },
+    {
+      "id": "Q03",
+      "question": "What are the major rivers in Ilam District?",
+      "relevant_chunks": [67, 68]
+    },
+    {
+      "id": "Q04",
+      "question": "What datasets were collected for landslide susceptibility mapping?",
+      "relevant_chunks": [71, 72]
+    },
+    {
+      "id": "Q05",
+      "question": "Which coordinate reference system was used in the study?",
+      "relevant_chunks": [91]
+    },
+    {
+      "id": "Q06",
+      "question": "Which resampling methods were used for categorical and continuous raster data?",
+      "relevant_chunks": [92]
+    },
+    {
+      "id": "Q07",
+      "question": "What does the Topographic Wetness Index measure?",
+      "relevant_chunks": [78, 79]
+    },
+    {
+      "id": "Q08",
+      "question": "What does the Topographic Ruggedness Index measure?",
+      "relevant_chunks": [80]
+    },
+    {
+      "id": "Q09",
+      "question": "Why are areas closer to roads more susceptible to landslides?",
+      "relevant_chunks": [82]
+    },
+    {
+      "id": "Q10",
+      "question": "How can proximity to rivers influence landslide occurrence?",
+      "relevant_chunks": [84]
+    },
+    {
+      "id": "Q11",
+      "question": "What is flow accumulation?",
+      "relevant_chunks": [86]
+    },
+    {
+      "id": "Q12",
+      "question": "What is the purpose of a landslide inventory map?",
+      "relevant_chunks": [95, 96]
+    },
+    {
+      "id": "Q13",
+      "question": "How does bootstrap aggregation work in Random Forest?",
+      "relevant_chunks": [101]
+    },
+    {
+      "id": "Q14",
+      "question": "Why does Random Forest use random feature selection?",
+      "relevant_chunks": [102]
+    },
+    {
+      "id": "Q15",
+      "question": "How does Random Forest generate its final prediction?",
+      "relevant_chunks": [103]
+    },
+    {
+      "id": "Q16",
+      "question": "How was the dataset divided for Random Forest training and testing?",
+      "relevant_chunks": [104]
+    },
+    {
+      "id": "Q17",
+      "question": "How does the gradient boosting mechanism work in XGBoost?",
+      "relevant_chunks": [109]
+    },
+    {
+      "id": "Q18",
+      "question": "How does regularization help XGBoost?",
+      "relevant_chunks": [110]
+    },
+    {
+      "id": "Q19",
+      "question": "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+      "relevant_chunks": [123, 128]
+    },
+    {
+      "id": "Q20",
+      "question": "Which factors were most influential according to the SHAP analysis?",
+      "relevant_chunks": [126]
+    },
+    {
+      "id": "Q21",
+      "question": "Which landslide conditioning factors were identified as dominant by both models?",
+      "relevant_chunks": [127]
+    },
+    {
+      "id": "Q22",
+      "question": "What are the five landslide susceptibility zones?",
+      "relevant_chunks": [130]
+    },
+    {
+      "id": "Q23",
+      "question": "What are the main limitations of the developed models?",
+      "relevant_chunks": [140, 141]
+    },
+    {
+      "id": "Q24",
+      "question": "What future enhancements were suggested for the project?",
+      "relevant_chunks": [142]
+    },
+    {
+      "id": "Q25",
+      "question": "What are the main conclusions of the landslide susceptibility study?",
+      "relevant_chunks": [138, 139]
+    }
+  ]
+}
