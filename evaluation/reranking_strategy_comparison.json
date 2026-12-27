@@ -1,0 +1,3243 @@
+{
+    "document": "Sample.pdf",
+    "total_questions": 25,
+    "candidate_k": 75,
+    "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "average_candidate_recall": 1.0,
+    "average_metrics": {
+        "Original": {
+            "precision@5": 0.23200000000000004,
+            "recall@5": 0.92,
+            "recall@10": 0.92,
+            "mrr@10": 0.8866666666666666
+        },
+        "Single reformulation": {
+            "precision@5": 0.192,
+            "recall@5": 0.78,
+            "recall@10": 0.8,
+            "mrr@10": 0.8079999999999999
+        },
+        "Multi-formulation max": {
+            "precision@5": 0.20000000000000004,
+            "recall@5": 0.8,
+            "recall@10": 0.84,
+            "mrr@10": 0.7983333333333333
+        }
+    },
+    "average_reranking_latency": {
+        "Original": 1.112374075999951,
+        "Single reformulation": 1.2496749200000068,
+        "Multi-formulation max": 3.6959155199999714
+    },
+    "detailed_results": [
+        {
+            "id": "Q01",
+            "question": "What is the general objective of the project?",
+            "relevant_chunks": [
+                39
+            ],
+            "expanded_queries": [
+                "What is the general objective of the project?",
+                "What is the primary goal of the project?",
+                "Can you state the main objective of the project?",
+                "What are the overarching aims of the project?"
+            ],
+            "candidate_pool_size": 86,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.0719,
+            "retrieval_time": 0.0622,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        39,
+                        63,
+                        61,
+                        142,
+                        62
+                    ],
+                    "top10": [
+                        39,
+                        63,
+                        61,
+                        142,
+                        62,
+                        46,
+                        8,
+                        109,
+                        51,
+                        50
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 39,
+                            "rank": 1,
+                            "score": 8.202104568481445
+                        }
+                    ],
+                    "reranking_time": 0.8426
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        39,
+                        61,
+                        63,
+                        62,
+                        118
+                    ],
+                    "top10": [
+                        39,
+                        61,
+                        63,
+                        62,
+                        118,
+                        142,
+                        51,
+                        50,
+                        45,
+                        33
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 39,
+                            "rank": 1,
+                            "score": 1.2558116912841797
+                        }
+                    ],
+                    "reranking_time": 0.8225
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        39,
+                        61,
+                        63,
+                        62,
+                        118
+                    ],
+                    "top10": [
+                        39,
+                        61,
+                        63,
+                        62,
+                        118,
+                        142,
+                        51,
+                        33,
+                        50,
+                        45
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 39,
+                            "rank": 1,
+                            "score": 1.2558116912841797
+                        }
+                    ],
+                    "reranking_time": 2.5791
+                }
+            }
+        },
+        {
+            "id": "Q02",
+            "question": "Why was Ilam District selected as the study area?",
+            "relevant_chunks": [
+                65
+            ],
+            "expanded_queries": [
+                "Why was Ilam District selected as the study area?",
+                "What was the rationale for choosing Ilam District as the study area for landslide susceptibility?",
+                "For what reasons was Ilam District designated as the study area regarding landslide susceptibility?",
+                "What justified the selection of Ilam District as the study area for landslide susceptibility?"
+            ],
+            "candidate_pool_size": 94,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.559,
+            "retrieval_time": 0.0659,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        65,
+                        37,
+                        38,
+                        40,
+                        25
+                    ],
+                    "top10": [
+                        65,
+                        37,
+                        38,
+                        40,
+                        25,
+                        140,
+                        42,
+                        46,
+                        6,
+                        45
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 65,
+                            "rank": 1,
+                            "score": 7.175098419189453
+                        }
+                    ],
+                    "reranking_time": 1.0265
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        65,
+                        40,
+                        6,
+                        37,
+                        39
+                    ],
+                    "top10": [
+                        65,
+                        40,
+                        6,
+                        37,
+                        39,
+                        45,
+                        140,
+                        41,
+                        46,
+                        64
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 65,
+                            "rank": 1,
+                            "score": 6.826627254486084
+                        }
+                    ],
+                    "reranking_time": 1.0645
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        65,
+                        40,
+                        45,
+                        37,
+                        6
+                    ],
+                    "top10": [
+                        65,
+                        40,
+                        45,
+                        37,
+                        6,
+                        42,
+                        41,
+                        39,
+                        46,
+                        140
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 65,
+                            "rank": 1,
+                            "score": 6.826627254486084
+                        }
+                    ],
+                    "reranking_time": 3.233
+                }
+            }
+        },
+        {
+            "id": "Q03",
+            "question": "What are the major rivers in Ilam District?",
+            "relevant_chunks": [
+                67,
+                68
+            ],
+            "expanded_queries": [
+                "What are the major rivers in Ilam District?",
+                "What are the primary rivers flowing through Ilam District?",
+                "Which major rivers are located in Ilam District?",
+                "Can you identify the principal rivers of Ilam District?"
+            ],
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.0165,
+            "retrieval_time": 0.0663,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        67,
+                        35,
+                        37,
+                        70,
+                        69
+                    ],
+                    "top10": [
+                        67,
+                        35,
+                        37,
+                        70,
+                        69,
+                        38,
+                        6,
+                        34,
+                        36,
+                        65
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 67,
+                            "rank": 1,
+                            "score": 8.151834487915039
+                        },
+                        {
+                            "chunk_index": 68,
+                            "rank": 27,
+                            "score": -7.996959686279297
+                        }
+                    ],
+                    "reranking_time": 1.0797
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        67,
+                        37,
+                        6,
+                        70,
+                        35
+                    ],
+                    "top10": [
+                        67,
+                        37,
+                        6,
+                        70,
+                        35,
+                        146,
+                        38,
+                        69,
+                        36,
+                        42
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 67,
+                            "rank": 1,
+                            "score": 6.178466796875
+                        },
+                        {
+                            "chunk_index": 68,
+                            "rank": 19,
+                            "score": -5.684767723083496
+                        }
+                    ],
+                    "reranking_time": 1.1006
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        67,
+                        37,
+                        35,
+                        38,
+                        69
+                    ],
+                    "top10": [
+                        67,
+                        37,
+                        35,
+                        38,
+                        69,
+                        6,
+                        70,
+                        34,
+                        65,
+                        146
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 67,
+                            "rank": 1,
+                            "score": 7.57228946685791
+                        },
+                        {
+                            "chunk_index": 68,
+                            "rank": 24,
+                            "score": -5.684767723083496
+                        }
+                    ],
+                    "reranking_time": 3.171
+                }
+            }
+        },
+        {
+            "id": "Q04",
+            "question": "What datasets were collected for landslide susceptibility mapping?",
+            "relevant_chunks": [
+                71,
+                72
+            ],
+            "expanded_queries": [
+                "What datasets were collected for landslide susceptibility mapping?",
+                "Which datasets were utilized in landslide susceptibility mapping?",
+                "What data sources are gathered for landslide susceptibility mapping?",
+                "Which data layers are collected for landslide susceptibility mapping?"
+            ],
+            "candidate_pool_size": 86,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.4521,
+            "retrieval_time": 0.0617,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        71,
+                        64,
+                        95,
+                        6,
+                        113
+                    ],
+                    "top10": [
+                        71,
+                        64,
+                        95,
+                        6,
+                        113,
+                        139,
+                        45,
+                        105,
+                        118,
+                        119
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 71,
+                            "rank": 1,
+                            "score": 9.119146347045898
+                        },
+                        {
+                            "chunk_index": 72,
+                            "rank": 43,
+                            "score": 1.0390452146530151
+                        }
+                    ],
+                    "reranking_time": 0.9857
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        71,
+                        95,
+                        64,
+                        6,
+                        113
+                    ],
+                    "top10": [
+                        71,
+                        95,
+                        64,
+                        6,
+                        113,
+                        105,
+                        45,
+                        119,
+                        139,
+                        136
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 71,
+                            "rank": 1,
+                            "score": 7.681130886077881
+                        },
+                        {
+                            "chunk_index": 72,
+                            "rank": 59,
+                            "score": -0.7692729830741882
+                        }
+                    ],
+                    "reranking_time": 0.9695
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        71,
+                        95,
+                        64,
+                        45,
+                        113
+                    ],
+                    "top10": [
+                        71,
+                        95,
+                        64,
+                        45,
+                        113,
+                        6,
+                        105,
+                        119,
+                        139,
+                        136
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 71,
+                            "rank": 1,
+                            "score": 8.24492359161377
+                        },
+                        {
+                            "chunk_index": 72,
+                            "rank": 55,
+                            "score": -0.01698940247297287
+                        }
+                    ],
+                    "reranking_time": 2.8994
+                }
+            }
+        },
+        {
+            "id": "Q05",
+            "question": "Which coordinate reference system was used in the study?",
+            "relevant_chunks": [
+                91
+            ],
+            "expanded_queries": [
+                "Which coordinate reference system was used in the study?",
+                "What coordinate reference system was utilized in the research?",
+                "Which coordinate reference system was applied for the study?",
+                "What coordinate reference system was employed in this investigation?"
+            ],
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.6408,
+            "retrieval_time": 0.0666,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        91,
+                        6,
+                        15,
+                        84,
+                        82
+                    ],
+                    "top10": [
+                        91,
+                        6,
+                        15,
+                        84,
+                        82,
+                        89,
+                        73,
+                        95,
+                        81,
+                        77
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 91,
+                            "rank": 1,
+                            "score": 7.387584686279297
+                        }
+                    ],
+                    "reranking_time": 1.0333
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        91,
+                        15,
+                        6,
+                        82,
+                        84
+                    ],
+                    "top10": [
+                        91,
+                        15,
+                        6,
+                        82,
+                        84,
+                        44,
+                        98,
+                        92,
+                        73,
+                        95
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 91,
+                            "rank": 1,
+                            "score": 5.555970191955566
+                        }
+                    ],
+                    "reranking_time": 1.0299
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        91,
+                        6,
+                        15,
+                        82,
+                        105
+                    ],
+                    "top10": [
+                        91,
+                        6,
+                        15,
+                        82,
+                        105,
+                        113,
+                        84,
+                        45,
+                        73,
+                        98
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 91,
+                            "rank": 1,
+                            "score": 6.580521583557129
+                        }
+                    ],
+                    "reranking_time": 3.0405
+                }
+            }
+        },
+        {
+            "id": "Q06",
+            "question": "Which resampling methods were used for categorical and continuous raster data?",
+            "relevant_chunks": [
+                92
+            ],
+            "expanded_queries": [
+                "Which resampling methods were used for categorical and continuous raster data?",
+                "What resampling methods were applied to continuous and categorical raster data?",
+                "For categorical and continuous raster data, which resampling techniques were used?",
+                "Which methods of resampling were utilized for continuous versus categorical raster datasets?"
+            ],
+            "candidate_pool_size": 95,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.8228,
+            "retrieval_time": 0.1052,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        92,
+                        89,
+                        91,
+                        46,
+                        94
+                    ],
+                    "top10": [
+                        92,
+                        89,
+                        91,
+                        46,
+                        94,
+                        105,
+                        113,
+                        15,
+                        73,
+                        64
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 92,
+                            "rank": 1,
+                            "score": 8.909080505371094
+                        }
+                    ],
+                    "reranking_time": 1.1403
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        92,
+                        89,
+                        91,
+                        105,
+                        113
+                    ],
+                    "top10": [
+                        92,
+                        89,
+                        91,
+                        105,
+                        113,
+                        46,
+                        94,
+                        64,
+                        15,
+                        73
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 92,
+                            "rank": 1,
+                            "score": 8.54515266418457
+                        }
+                    ],
+                    "reranking_time": 1.1565
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        92,
+                        89,
+                        91,
+                        105,
+                        113
+                    ],
+                    "top10": [
+                        92,
+                        89,
+                        91,
+                        105,
+                        113,
+                        46,
+                        94,
+                        64,
+                        97,
+                        15
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 92,
+                            "rank": 1,
+                            "score": 8.66141128540039
+                        }
+                    ],
+                    "reranking_time": 4.1222
+                }
+            }
+        },
+        {
+            "id": "Q07",
+            "question": "What does the Topographic Wetness Index measure?",
+            "relevant_chunks": [
+                78,
+                79
+            ],
+            "expanded_queries": [
+                "What does the Topographic Wetness Index measure?",
+                "What parameters are evaluated by the Topographic Wetness Index in landslide susceptibility assessments?",
+                "How does the Topographic Wetness Index quantify hydrological conditions for landslide susceptibility?",
+                "What is the physical quantity measured by the Topographic Wetness Index for landslide susceptibility mapping?"
+            ],
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.947,
+            "retrieval_time": 0.0959,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        78,
+                        79,
+                        80,
+                        115,
+                        81
+                    ],
+                    "top10": [
+                        78,
+                        79,
+                        80,
+                        115,
+                        81,
+                        14,
+                        6,
+                        71,
+                        25,
+                        74
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 78,
+                            "rank": 1,
+                            "score": 8.408407211303711
+                        },
+                        {
+                            "chunk_index": 79,
+                            "rank": 2,
+                            "score": 6.665831089019775
+                        }
+                    ],
+                    "reranking_time": 1.1947
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 0.2
+                    },
+                    "top5": [
+                        6,
+                        71,
+                        138,
+                        115,
+                        78
+                    ],
+                    "top10": [
+                        6,
+                        71,
+                        138,
+                        115,
+                        78,
+                        127,
+                        46,
+                        80,
+                        136,
+                        119
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 78,
+                            "rank": 5,
+                            "score": 2.5935277938842773
+                        },
+                        {
+                            "chunk_index": 79,
+                            "rank": 22,
+                            "score": 0.7687164545059204
+                        }
+                    ],
+                    "reranking_time": 1.5657
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.3333333333333333
+                    },
+                    "top5": [
+                        6,
+                        71,
+                        78,
+                        138,
+                        79
+                    ],
+                    "top10": [
+                        6,
+                        71,
+                        78,
+                        138,
+                        79,
+                        115,
+                        80,
+                        127,
+                        46,
+                        136
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 78,
+                            "rank": 3,
+                            "score": 4.513577938079834
+                        },
+                        {
+                            "chunk_index": 79,
+                            "rank": 5,
+                            "score": 3.2658298015594482
+                        }
+                    ],
+                    "reranking_time": 4.7081
+                }
+            }
+        },
+        {
+            "id": "Q08",
+            "question": "What does the Topographic Ruggedness Index measure?",
+            "relevant_chunks": [
+                80
+            ],
+            "expanded_queries": [
+                "What does the Topographic Ruggedness Index measure?",
+                "How is the Topographic Ruggedness Index defined and measured?",
+                "What does the Topographic Ruggedness Index quantify?",
+                "Can you explain the measurement of the Topographic Ruggedness Index?"
+            ],
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.8639,
+            "retrieval_time": 0.0874,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        80,
+                        81,
+                        78,
+                        79,
+                        115
+                    ],
+                    "top10": [
+                        80,
+                        81,
+                        78,
+                        79,
+                        115,
+                        14,
+                        71,
+                        25,
+                        6,
+                        74
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 80,
+                            "rank": 1,
+                            "score": 9.373266220092773
+                        }
+                    ],
+                    "reranking_time": 1.0467
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        80,
+                        81,
+                        79,
+                        78,
+                        115
+                    ],
+                    "top10": [
+                        80,
+                        81,
+                        79,
+                        78,
+                        115,
+                        14,
+                        25,
+                        71,
+                        6,
+                        74
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 80,
+                            "rank": 1,
+                            "score": 8.025960922241211
+                        }
+                    ],
+                    "reranking_time": 1.2529
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        80,
+                        81,
+                        79,
+                        78,
+                        115
+                    ],
+                    "top10": [
+                        80,
+                        81,
+                        79,
+                        78,
+                        115,
+                        14,
+                        71,
+                        25,
+                        6,
+                        74
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 80,
+                            "rank": 1,
+                            "score": 8.4937105178833
+                        }
+                    ],
+                    "reranking_time": 3.7655
+                }
+            }
+        },
+        {
+            "id": "Q09",
+            "question": "Why are areas closer to roads more susceptible to landslides?",
+            "relevant_chunks": [
+                82
+            ],
+            "expanded_queries": [
+                "Why are areas closer to roads more susceptible to landslides?",
+                "What causes regions adjacent to roads to exhibit higher landslide susceptibility?",
+                "Why do zones situated near roadways experience increased landslide susceptibility?",
+                "What factors make areas in close proximity to roads have greater landslide susceptibility?"
+            ],
+            "candidate_pool_size": 97,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.6653,
+            "retrieval_time": 0.0932,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        82,
+                        133,
+                        37,
+                        83,
+                        43
+                    ],
+                    "top10": [
+                        82,
+                        133,
+                        37,
+                        83,
+                        43,
+                        34,
+                        116,
+                        115,
+                        41,
+                        84
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 82,
+                            "rank": 1,
+                            "score": 7.264390468597412
+                        }
+                    ],
+                    "reranking_time": 1.3138
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.0,
+                        "recall@5": 0.0,
+                        "recall@10": 0.0,
+                        "mrr@10": 0.0
+                    },
+                    "top5": [
+                        133,
+                        43,
+                        134,
+                        116,
+                        136
+                    ],
+                    "top10": [
+                        133,
+                        43,
+                        134,
+                        116,
+                        136,
+                        6,
+                        41,
+                        138,
+                        30,
+                        37
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 82,
+                            "rank": 24,
+                            "score": -1.3963205814361572
+                        }
+                    ],
+                    "reranking_time": 1.4138
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.0,
+                        "recall@5": 0.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.125
+                    },
+                    "top5": [
+                        133,
+                        138,
+                        116,
+                        43,
+                        127
+                    ],
+                    "top10": [
+                        133,
+                        138,
+                        116,
+                        43,
+                        127,
+                        134,
+                        6,
+                        82,
+                        115,
+                        136
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 82,
+                            "rank": 8,
+                            "score": 2.455049514770508
+                        }
+                    ],
+                    "reranking_time": 4.3047
+                }
+            }
+        },
+        {
+            "id": "Q10",
+            "question": "How can proximity to rivers influence landslide occurrence?",
+            "relevant_chunks": [
+                84
+            ],
+            "expanded_queries": [
+                "How can proximity to rivers influence landslide occurrence?",
+                "What role does proximity to rivers play in landslide susceptibility?",
+                "How does the distance to rivers affect landslide susceptibility?",
+                "In what ways does proximity to rivers impact landslide susceptibility?"
+            ],
+            "candidate_pool_size": 85,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.1796,
+            "retrieval_time": 0.0641,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        84,
+                        43,
+                        116,
+                        127,
+                        71
+                    ],
+                    "top10": [
+                        84,
+                        43,
+                        116,
+                        127,
+                        71,
+                        83,
+                        140,
+                        138,
+                        73,
+                        6
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 84,
+                            "rank": 1,
+                            "score": 6.691009998321533
+                        }
+                    ],
+                    "reranking_time": 0.9395
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        84,
+                        43,
+                        68,
+                        133,
+                        127
+                    ],
+                    "top10": [
+                        84,
+                        43,
+                        68,
+                        133,
+                        127,
+                        138,
+                        116,
+                        6,
+                        71,
+                        42
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 84,
+                            "rank": 1,
+                            "score": 4.947443008422852
+                        }
+                    ],
+                    "reranking_time": 1.2248
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        84,
+                        116,
+                        43,
+                        127,
+                        68
+                    ],
+                    "top10": [
+                        84,
+                        116,
+                        43,
+                        127,
+                        68,
+                        133,
+                        138,
+                        6,
+                        71,
+                        97
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 84,
+                            "rank": 1,
+                            "score": 6.863336086273193
+                        }
+                    ],
+                    "reranking_time": 3.7395
+                }
+            }
+        },
+        {
+            "id": "Q11",
+            "question": "What is flow accumulation?",
+            "relevant_chunks": [
+                86
+            ],
+            "expanded_queries": [
+                "What is flow accumulation?",
+                "Define flow accumulation",
+                "What does flow accumulation mean",
+                "Explain the term flow accumulation"
+            ],
+            "candidate_pool_size": 104,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.0278,
+            "retrieval_time": 0.0556,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        86,
+                        87,
+                        116,
+                        15,
+                        90
+                    ],
+                    "top10": [
+                        86,
+                        87,
+                        116,
+                        15,
+                        90,
+                        26,
+                        78,
+                        127,
+                        6,
+                        138
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 86,
+                            "rank": 1,
+                            "score": 8.073122024536133
+                        }
+                    ],
+                    "reranking_time": 1.1948
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        86,
+                        87,
+                        116,
+                        15,
+                        90
+                    ],
+                    "top10": [
+                        86,
+                        87,
+                        116,
+                        15,
+                        90,
+                        26,
+                        78,
+                        6,
+                        127,
+                        71
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 86,
+                            "rank": 1,
+                            "score": 7.578881740570068
+                        }
+                    ],
+                    "reranking_time": 1.3434
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        86,
+                        87,
+                        116,
+                        15,
+                        90
+                    ],
+                    "top10": [
+                        86,
+                        87,
+                        116,
+                        15,
+                        90,
+                        26,
+                        78,
+                        127,
+                        138,
+                        6
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 86,
+                            "rank": 1,
+                            "score": 8.722230911254883
+                        }
+                    ],
+                    "reranking_time": 4.0842
+                }
+            }
+        },
+        {
+            "id": "Q12",
+            "question": "What is the purpose of a landslide inventory map?",
+            "relevant_chunks": [
+                95,
+                96
+            ],
+            "expanded_queries": [
+                "What is the purpose of a landslide inventory map?",
+                "What objective does a landslide inventory map serve",
+                "Why is a landslide inventory map used",
+                "What is the function of a landslide inventory map"
+            ],
+            "candidate_pool_size": 91,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.6139,
+            "retrieval_time": 0.0695,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        95,
+                        96,
+                        64,
+                        72,
+                        40
+                    ],
+                    "top10": [
+                        95,
+                        96,
+                        64,
+                        72,
+                        40,
+                        142,
+                        39,
+                        16,
+                        73,
+                        45
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 95,
+                            "rank": 1,
+                            "score": 7.793730735778809
+                        },
+                        {
+                            "chunk_index": 96,
+                            "rank": 2,
+                            "score": 3.5874109268188477
+                        }
+                    ],
+                    "reranking_time": 1.0889
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        95,
+                        39,
+                        96,
+                        64,
+                        72
+                    ],
+                    "top10": [
+                        95,
+                        39,
+                        96,
+                        64,
+                        72,
+                        40,
+                        16,
+                        26,
+                        142,
+                        139
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 95,
+                            "rank": 1,
+                            "score": 6.075588226318359
+                        },
+                        {
+                            "chunk_index": 96,
+                            "rank": 3,
+                            "score": 2.034254550933838
+                        }
+                    ],
+                    "reranking_time": 1.1789
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        95,
+                        40,
+                        96,
+                        64,
+                        39
+                    ],
+                    "top10": [
+                        95,
+                        40,
+                        96,
+                        64,
+                        39,
+                        72,
+                        45,
+                        26,
+                        6,
+                        16
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 95,
+                            "rank": 1,
+                            "score": 8.496012687683105
+                        },
+                        {
+                            "chunk_index": 96,
+                            "rank": 3,
+                            "score": 3.9579832553863525
+                        }
+                    ],
+                    "reranking_time": 3.6612
+                }
+            }
+        },
+        {
+            "id": "Q13",
+            "question": "How does bootstrap aggregation work in Random Forest?",
+            "relevant_chunks": [
+                101
+            ],
+            "expanded_queries": [
+                "How does bootstrap aggregation work in Random Forest?",
+                "How does bootstrap aggregation function within Random Forest?",
+                "In the context of Random Forest, what is the mechanism of bootstrap aggregation?",
+                "What is the role of bootstrap aggregation in Random Forest algorithms?"
+            ],
+            "candidate_pool_size": 95,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.9731,
+            "retrieval_time": 0.0677,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        101,
+                        98,
+                        17,
+                        107,
+                        121
+                    ],
+                    "top10": [
+                        101,
+                        98,
+                        17,
+                        107,
+                        121,
+                        102,
+                        138,
+                        122,
+                        45,
+                        123
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 101,
+                            "rank": 1,
+                            "score": 5.4500250816345215
+                        }
+                    ],
+                    "reranking_time": 1.1358
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        101,
+                        98,
+                        17,
+                        102,
+                        121
+                    ],
+                    "top10": [
+                        101,
+                        98,
+                        17,
+                        102,
+                        121,
+                        138,
+                        122,
+                        123,
+                        107,
+                        120
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 101,
+                            "rank": 1,
+                            "score": 4.418092727661133
+                        }
+                    ],
+                    "reranking_time": 1.406
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.5
+                    },
+                    "top5": [
+                        98,
+                        101,
+                        17,
+                        107,
+                        141
+                    ],
+                    "top10": [
+                        98,
+                        101,
+                        17,
+                        107,
+                        141,
+                        102,
+                        121,
+                        138,
+                        127,
+                        122
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 101,
+                            "rank": 2,
+                            "score": 4.418092727661133
+                        }
+                    ],
+                    "reranking_time": 4.1964
+                }
+            }
+        },
+        {
+            "id": "Q14",
+            "question": "Why does Random Forest use random feature selection?",
+            "relevant_chunks": [
+                102
+            ],
+            "expanded_queries": [
+                "Why does Random Forest use random feature selection?",
+                "What is the reason Random Forest uses random feature selection?",
+                "Why does the Random Forest algorithm employ random feature selection?",
+                "For what reason does Random Forest utilize random feature selection?"
+            ],
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.7588,
+            "retrieval_time": 0.0961,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.5
+                    },
+                    "top5": [
+                        98,
+                        102,
+                        127,
+                        138,
+                        28
+                    ],
+                    "top10": [
+                        98,
+                        102,
+                        127,
+                        138,
+                        28,
+                        121,
+                        124,
+                        126,
+                        141,
+                        122
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 102,
+                            "rank": 2,
+                            "score": 5.13103723526001
+                        }
+                    ],
+                    "reranking_time": 1.2812
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.5
+                    },
+                    "top5": [
+                        98,
+                        102,
+                        127,
+                        28,
+                        138
+                    ],
+                    "top10": [
+                        98,
+                        102,
+                        127,
+                        28,
+                        138,
+                        121,
+                        141,
+                        124,
+                        126,
+                        17
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 102,
+                            "rank": 2,
+                            "score": 4.423672676086426
+                        }
+                    ],
+                    "reranking_time": 1.4771
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.5
+                    },
+                    "top5": [
+                        98,
+                        102,
+                        127,
+                        107,
+                        28
+                    ],
+                    "top10": [
+                        98,
+                        102,
+                        127,
+                        107,
+                        28,
+                        138,
+                        141,
+                        124,
+                        121,
+                        126
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 102,
+                            "rank": 2,
+                            "score": 4.926418304443359
+                        }
+                    ],
+                    "reranking_time": 4.4136
+                }
+            }
+        },
+        {
+            "id": "Q15",
+            "question": "How does Random Forest generate its final prediction?",
+            "relevant_chunks": [
+                103
+            ],
+            "expanded_queries": [
+                "How does Random Forest generate its final prediction?",
+                "What is the mechanism behind Random Forest final prediction generation?",
+                "How does the Random Forest algorithm compute its final output?",
+                "In what way does Random Forest produce its ultimate prediction?"
+            ],
+            "candidate_pool_size": 104,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.6929,
+            "retrieval_time": 0.1074,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.0,
+                        "recall@5": 0.0,
+                        "recall@10": 0.0,
+                        "mrr@10": 0.0
+                    },
+                    "top5": [
+                        98,
+                        111,
+                        126,
+                        122,
+                        28
+                    ],
+                    "top10": [
+                        98,
+                        111,
+                        126,
+                        122,
+                        28,
+                        120,
+                        107,
+                        125,
+                        123,
+                        124
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 103,
+                            "rank": 15,
+                            "score": -2.8530468940734863
+                        }
+                    ],
+                    "reranking_time": 1.2172
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.0,
+                        "recall@5": 0.0,
+                        "recall@10": 0.0,
+                        "mrr@10": 0.0
+                    },
+                    "top5": [
+                        98,
+                        107,
+                        126,
+                        111,
+                        122
+                    ],
+                    "top10": [
+                        98,
+                        107,
+                        126,
+                        111,
+                        122,
+                        28,
+                        120,
+                        123,
+                        141,
+                        124
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 103,
+                            "rank": 26,
+                            "score": -8.610952377319336
+                        }
+                    ],
+                    "reranking_time": 1.3314
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.0,
+                        "recall@5": 0.0,
+                        "recall@10": 0.0,
+                        "mrr@10": 0.0
+                    },
+                    "top5": [
+                        98,
+                        111,
+                        122,
+                        126,
+                        120
+                    ],
+                    "top10": [
+                        98,
+                        111,
+                        122,
+                        126,
+                        120,
+                        107,
+                        28,
+                        125,
+                        123,
+                        124
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 103,
+                            "rank": 15,
+                            "score": -3.2661068439483643
+                        }
+                    ],
+                    "reranking_time": 3.9447
+                }
+            }
+        },
+        {
+            "id": "Q16",
+            "question": "How was the dataset divided for Random Forest training and testing?",
+            "relevant_chunks": [
+                104
+            ],
+            "expanded_queries": [
+                "How was the dataset divided for Random Forest training and testing?",
+                "What data splitting strategy was used for Random Forest training and testing in landslide susceptibility modeling?",
+                "How did the researchers partition the dataset for the Random Forest training and testing phases of landslide susceptibility assessment?",
+                "In what ratio was the dataset separated for training and evaluating the Random Forest model for landslide susceptibility?"
+            ],
+            "candidate_pool_size": 99,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.0249,
+            "retrieval_time": 0.0621,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.3333333333333333
+                    },
+                    "top5": [
+                        101,
+                        124,
+                        104,
+                        97,
+                        98
+                    ],
+                    "top10": [
+                        101,
+                        124,
+                        104,
+                        97,
+                        98,
+                        123,
+                        128,
+                        28,
+                        16,
+                        102
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 104,
+                            "rank": 3,
+                            "score": 2.5893125534057617
+                        }
+                    ],
+                    "reranking_time": 1.1731
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.0,
+                        "recall@5": 0.0,
+                        "recall@10": 0.0,
+                        "mrr@10": 0.0
+                    },
+                    "top5": [
+                        98,
+                        97,
+                        128,
+                        138,
+                        119
+                    ],
+                    "top10": [
+                        98,
+                        97,
+                        128,
+                        138,
+                        119,
+                        6,
+                        129,
+                        64,
+                        45,
+                        89
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 104,
+                            "rank": 75,
+                            "score": -6.475091934204102
+                        }
+                    ],
+                    "reranking_time": 1.4416
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.0,
+                        "recall@5": 0.0,
+                        "recall@10": 0.0,
+                        "mrr@10": 0.0
+                    },
+                    "top5": [
+                        98,
+                        97,
+                        128,
+                        138,
+                        119
+                    ],
+                    "top10": [
+                        98,
+                        97,
+                        128,
+                        138,
+                        119,
+                        6,
+                        129,
+                        113,
+                        105,
+                        64
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 104,
+                            "rank": 32,
+                            "score": -0.01233731210231781
+                        }
+                    ],
+                    "reranking_time": 4.3686
+                }
+            }
+        },
+        {
+            "id": "Q17",
+            "question": "How does the gradient boosting mechanism work in XGBoost?",
+            "relevant_chunks": [
+                109
+            ],
+            "expanded_queries": [
+                "How does the gradient boosting mechanism work in XGBoost?",
+                "What is the gradient boosting mechanism process in XGBoost?",
+                "Explain how the gradient boosting mechanism operates within XGBoost.",
+                "How does XGBoost implement the gradient boosting mechanism?"
+            ],
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.8433,
+            "retrieval_time": 0.0566,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123
+                    ],
+                    "top10": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123,
+                        108,
+                        110,
+                        139,
+                        113,
+                        114
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 109,
+                            "rank": 1,
+                            "score": 8.31248664855957
+                        }
+                    ],
+                    "reranking_time": 1.0342
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123
+                    ],
+                    "top10": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123,
+                        139,
+                        113,
+                        27,
+                        110,
+                        108
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 109,
+                            "rank": 1,
+                            "score": 8.255218505859375
+                        }
+                    ],
+                    "reranking_time": 1.1677
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123
+                    ],
+                    "top10": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123,
+                        110,
+                        139,
+                        108,
+                        113,
+                        114
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 109,
+                            "rank": 1,
+                            "score": 8.261669158935547
+                        }
+                    ],
+                    "reranking_time": 3.4297
+                }
+            }
+        },
+        {
+            "id": "Q18",
+            "question": "How does regularization help XGBoost?",
+            "relevant_chunks": [
+                110
+            ],
+            "expanded_queries": [
+                "How does regularization help XGBoost?",
+                "In what ways does regularization improve XGBoost performance",
+                "Why is regularization beneficial for XGBoost models",
+                "How does regularization impact XGBoost learning"
+            ],
+            "candidate_pool_size": 103,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.5908,
+            "retrieval_time": 0.068,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        110,
+                        109,
+                        107,
+                        128,
+                        124
+                    ],
+                    "top10": [
+                        110,
+                        109,
+                        107,
+                        128,
+                        124,
+                        108,
+                        112,
+                        123,
+                        138,
+                        139
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 110,
+                            "rank": 1,
+                            "score": 7.50175142288208
+                        }
+                    ],
+                    "reranking_time": 1.2892
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        110,
+                        109,
+                        107,
+                        123,
+                        124
+                    ],
+                    "top10": [
+                        110,
+                        109,
+                        107,
+                        123,
+                        124,
+                        128,
+                        141,
+                        122,
+                        112,
+                        121
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 110,
+                            "rank": 1,
+                            "score": 6.7768473625183105
+                        }
+                    ],
+                    "reranking_time": 1.4211
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        110,
+                        109,
+                        107,
+                        123,
+                        124
+                    ],
+                    "top10": [
+                        110,
+                        109,
+                        107,
+                        123,
+                        124,
+                        128,
+                        108,
+                        141,
+                        122,
+                        139
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 110,
+                            "rank": 1,
+                            "score": 6.8994293212890625
+                        }
+                    ],
+                    "reranking_time": 4.1399
+                }
+            }
+        },
+        {
+            "id": "Q19",
+            "question": "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+            "relevant_chunks": [
+                123,
+                128
+            ],
+            "expanded_queries": [
+                "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+                "What was the validation ROC-AUC score for Random Forest and XGBoost in landslide susceptibility modeling?",
+                "How did Random Forest and XGBoost perform in terms of validation ROC-AUC for landslide susceptibility?",
+                "What are the validation ROC-AUC values achieved by XGBoost and Random Forest for landslide susceptibility?"
+            ],
+            "candidate_pool_size": 96,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.6879,
+            "retrieval_time": 0.063,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        123,
+                        128,
+                        120,
+                        7,
+                        124
+                    ],
+                    "top10": [
+                        123,
+                        128,
+                        120,
+                        7,
+                        124,
+                        121,
+                        138,
+                        112,
+                        27,
+                        122
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 123,
+                            "rank": 1,
+                            "score": 8.494738578796387
+                        },
+                        {
+                            "chunk_index": 128,
+                            "rank": 2,
+                            "score": 8.003625869750977
+                        }
+                    ],
+                    "reranking_time": 1.3021
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        128,
+                        120,
+                        7,
+                        123,
+                        138
+                    ],
+                    "top10": [
+                        128,
+                        120,
+                        7,
+                        123,
+                        138,
+                        121,
+                        112,
+                        27,
+                        124,
+                        135
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 128,
+                            "rank": 1,
+                            "score": 8.556559562683105
+                        },
+                        {
+                            "chunk_index": 123,
+                            "rank": 4,
+                            "score": 6.42329216003418
+                        }
+                    ],
+                    "reranking_time": 1.4357
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        128,
+                        120,
+                        7,
+                        123,
+                        138
+                    ],
+                    "top10": [
+                        128,
+                        120,
+                        7,
+                        123,
+                        138,
+                        121,
+                        122,
+                        127,
+                        112,
+                        27
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 128,
+                            "rank": 1,
+                            "score": 8.79983901977539
+                        },
+                        {
+                            "chunk_index": 123,
+                            "rank": 4,
+                            "score": 6.509679317474365
+                        }
+                    ],
+                    "reranking_time": 4.2974
+                }
+            }
+        },
+        {
+            "id": "Q20",
+            "question": "Which factors were most influential according to the SHAP analysis?",
+            "relevant_chunks": [
+                126
+            ],
+            "expanded_queries": [
+                "Which factors were most influential according to the SHAP analysis?",
+                "What were the most influential factors according to the SHAP analysis?",
+                "Which variables had the highest importance based on the SHAP analysis?",
+                "According to the SHAP analysis, which features were the most impactful?"
+            ],
+            "candidate_pool_size": 102,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.8765,
+            "retrieval_time": 0.0737,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        126,
+                        138,
+                        114,
+                        106,
+                        43
+                    ],
+                    "top10": [
+                        126,
+                        138,
+                        114,
+                        106,
+                        43,
+                        127,
+                        22,
+                        116,
+                        115,
+                        44
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 126,
+                            "rank": 1,
+                            "score": 8.424989700317383
+                        }
+                    ],
+                    "reranking_time": 1.2486
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        126,
+                        138,
+                        114,
+                        106,
+                        43
+                    ],
+                    "top10": [
+                        126,
+                        138,
+                        114,
+                        106,
+                        43,
+                        22,
+                        127,
+                        116,
+                        115,
+                        44
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 126,
+                            "rank": 1,
+                            "score": 7.917464256286621
+                        }
+                    ],
+                    "reranking_time": 1.374
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        126,
+                        138,
+                        114,
+                        106,
+                        43
+                    ],
+                    "top10": [
+                        126,
+                        138,
+                        114,
+                        106,
+                        43,
+                        22,
+                        127,
+                        116,
+                        46,
+                        115
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 126,
+                            "rank": 1,
+                            "score": 7.917464256286621
+                        }
+                    ],
+                    "reranking_time": 4.1465
+                }
+            }
+        },
+        {
+            "id": "Q21",
+            "question": "Which landslide conditioning factors were identified as dominant by both models?",
+            "relevant_chunks": [
+                127
+            ],
+            "expanded_queries": [
+                "Which landslide conditioning factors were identified as dominant by both models?",
+                "What landslide susceptibility conditioning factors were determined to be dominant by both models?",
+                "Which models identified which landslide susceptibility conditioning factors as dominant?",
+                "What dominant landslide susceptibility conditioning factors were found by both models?"
+            ],
+            "candidate_pool_size": 83,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.1061,
+            "retrieval_time": 0.0751,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        127,
+                        138,
+                        116,
+                        43,
+                        113
+                    ],
+                    "top10": [
+                        127,
+                        138,
+                        116,
+                        43,
+                        113,
+                        105,
+                        126,
+                        47,
+                        114,
+                        97
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 127,
+                            "rank": 1,
+                            "score": 6.779506206512451
+                        }
+                    ],
+                    "reranking_time": 0.9176
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        127,
+                        138,
+                        113,
+                        105,
+                        116
+                    ],
+                    "top10": [
+                        127,
+                        138,
+                        113,
+                        105,
+                        116,
+                        46,
+                        97,
+                        45,
+                        129,
+                        47
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 127,
+                            "rank": 1,
+                            "score": 6.407904624938965
+                        }
+                    ],
+                    "reranking_time": 1.1501
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.5
+                    },
+                    "top5": [
+                        138,
+                        127,
+                        113,
+                        105,
+                        47
+                    ],
+                    "top10": [
+                        138,
+                        127,
+                        113,
+                        105,
+                        47,
+                        116,
+                        97,
+                        45,
+                        46,
+                        43
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 127,
+                            "rank": 2,
+                            "score": 7.0480427742004395
+                        }
+                    ],
+                    "reranking_time": 3.3863
+                }
+            }
+        },
+        {
+            "id": "Q22",
+            "question": "What are the five landslide susceptibility zones?",
+            "relevant_chunks": [
+                130
+            ],
+            "expanded_queries": [
+                "What are the five landslide susceptibility zones?",
+                "What are the five zones of landslide susceptibility?",
+                "Which five categories comprise landslide susceptibility zones?",
+                "Identify the five landslide susceptibility zones."
+            ],
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.6522,
+            "retrieval_time": 0.0657,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 0.3333333333333333
+                    },
+                    "top5": [
+                        105,
+                        113,
+                        130,
+                        41,
+                        117
+                    ],
+                    "top10": [
+                        105,
+                        113,
+                        130,
+                        41,
+                        117,
+                        133,
+                        7,
+                        135,
+                        30,
+                        139
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 130,
+                            "rank": 3,
+                            "score": 7.2998881340026855
+                        }
+                    ],
+                    "reranking_time": 1.1754
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        130,
+                        105,
+                        113,
+                        41,
+                        117
+                    ],
+                    "top10": [
+                        130,
+                        105,
+                        113,
+                        41,
+                        117,
+                        135,
+                        133,
+                        134,
+                        136,
+                        139
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 130,
+                            "rank": 1,
+                            "score": 8.10029125213623
+                        }
+                    ],
+                    "reranking_time": 1.2796
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        130,
+                        105,
+                        113,
+                        117,
+                        41
+                    ],
+                    "top10": [
+                        130,
+                        105,
+                        113,
+                        117,
+                        41,
+                        7,
+                        134,
+                        135,
+                        136,
+                        133
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 130,
+                            "rank": 1,
+                            "score": 8.10029125213623
+                        }
+                    ],
+                    "reranking_time": 3.7939
+                }
+            }
+        },
+        {
+            "id": "Q23",
+            "question": "What are the main limitations of the developed models?",
+            "relevant_chunks": [
+                140,
+                141
+            ],
+            "expanded_queries": [
+                "What are the main limitations of the developed models?",
+                "What are the primary drawbacks of the models developed for landslide susceptibility?",
+                "What are the principal limitations associated with the developed landslide susceptibility models?",
+                "What are the main constraints of the models created for landslide susceptibility?"
+            ],
+            "candidate_pool_size": 107,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.9178,
+            "retrieval_time": 0.0803,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        140,
+                        141,
+                        33,
+                        137,
+                        24
+                    ],
+                    "top10": [
+                        140,
+                        141,
+                        33,
+                        137,
+                        24,
+                        118,
+                        55,
+                        46,
+                        61,
+                        39
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 140,
+                            "rank": 1,
+                            "score": 6.304974555969238
+                        },
+                        {
+                            "chunk_index": 141,
+                            "rank": 2,
+                            "score": 3.4870870113372803
+                        }
+                    ],
+                    "reranking_time": 1.205
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 0.5
+                    },
+                    "top5": [
+                        138,
+                        140,
+                        113,
+                        105,
+                        118
+                    ],
+                    "top10": [
+                        138,
+                        140,
+                        113,
+                        105,
+                        118,
+                        129,
+                        139,
+                        6,
+                        128,
+                        45
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 140,
+                            "rank": 2,
+                            "score": 3.181136131286621
+                        },
+                        {
+                            "chunk_index": 141,
+                            "rank": 86,
+                            "score": -10.758379936218262
+                        }
+                    ],
+                    "reranking_time": 1.4341
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        140,
+                        138,
+                        113,
+                        105,
+                        139
+                    ],
+                    "top10": [
+                        140,
+                        138,
+                        113,
+                        105,
+                        139,
+                        129,
+                        118,
+                        6,
+                        45,
+                        64
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 140,
+                            "rank": 1,
+                            "score": 5.875210762023926
+                        },
+                        {
+                            "chunk_index": 141,
+                            "rank": 69,
+                            "score": -6.838593482971191
+                        }
+                    ],
+                    "reranking_time": 4.3211
+                }
+            }
+        },
+        {
+            "id": "Q24",
+            "question": "What future enhancements were suggested for the project?",
+            "relevant_chunks": [
+                142
+            ],
+            "expanded_queries": [
+                "What future enhancements were suggested for the project?"
+            ],
+            "candidate_pool_size": 75,
+            "candidate_recall": 1.0,
+            "expansion_time": 1.2602,
+            "retrieval_time": 0.0245,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        142,
+                        146,
+                        143,
+                        24,
+                        145
+                    ],
+                    "top10": [
+                        142,
+                        146,
+                        143,
+                        24,
+                        145,
+                        137,
+                        141,
+                        69,
+                        63,
+                        62
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 142,
+                            "rank": 1,
+                            "score": 5.978498458862305
+                        }
+                    ],
+                    "reranking_time": 0.8137
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        142,
+                        146,
+                        143,
+                        24,
+                        145
+                    ],
+                    "top10": [
+                        142,
+                        146,
+                        143,
+                        24,
+                        145,
+                        137,
+                        141,
+                        69,
+                        63,
+                        62
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 142,
+                            "rank": 1,
+                            "score": 5.978498458862305
+                        }
+                    ],
+                    "reranking_time": 0.984
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        142,
+                        146,
+                        143,
+                        24,
+                        145
+                    ],
+                    "top10": [
+                        142,
+                        146,
+                        143,
+                        24,
+                        145,
+                        137,
+                        141,
+                        69,
+                        63,
+                        62
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 142,
+                            "rank": 1,
+                            "score": 5.978498458862305
+                        }
+                    ],
+                    "reranking_time": 0.9817
+                }
+            }
+        },
+        {
+            "id": "Q25",
+            "question": "What are the main conclusions of the landslide susceptibility study?",
+            "relevant_chunks": [
+                138,
+                139
+            ],
+            "expanded_queries": [
+                "What are the main conclusions of the landslide susceptibility study?",
+                "What are the primary findings of the landslide susceptibility study?",
+                "Could you summarize the main conclusions from the landslide susceptibility study?",
+                "What are the key results reported in the landslide susceptibility study?"
+            ],
+            "candidate_pool_size": 87,
+            "candidate_recall": 1.0,
+            "expansion_time": 0.4819,
+            "retrieval_time": 0.087,
+            "strategies": {
+                "Original": {
+                    "metrics": {
+                        "precision@5": 0.4,
+                        "recall@5": 1.0,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        138,
+                        139,
+                        57,
+                        105,
+                        113
+                    ],
+                    "top10": [
+                        138,
+                        139,
+                        57,
+                        105,
+                        113,
+                        6,
+                        136,
+                        133,
+                        45,
+                        42
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 138,
+                            "rank": 1,
+                            "score": 5.829740524291992
+                        },
+                        {
+                            "chunk_index": 139,
+                            "rank": 2,
+                            "score": 4.605227470397949
+                        }
+                    ],
+                    "reranking_time": 1.1299
+                },
+                "Single reformulation": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 1.0,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        138,
+                        6,
+                        42,
+                        136,
+                        105
+                    ],
+                    "top10": [
+                        138,
+                        6,
+                        42,
+                        136,
+                        105,
+                        113,
+                        45,
+                        133,
+                        46,
+                        139
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 138,
+                            "rank": 1,
+                            "score": 5.438507080078125
+                        },
+                        {
+                            "chunk_index": 139,
+                            "rank": 10,
+                            "score": 3.5327985286712646
+                        }
+                    ],
+                    "reranking_time": 1.2166
+                },
+                "Multi-formulation max": {
+                    "metrics": {
+                        "precision@5": 0.2,
+                        "recall@5": 0.5,
+                        "recall@10": 0.5,
+                        "mrr@10": 1.0
+                    },
+                    "top5": [
+                        138,
+                        42,
+                        6,
+                        136,
+                        105
+                    ],
+                    "top10": [
+                        138,
+                        42,
+                        6,
+                        136,
+                        105,
+                        113,
+                        45,
+                        133,
+                        57,
+                        7
+                    ],
+                    "relevant_positions": [
+                        {
+                            "chunk_index": 138,
+                            "rank": 1,
+                            "score": 5.80082893371582
+                        },
+                        {
+                            "chunk_index": 139,
+                            "rank": 11,
+                            "score": 3.5999326705932617
+                        }
+                    ],
+                    "reranking_time": 3.6697
+                }
+            }
+        }
+    ]
+}
