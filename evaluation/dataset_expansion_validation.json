@@ -1,0 +1,427 @@
+{
+  "document": "Sample.pdf",
+  "source_file": "evaluation/sample_chunks.json",
+  "draft_file": "evaluation/dataset_expansion_draft.json",
+  "status": "validated",
+  "summary": {
+    "questions_checked": 50,
+    "supported_questions": 50,
+    "unsupported_questions": 0,
+    "reference_errors": 0,
+    "wording_revisions": [
+      "Q33"
+    ]
+  },
+  "validation_method": "Each question was checked against the text of every chunk listed in its relevant_chunks field. Questions were retained only where the cited text directly supports the requested answer.",
+  "results": [
+    {
+      "id": "Q26",
+      "status": "supported",
+      "relevant_chunks": [
+        65
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q27",
+      "status": "supported",
+      "relevant_chunks": [
+        66
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q28",
+      "status": "supported",
+      "relevant_chunks": [
+        66
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q29",
+      "status": "supported",
+      "relevant_chunks": [
+        67
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q30",
+      "status": "supported",
+      "relevant_chunks": [
+        67,
+        68
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q31",
+      "status": "supported",
+      "relevant_chunks": [
+        69
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q32",
+      "status": "supported",
+      "relevant_chunks": [
+        70
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q33",
+      "status": "supported",
+      "relevant_chunks": [
+        65,
+        66,
+        70
+      ],
+      "note": "Question narrowed to features explicitly described in the cited terrain, climatology, and landslide-event chunks."
+    },
+    {
+      "id": "Q34",
+      "status": "supported",
+      "relevant_chunks": [
+        71
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q35",
+      "status": "supported",
+      "relevant_chunks": [
+        71
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q36",
+      "status": "supported",
+      "relevant_chunks": [
+        71,
+        72
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q37",
+      "status": "supported",
+      "relevant_chunks": [
+        73
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q38",
+      "status": "supported",
+      "relevant_chunks": [
+        74
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q39",
+      "status": "supported",
+      "relevant_chunks": [
+        76
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q40",
+      "status": "supported",
+      "relevant_chunks": [
+        78,
+        79
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q41",
+      "status": "supported",
+      "relevant_chunks": [
+        80
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q42",
+      "status": "supported",
+      "relevant_chunks": [
+        82
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q43",
+      "status": "supported",
+      "relevant_chunks": [
+        84
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q44",
+      "status": "supported",
+      "relevant_chunks": [
+        86
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q45",
+      "status": "supported",
+      "relevant_chunks": [
+        88
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q46",
+      "status": "supported",
+      "relevant_chunks": [
+        89
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q47",
+      "status": "supported",
+      "relevant_chunks": [
+        89,
+        90
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q48",
+      "status": "supported",
+      "relevant_chunks": [
+        91
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q49",
+      "status": "supported",
+      "relevant_chunks": [
+        92
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q50",
+      "status": "supported",
+      "relevant_chunks": [
+        92
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q51",
+      "status": "supported",
+      "relevant_chunks": [
+        93
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q52",
+      "status": "supported",
+      "relevant_chunks": [
+        94
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q53",
+      "status": "supported",
+      "relevant_chunks": [
+        95
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q54",
+      "status": "supported",
+      "relevant_chunks": [
+        95,
+        96
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q55",
+      "status": "supported",
+      "relevant_chunks": [
+        95
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q56",
+      "status": "supported",
+      "relevant_chunks": [
+        115
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q57",
+      "status": "supported",
+      "relevant_chunks": [
+        115
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q58",
+      "status": "supported",
+      "relevant_chunks": [
+        116
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q59",
+      "status": "supported",
+      "relevant_chunks": [
+        116
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q60",
+      "status": "supported",
+      "relevant_chunks": [
+        116
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q61",
+      "status": "supported",
+      "relevant_chunks": [
+        117
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q62",
+      "status": "supported",
+      "relevant_chunks": [
+        118,
+        119
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q63",
+      "status": "supported",
+      "relevant_chunks": [
+        119
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q64",
+      "status": "supported",
+      "relevant_chunks": [
+        122
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q65",
+      "status": "supported",
+      "relevant_chunks": [
+        120
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q66",
+      "status": "supported",
+      "relevant_chunks": [
+        121
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q67",
+      "status": "supported",
+      "relevant_chunks": [
+        123
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q68",
+      "status": "supported",
+      "relevant_chunks": [
+        123
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q69",
+      "status": "supported",
+      "relevant_chunks": [
+        124
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q70",
+      "status": "supported",
+      "relevant_chunks": [
+        125
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q71",
+      "status": "supported",
+      "relevant_chunks": [
+        129
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q72",
+      "status": "supported",
+      "relevant_chunks": [
+        130,
+        131
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q73",
+      "status": "supported",
+      "relevant_chunks": [
+        133
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q74",
+      "status": "supported",
+      "relevant_chunks": [
+        134
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    },
+    {
+      "id": "Q75",
+      "status": "supported",
+      "relevant_chunks": [
+        136
+      ],
+      "note": "Question and cited chunk references are supported by the source text."
+    }
+  ]
+}
