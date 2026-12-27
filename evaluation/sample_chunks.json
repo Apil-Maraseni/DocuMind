@@ -1,0 +1,1079 @@
+[
+  {
+    "chunk_index": 0,
+    "pages": [
+      1,
+      2
+    ],
+    "text": "TRIBHUVAN UNIVERSITY INSTITUTE OF ENGINEERING\n\nADVANCED COLLEGE OF ENGINEERING AND MANAGEMENT\n\nDEPARTMENT OF ELECTRONICS AND COMPUTER ENGINEERING\n\nKALANKI, KATHMANDU\n\nA Minor Project Final Defense Report On\n\n“MACHINE LEARNING APPLICATION IN LANDSLIDE\n\nSUSCEPTIBILITY MAPPING”\n\nCT-654\n\nSubmitted by:\n\nApil Maraseni (ACE079BCT012)\n\nAviskar Poudel (ACE079BCT013)\n\nAyush Joshi (ACE079BCT015)\n\nSupervisors:\n\nDr. Bipun Man Pati\n\nEr. Sailesh Singh\n\nA Minor Project Final Report submitted to the Department of Electronics and Computer Engineering in the partial fulfillment of the requirements for degree of\n\nBachelor of Engineering in Computer Engineering\n\nKathmandu, Nepal\n\nMarch 25, 2026\n\nTRIBHUVAN UNIVERSITY INSTITUTE OF ENGINEERING ADVANCED COLLEGE OF ENGINEERING AND MANAGEMENT DEPARTMENT OF ELECTRONICS AND COMPUTER ENGINEERING\n\nLETTER OF APPROVAL\n\nThe undersigned certify that they have read and recommended to the Institute"
+  },
+  {
+    "chunk_index": 1,
+    "pages": [
+      2
+    ],
+    "text": "of Engineering for acceptance, a project report entitled “Machine Learning Application in Landslide Susceptibility Mapping”\n\nsubmitted by:\n\nApil Maraseni (ACE079BCT012) Aviskar Poudel (ACE079BCT013)\n\nAyush Joshi (ACE079BCT015)\n\n........................................\n\nProject Supervisor\n\nDr. Bipun Man Pati\n\n........................................\n\nProject Supervisor\n\nEr. Sailesh Singh"
+  },
+  {
+    "chunk_index": 2,
+    "pages": [
+      2,
+      3
+    ],
+    "text": "........................................\n\nHead of Department\n\nEr. Roshani Ghimire Department of Computer and Electronics Engineering\n\nDate:\n\nCOPYRIGHT"
+  },
+  {
+    "chunk_index": 3,
+    "pages": [
+      3,
+      4
+    ],
+    "text": "The author has agreed that the library, Advanced College of Engineering and Management, may make this report freely available for inspection. Moreover, the author has agreed that permission for extensive copying of this project report for scholarly purposes may be granted by the supervisors who supervised the project work recorded herein or, in their absence, by the Head of the Department wherein the project was done. It is understood that recognition will be given to the report’s author and the Department of Electronics and Computer Engineering, Advanced College of Engineering and Management for any use of the material of this project report. Copying publication or the other use of this project for financial gain without the approval of the Department an author’s written permission is prohibited.\n\nRequest for permission to copy or to make any other use of the material in this report in whole or in should be addressed to:\n\nHead of Department Department of Electronics and Computer Engineering Advanced College of Engineering and Management Kalanki, Kathmandu Nepal\n\nACKNOWLEDGEMENT"
+  },
+  {
+    "chunk_index": 4,
+    "pages": [
+      4
+    ],
+    "text": "We take this opportunity to express our deepest and sincere gratitude to our Project Supervisor Dr. Bipun Man Pati Sr. Assistant Professor and Chief of AI Research Center and Er. Sailesh Singh Lab Instructor for their insightful advice, motivating suggestions, invaluable guidance, help, and support in the successful completion of this project, and also for their constant encouragement and advice throughout our Bachelor’s program.\n\nWe express our deep gratitude to Er. Roshani Ghimire, Head of the Department of Electronics and Computer Engineering, Dr. Raksha Dangol and Er. Navaraj Banstola, Deputy Head, Department Of Electronics and Computer Engineering, for their regular support, cooperation, and coordination. The in-time facilities provided by the department throughout the Bachelor’s program are also equally acknowledgeable."
+  },
+  {
+    "chunk_index": 5,
+    "pages": [
+      4,
+      5
+    ],
+    "text": "We would like to convey our thanks to the teaching and non-teaching staff of the Department of Electronics and Computer Engineering,ACEM for their invaluable help and support till the date. We are also grateful to all our classmates for their help, encouragement and invaluable suggestions.\n\nFinally, yet more importantly, I would like to express our deep appreciation to our grandparents, parents, and siblings for their perpetual support and encouragement throughout the Bachelor’s degree period.\n\nApil Maraseni ACE079BCT012 Aviskar Poudel ACE079BCT013 Ayush Joshi ACE079BCT015\n\nABSTRACT"
+  },
+  {
+    "chunk_index": 6,
+    "pages": [
+      5
+    ],
+    "text": "Landslides are a recurring hazard in Ilam district, Nepal, causing significant damage to infrastructure, agriculture, and communities. This study aimed to assess landslide susceptibility in the region using machine learning-based predictive modeling. A comprehensive dataset of environmental and anthropogenic factors, including slope, aspect, Topographic Wetness Index (TWI), Topographic Roughness Index (TRI), land cover, elevation (DEM), distance to roads, distance to rivers, and flow accumulation, was compiled from Copernicus DEM, OpenStreetMap, and government sources. Data preprocessing involved coordinate reference system standardization, raster alignment, and derivation of terrain parameters. Landslide susceptibility maps were generated using Random Forest (RF) and XGBoost models. Model predictions were validated against observed landslide events in Maikhola and Deumai municipalities, slope contour analysis in Sandakpur, and accuracy metrics such as ROC AUC."
+  },
+  {
+    "chunk_index": 7,
+    "pages": [
+      5,
+      6
+    ],
+    "text": "The results indicated that XGBoost outperformed RF, achieving ROC AUC of 0.935 and an accuracy of 0.844, compared to 0.869 and 0.813 for RF. The final susceptibility map, classified into five classes: Very Low, Low, Medium, High, Very High, provides a reliable tool for risk assessment and pre-planning of landslide mitigation measures in Ilam district.\n\nKeywords: Hazard mapping, Ilam, Landslide Susceptibility, Machine Learning, Random Forest, Terrain Analysis, XGBoost.\n\nTable of Contents\n\nAPPROVAL LETTER i\n\nCOPYRIGHT ii\n\nACKNOWLEDGMENT iii\n\nABSTRACT iv\n\nList of Figures x\n\nList of Tables xi\n\nAbbreviations xii"
+  },
+  {
+    "chunk_index": 8,
+    "pages": [
+      6
+    ],
+    "text": "1 INTRODUCTION 1 1.1 Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.2 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1 1.3 Statement of Problem . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 1.4 Objectives . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 1.5 Significance of Study . . . . . . . . . . . . . . . . . . . . . . . . . . . 3"
+  },
+  {
+    "chunk_index": 9,
+    "pages": [
+      6
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n3 REQUIREMENT ANALYSIS 7 3.1 System Requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 3.1.1 Software Requirements . . . . . . . . . . . . . . . . . . . . . . 7 3.1.2 Hardware Requirements . . . . . . . . . . . . . . . . . . . . . 8 3.2 Functional Requirements . . . . . . . . . . . . . . . . . . . . . . . . . 8 3.2.1 Receive Data: . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 3.2.2 Feature Extraction: . . . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 10,
+    "pages": [
+      6
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n8 3.2.3 Evaluation: . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 3.3 Non-Functional Requirements . . . . . . . . . . . . . . . . . . . . . . 8 3.3.1 Performance . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 3.3.2 Scalability . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 3.3.3 Accuracy and Reliability . . . . . . . . . . . . . . . . . . . . . 9 3.3.4 Usability . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 11,
+    "pages": [
+      6
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n. . . . . . . 9 3.3.5 Security . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9"
+  },
+  {
+    "chunk_index": 12,
+    "pages": [
+      7
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n3.3.6 Portability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 3.4 Feasibility Study . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 3.4.1 Scheduling Feasibility . . . . . . . . . . . . . . . . . . . . . . 9 3.4.2 Economic Feasibility . . . . . . . . . . . . . . . . . . . . . . . 9 3.4.3 Technical Feasibility . . . . . . . . . . . . . . . . . . . . . . . 9"
+  },
+  {
+    "chunk_index": 13,
+    "pages": [
+      7
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n4 METHODOLOGY 11 4.1 Study Area Selection . . . . . . . . . . . . . . . . . . . . . . . . . . . 11 4.1.1 Climatology . . . . . . . . . . . . . . . . . . . . . . . . . . . 12 4.1.2 Hydrology . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12 4.1.3 Urbanization . . . . . . . . . . . . . . . . . . . . . . . . . . . 12 4.1.4 Landslide . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13 4.2 Data Collection and Preparation . . . . . . . . ."
+  },
+  {
+    "chunk_index": 14,
+    "pages": [
+      7
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n. . . . . . . . . . . . 13 4.2.1 Elevation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14 4.2.2 Slope . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15 4.2.3 Aspect . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16 4.2.4 Topographic Wetness Index (TWI) . . . . . . . . . . . . . . . . 17 4.2.5 Topographic Ruggedness Index (TRI) . . . . . . . . . . . . . . 18 4.2.6 Distance to Road . . . . . . ."
+  },
+  {
+    "chunk_index": 15,
+    "pages": [
+      7
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n. . . . . . . . . . . . . . . . . . 19 4.2.7 Distance to River . . . . . . . . . . . . . . . . . . . . . . . . . 20 4.2.8 Flow Accumulation . . . . . . . . . . . . . . . . . . . . . . . . 21 4.2.9 Land Cover . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22 4.3 Data Preprocessing . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24 4.3.1 Coordinate Reference System (CRS) Standardization . . . . . . 24 4.3.2 Raster Alignment and Resampling . . . . . ."
+  },
+  {
+    "chunk_index": 16,
+    "pages": [
+      7
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n. . . . . . . . . . 24 4.3.3 DEM Derivative Generation . . . . . . . . . . . . . . . . . . . 24 4.3.4 Raster Value Extraction at Point Locations . . . . . . . . . . . 25 4.3.5 Landslide Inventory Map . . . . . . . . . . . . . . . . . . . . . 25 4.4 Model Training and Testing . . . . . . . . . . . . . . . . . . . . . . . . 26 4.5 Random Forest . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27 4.5.1 Decision Tree as the Base Learner . . . . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 17,
+    "pages": [
+      7
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n28 4.5.2 Bootstrap Aggregation (Bagging) . . . . . . . . . . . . . . . . 28 4.5.3 Random Feature Selection . . . . . . . . . . . . . . . . . . . . 28 4.5.4 Ensemble Prediction . . . . . . . . . . . . . . . . . . . . . . . 29 4.5.5 Model Training and Verification . . . . . . . . . . . . . . . . . 29 4.5.6 Landslide Susceptibility Mapping . . . . . . . . . . . . . . . . 29 4.5.7 Feature Importance Analysis . . . . . . . . . . . . . . . . . . . 29 4.6 XGBoost . . . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 18,
+    "pages": [
+      7
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n. . . . . . . . . . . . . . . . . . 29 4.6.1 Decision Tree as the Base Learner . . . . . . . . . . . . . . . . 30"
+  },
+  {
+    "chunk_index": 19,
+    "pages": [
+      8
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n4.6.2 Gradient Boosting Mechanism . . . . . . . . . . . . . . . . . . 30 4.6.3 Regularization and Shrinkage . . . . . . . . . . . . . . . . . . 30 4.6.4 Ensemble Prediction . . . . . . . . . . . . . . . . . . . . . . . 30 4.6.5 Model Training and Verification . . . . . . . . . . . . . . . . . 31 4.6.6 Landslide Susceptibility Mapping . . . . . . . . . . . . . . . . 31 4.6.7 Feature Importance Analysis . . . . . . . . . . . . . . . . . . . 31 4.7 Exploratory Data Analysis (EDA) . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 20,
+    "pages": [
+      8
+    ],
+    "text": "2 LITERATURE REVIEW 4\n\n. . . . . . . . 32 4.7.1 Correlation Heatmap . . . . . . . . . . . . . . . . . . . . . . . 32 4.7.2 Boxplot Analysis of Conditioning Factors . . . . . . . . . . . . 32 4.7.3 Landslide Class Distribution . . . . . . . . . . . . . . . . . . . 33"
+  },
+  {
+    "chunk_index": 21,
+    "pages": [
+      8
+    ],
+    "text": "5 SYSTEM DESIGN AND ARCHITECTURE 35\n\n6 RESULT AND ANALYSIS 36 6.1 Model Performance Evaluation . . . . . . . . . . . . . . . . . . . . . . 36 6.1.1 ROC Curve Comparison . . . . . . . . . . . . . . . . . . . . . 36 6.1.2 Precision–Recall Curve Comparison . . . . . . . . . . . . . . . 37 6.1.3 Confusion Matrix Analysis . . . . . . . . . . . . . . . . . . . . 37 6.1.4 Performance Analysis . . . . . . . . . . . . . . . . . . . . . . 38 6.1.5 Learning Curve Analysis . . . . . . . . . . . . . . . . . . . . . 39 6.1.6 Calibration Curve Analysis . . . . ."
+  },
+  {
+    "chunk_index": 22,
+    "pages": [
+      8
+    ],
+    "text": "5 SYSTEM DESIGN AND ARCHITECTURE 35\n\n. . . . . . . . . . . . . . . 40 6.1.7 SHAP Summary Plot Analysis . . . . . . . . . . . . . . . . . . 41 6.2 Feature Importance Analysis . . . . . . . . . . . . . . . . . . . . . . . 42 6.3 Model Comparison . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42 6.4 Final Landslide Susceptibility Map . . . . . . . . . . . . . . . . . . . . 42 6.4.1 Model-wise Susceptibility Map Comparison . . . . . . . . . . . 42 6.4.2 Final Susceptibility Map (XGBoost) withAdministrative Boundaries . . . . ."
+  },
+  {
+    "chunk_index": 23,
+    "pages": [
+      8
+    ],
+    "text": "5 SYSTEM DESIGN AND ARCHITECTURE 35\n\n. . . . . . . . . . . . . . . . . . . . . . . . . . . 43 6.4.3 Final Susceptibility Map with Hydrological and Road Networks 45 6.4.4 Validation Using Recent Landslide Event in Maikhola Region . 45 6.4.5 Validation Using Recent Landslide Event in Deumai Region . . 46 6.4.6 Terrain-based Validation Using Slope Contours in SandakpurArea 47"
+  },
+  {
+    "chunk_index": 24,
+    "pages": [
+      8,
+      9,
+      10
+    ],
+    "text": "7 TIME SCHEDULE 49\n\n8 CONCLUSION, LIMITATIONS AND FUTURE ENHANCEMENT 51 8.1 Conclusion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51 8.2 Limitations . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51 8.3 Future Enhancement . . . . . . . . . . . . . . . . . . . . . . . . . . . 52\n\nREFERENCES 54\n\nList of Figures"
+  },
+  {
+    "chunk_index": 25,
+    "pages": [
+      10
+    ],
+    "text": "7 TIME SCHEDULE 49\n\nFigure 4.1 Study Area Map of Ilam District . . . . . . . . . . . . . . . . . . 11 Figure 4.2 Elevation Map of the Study Area . . . . . . . . . . . . . . . . . 15 Figure 4.3 Slope Map of the Study Area . . . . . . . . . . . . . . . . . . . 16 Figure 4.4 Aspect Map of the Study Area . . . . . . . . . . . . . . . . . . . 17 Figure 4.5 Topographic Wetness Index Map of the Study Area . . . . . . . . 18 Figure 4.6 Topographic Ruggedness Index Map of the Study Area . . . . . 19 Figure 4.7 Distance to Road Map of the Study Area . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 26,
+    "pages": [
+      10
+    ],
+    "text": "7 TIME SCHEDULE 49\n\n20 Figure 4.8 Distance to River Map of the Study Area . . . . . . . . . . . . . 21 Figure 4.9 Flow Accumulation Map of the Study Area . . . . . . . . . . . . 22 Figure 4.10 Flow Accumulation Map of the Study Area . . . . . . . . . . . . 24 Figure 4.11 Landslide Inventory Map of the Study Area . . . . . . . . . . . . 26 Figure 4.12 Schematic representation of multiparametric layers . . . . . . . . 27 Figure 4.13 Correlation heatmap of landslide conditioning factors. . . . . . . 32 Figure 4.14 Boxplot visualization of landslide conditioning factors. . . . . . 33 Figure 4.15 Spatial distribution of landslide classes: Class 0 (No Landslide) and Class 1 (Landslide). . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 27,
+    "pages": [
+      10
+    ],
+    "text": "7 TIME SCHEDULE 49\n\n. . . . . . . . . . 34 Figure 5.1 Stages of machine learning model development for landslide susceptibility mapping in Ilam District . . . . . . . . . . . . . . . . 35 Figure 6.1 ROC curve comparison between Random Forest and XGBoost. . 36 Figure 6.2 Precision–Recall curve comparison between Random Forest and XGBoost. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37 Figure 6.3 Confusion matrices for Random Forest and XGBoost. . . . . . . 38 Figure 6.4 Random Forest (top) and XGBoost (bottom) performance: ROC–AUC vs number of trees/boosting rounds. . . . . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 28,
+    "pages": [
+      10
+    ],
+    "text": "7 TIME SCHEDULE 49\n\n39 Figure 6.5 Learning curves for Random Forest and XGBoost showing training and validation performance. . . . . . . . . . . . . . . . . . . 40 Figure 6.6 Calibration curves for Random Forest and XGBoost models. . . 40 Figure 6.7 SHAPsummary plots for XGBoost (top) and Random Forest (bottom) models, showing feature importance and effect on landslide prediction. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41 Figure 6.8 Feature importance comparison for Random Forest and XGBoost. 42 Figure 6.9 Comparison of landslide susceptibility maps generated using Random Forest and XGBoost models. . . . . . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 29,
+    "pages": [
+      10
+    ],
+    "text": "7 TIME SCHEDULE 49\n\n43 Figure 6.10 Final landslide susceptibility map generated using the XGBoost model with administrative (local-level) boundaries. . . . . . . . 44"
+  },
+  {
+    "chunk_index": 30,
+    "pages": [
+      11
+    ],
+    "text": "7 TIME SCHEDULE 49\n\nFigure 6.11 Final landslide susceptibility map (XGBoost) overlaid with stream networks and major road . . . . . . . . . . . . . . . . . . . . . . 45 Figure 6.12 Validation of the XGBoost landslide susceptibility map in the Maikhola region, showing alignment of high-risk zones with the recent landslide event that blocked the Mechi Highway on October 5, 2025. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46 Figure 6.13 Validation of the XGBoost landslide susceptibility map in Deumai Municipality, showing the alignment of high-risk zones with a recent landslide event. . . . . . . . . . . . . . . . . . . . . . ."
+  },
+  {
+    "chunk_index": 31,
+    "pages": [
+      11,
+      12,
+      13
+    ],
+    "text": "7 TIME SCHEDULE 49\n\n47 Figure 6.14 Analysis of the XGBoost landslide susceptibility map in the Sandakpur region with slope contour data. . . . . . . . . . . . . . . 48\n\nList of Tables\n\nTable 2.1 Summary of Literature Review . . . . . . . . . . . . . . . . . . 6 Table 3.1 Hardware Requirements for the system . . . . . . . . . . . . . . 8 Table 4.1 Geospatial Parameters and Their Sources . . . . . . . . . . . . . 14 Table 6.1 Local-level-wise distribution of landslide susceptibility classes. . 44\n\nList of Abbreviations"
+  },
+  {
+    "chunk_index": 32,
+    "pages": [
+      13,
+      14
+    ],
+    "text": "7 TIME SCHEDULE 49\n\nAI Artificial Intelligence AUC-ROC Area Under the Curve – Receiver Operating Characteristic DEM Digital Elevation Model GIS Geographic Information System LCF Landslide Conditioning Factor LR Logistic Regression ML Machine Learning QGIS Quantum GIS RF Random Forest SRTM Shuttle Radar Topography Mission SVM Support Vector Machine XGBoost eXtreme Gradient Boosting\n\nCHAPTER 1\n\nINTRODUCTION"
+  },
+  {
+    "chunk_index": 33,
+    "pages": [
+      14
+    ],
+    "text": "1.1 Background\n\nLandslides are one among the most common and dangerous natural phenomenon in Nepal that frequently occur along with other natural hazards such as floods and erosion. Due to the rugged terrain and geographical formation in the Himalayan regions and heavy monsoon rainfall in Nepal, it has become very vulnerable to landslide phenomena and can be specifically noticed during the monsoon period. The above geographical formation and development constraints in the developing nation further worsen this situation and create less attention towards adopting proper land management concepts in this developing nation. This phenomenon adversely affects the human and economic development achieved in the past and creates a further negative impact on our future development in Nepal. This project aims to address the limitations of traditional landslide assessment and field-based surveying methods by applying machine learning techniques to landslide susceptibility mapping, enabling a more systematic and data-driven understanding of landslide-prone regions in Nepal."
+  },
+  {
+    "chunk_index": 34,
+    "pages": [
+      14
+    ],
+    "text": "1.1 Background\n\nHill areas, such as the Ilam District in the eastern part of Nepal, are extremely vulnerable due to topological, geological and monsoon rainfall, which contributes approximately 60-80% of the annual rainfall during the monsoon period (June - September) [1]. Landslides are ranked among the most recurrent natural hazards in Nepal, with accounts of thousands of landslides in the recent past, about 2,458 landslides in a decade (between 2011 and 2021) [2]. Landslide disasters have caused major consequences with respect to human, transportation, and settlement infrastructure, particularly in the hill districts with unplanned road development and excavation of the land, further attempting the stability of the land in these areas."
+  },
+  {
+    "chunk_index": 35,
+    "pages": [
+      14
+    ],
+    "text": "1.2 Motivation\n\nIn the early part of October 2025, the Ilam District received intensive rainfall in the late monsoon season. The rain received in the district was reported to be above 250 mm per day. The amount received in the Ilam Tea Estate was 280.2 mm [1]. The flood was followed by the landslide due to heavy rains. The death toll in the area was reported to be 39 in Ilam. There were also damages in the settlement due to river flood. One of those incidents was in Maikhola in the area of Rajduwali, in the district of Ilam, with 35 houses destroyed [3].\n\nThe impacts extended beyond direct casualties and housing loss. Major road corridors"
+  },
+  {
+    "chunk_index": 36,
+    "pages": [
+      15
+    ],
+    "text": "1.2 Motivation\n\nfaced prolonged disruption, including the Mechi Highway and the Mai Corridor (Ilam - Belase - Sukhani Sadak) road, while bridge failures such as the Jogmai Khola Bailey Bridge disrupted connectivity and service access for multiple local levels [4]. The Government of Nepal declared Ilam District a disaster crisis zone for three months to support coordinated response and relief mobilization [4]."
+  },
+  {
+    "chunk_index": 37,
+    "pages": [
+      15
+    ],
+    "text": "1.3 Statement of Problem\n\nThe Ilam District in the eastern Nepalese hill regions faces frequent landslides as a result of the topography, highly weathered soft geological formations susceptible to landslides, and heavy monsoon rains. The routes passing through the study area in the Ilam District run through unstable hill terrain and river basins, and landslides in the area cause the collapse of the road surface, resulting in the temporary settlement of land and obstruction to traffic flow in the Mechi Highway routes close to the Mai Khola Corridor and the Ilam District headquarters. Landslides in the area result in the obstruction of connectivity in rural and urban municipal authorities, delaying emergency responses and causing secondary effects in the context of basic infrastructure and commodity supply, such as electricity, food chain transport (khadyanna), and markets and health infrastructure."
+  },
+  {
+    "chunk_index": 38,
+    "pages": [
+      15
+    ],
+    "text": "1.3 Statement of Problem\n\nEngineering geological studies carried out in the area and surrounding regions in and around the Ilam District reveal mass movement processes, including landslides, landsliding, landsliding and bank undercutting in the area close to the Mai Khola valley and the surrounding routes [5]."
+  },
+  {
+    "chunk_index": 39,
+    "pages": [
+      15
+    ],
+    "text": "1.4 Objectives\n\nGeneral Objective The general objective of this project is to develop a machine learning model that maps landslide-susceptible areas in Ilam District by analyzing various geospatial and environmental parameters.\n\nSpecific Objectives The specific objectives of this project are:\n\n• To collect and preprocess relevant geospatial data for landslide susceptibility analysis in Ilam District.\n\n• To develop and validate machine learning models for predicting landslide susceptibility.\n\n• To generate susceptibility maps and provide insights for disaster risk reduction and land-use planning."
+  },
+  {
+    "chunk_index": 40,
+    "pages": [
+      16,
+      17
+    ],
+    "text": "1.5 Significance of Study\n\nThis study seeks to offer a precise landslide susceptibility map for Ilam district by using the machine learning models. The produced landslide suitability map can be utilized for pre-planning, which can help the concerned authorities take early preventive actions for landslides. Landslides have been rising, especially in Ilam, because of the topographic elevation, higher rainfall, cutting down trees, and improper construction. Thus, this paper can help with proper development, precautionary actions, and climate change adaptation for a safer Ilam. It can further safeguard lives, especially in the countryside.\n\nCHAPTER 2\n\nLITERATURE REVIEW"
+  },
+  {
+    "chunk_index": 41,
+    "pages": [
+      17
+    ],
+    "text": "1.5 Significance of Study\n\nLandslides are common in mountainous areas. The region in eastern Nepal is prone to landslides due to its terrain, extreme monsoon rains, soil, and rock properties. We have observed that the traditional landslide susceptibility zone mapping in those regions is primarily dependent on statistical methods like Frequency Ratio, Information Value, Analytic Hierarchy Process, and logistic regression, or GIS-based methods like RF, fuzzy logic, or probability methods in regions like East Sikkim, or in smaller regions in Ilam, like the Puwa Watershed. In similar regions, multi-hazard mapping, or GIS-based research, have been conducted in regions like Dharan, which are close to Ilam. In particular, there is a need to have a landslide susceptibility zone mapping in Ilam, which would cover the whole region. Most study conducted in Ilam so far have only focused on small regions like watersheds, in order to fit local projects."
+  },
+  {
+    "chunk_index": 42,
+    "pages": [
+      17
+    ],
+    "text": "1.5 Significance of Study\n\nReports in the literature reveal a number of landslide susceptibility and hazard investigations performed in Nepal and other upland areas with geological, GIS-based, and ML techniques. Some early project investigations includes a project-level landslide hazard assessment in an Ilam Hydropower project, which indicases that a number of factors like steep slopes, low geological strength, a high intensity of rainfall during monsoons, river erosion, and construction phases affect hillsides largely through engineering geological evaluations [5]. Such analyses conducted on the scale of the watershed have shown in the Puwa Watershed, Ilam District, that the effect of heavy rainfall events is to cause a notable increase in the landslide hazard due to climatic [6]."
+  },
+  {
+    "chunk_index": 43,
+    "pages": [
+      17
+    ],
+    "text": "1.5 Significance of Study\n\nFollowing the implementation of data-driven solutions, studies on a district scale using ML has revealed that slope, rainfall, and proximity to roads and rivers are identified as the most influential factors in landslides using models such as RF over statistical models [7]. In central Nepal, GIS-based bivariate statistical mapping in the Panchase region further has confirmed the influence of terrain steepness, hydrological proximity, and rainfall intensity on landslide occurrence [8]. Apart from individual hazard risk calculations, urban-scale research in Dharan has also coupled landslide risk and social vulnerability to show that total risk is maintained by the interaction of susceptibility and exposure behavior [9]. Comparative modeling research conducted in the Himalayan zone of India, such as that of East Sikkim, verified the robustness of the RF algorithm [10]."
+  },
+  {
+    "chunk_index": 44,
+    "pages": [
+      17
+    ],
+    "text": "1.5 Significance of Study\n\nAlso, the research conducted in Pune, India has compared the 4 ML algorithms (K-Nearest Neighbor (KNN), RF, SVM, and LR) and concluded RF to be the best one [11]. Other ML algorithmdriven multicrime susceptibility analysis conducted in Iran reinforced the efficiency of GIS-assisted methods for landslide susceptibility mapping and ranking factors [12]."
+  },
+  {
+    "chunk_index": 45,
+    "pages": [
+      18
+    ],
+    "text": "1.5 Significance of Study\n\nIn our project, we will primarily focus on applying RF and XGBoost to landslide susceptibility mapping in the Ilam region. In landslide susceptibility mapping, the study area is affected by a number of conditioning factors, which can be described by attribute vectors in tabular or 1D format, obtained from geospatial data sources. In view of the fact that landslide susceptibility-related variables are typically treated as vectors of attributes instead of images, the application of the RF classification model is justified. RF has been adequately tested and found to work well in modelling complex environmental phenomena, outperforming or at par with other traditional learning models such as SVM, Decision Tree, and LR in several studies on landslide susceptibility mapping. One of its key strengths is its ability to incorporate complex data by using bootstrapped samples and random variable selection to build an ensemble of decision trees."
+  },
+  {
+    "chunk_index": 46,
+    "pages": [
+      18,
+      19
+    ],
+    "text": "1.5 Significance of Study\n\nFurthermore, the RF model can work well even when dealing with continuous and categorical variables, which is suitable for geospatial data. In addition, the algorithm is able to deliver variable importance scores, allowing landslide conditioning factors to be ranked according to their level of influence, improving the model’s interpretability.\n\nMost landslide susceptibility studies in Nepal are limited to project or watershed scales, with few district-level assessments like in Sindhupalchowk. Traditional methods usually rely on factors like weighting, while ML approaches such as RF remain underutilized at the district scale and rarely include road-related slope instability. This project addresses these gaps by developing a GIS-integrated RF and XGBoost based landslide susceptibility model for Ilam District using terrain, rainfall, hydrological, and road conditioning factors.\n\nTable 2.1: Summary of Literature Review\n\nS.N. Author(s) Study Area Objective Methodology Approach Key Findings"
+  },
+  {
+    "chunk_index": 47,
+    "pages": [
+      19
+    ],
+    "text": "1.5 Significance of Study\n\n1 Sul and Patil\n\n(2024) Pune District, Ma-\n\nharashtra, India To generate land-\n\nslide susceptibility\n\nmaps and compare\n\ndifferent ML mod-\n\nels for identifying\n\nlandslide-prone\n\nareas\n\nGIS-based preparation\n\nof landslide condition-\n\ning factors and inven-\n\ntory data; feature selec-\n\ntion using correlation\n\nanalysis; implementa-\n\ntion and validation of\n\nLR, SVM, KNN, and\n\nRF models using stan-\n\ndard performance met-\n\nrics\n\nIntegrated GIS and\n\nML–based suscep-\n\ntibility modelling\n\nwith comparative\n\nperformance eval-\n\nuation\n\nRF achieved the highest accuracy\n\n(87.2%); distance to road, slope,\n\nand rainfall identified as dominant\n\nfactors; Bhor, Velhe, Ambegaon,\n\nand Junnar found to be highly\n\nlandslide-prone\n\n2 Gupta et al.\n\n(2022) East Sikkim Hi-\n\nmalaya, India To compare land-"
+  },
+  {
+    "chunk_index": 48,
+    "pages": [
+      19
+    ],
+    "text": "1.5 Significance of Study\n\nslide susceptibility\n\nmodels and identify\n\nthe most reliable\n\nmapping approach\n\nComparison of FR,\n\nLR, RF, AHP-based\n\nvariants; evaluation us-\n\ning success/prediction\n\nmetrics\n\nComparative\n\nsusceptibility\n\nmodelling (bench-\n\nmarking)\n\nRF generally outperforms tradi-\n\ntional models; comparisons im-\n\nprove model selection and reliabil-\n\nity\n\n3 Acharya (2018)\n\n[PhD Disserta-\n\ntion]\n\nSindhupalchowk\n\nDistrict, Nepal To assess regional-\n\nscale landslide haz-\n\nard using ML meth-\n\nods in Nepal\n\nInventory + condition-\n\ning factors; multiple\n\nML models; validation\n\nusing standard metrics\n\n(e.g., ROC/AUC)\n\nDistrict-scale ML\n\nsusceptibility/haz-\n\nard mapping\n\n(spatial probabil-\n\nity)\n\nSlope, rainfall, road and river\n\nproximity are major contributors;\n\nML outperforms traditional meth-"
+  },
+  {
+    "chunk_index": 49,
+    "pages": [
+      19,
+      20
+    ],
+    "text": "1.5 Significance of Study\n\nods; RF reported best-performing\n\n4 Bhattarai (2011)\n\n[M.Sc. Thesis] Puwa Watershed,\n\nIlam District,\n\nNepal\n\nTo analyze climatic\n\nextremes and pre-\n\npare a landslide haz-\n\nard map of Puwa\n\nwatershed\n\nClimate-extreme in-\n\ndices using long-term\n\ndaily data + GIS hazard\n\nmapping using condi-\n\ntioning layers\n\nClimate–terrain in-\n\ntegrated hazard as-\n\nsessment\n\nExtreme rainfall events relate to\n\nhigher hazard; large portion of wa-\n\ntershed classified unstable; slope\n\nand soil type important\n\nCHAPTER 3\n\nREQUIREMENT ANALYSIS"
+  },
+  {
+    "chunk_index": 50,
+    "pages": [
+      20
+    ],
+    "text": "3.1 System Requirements\n\nThe system requirements for this project are mainly categorized into two parts: Hardware Requirements and Software Requirements. These requirements will ensure the smooth running of the project."
+  },
+  {
+    "chunk_index": 51,
+    "pages": [
+      20
+    ],
+    "text": "3.1.1 Software Requirements\n\nThe software requirements for the project included an operating system such as Windows 10/11 (64-bit), Linux, or macOS. The development environment required Python 3.8 or higher, along with tools such as Jupyter Notebook or Visual Studio Code for coding and experimentation. For machine learning and data processing tasks, essential libraries included NumPy, Pandas, Scikit-learn, Matplotlib, and Seaborn. In addition, QGIS was used for GIS and geospatial processing, including spatial data visualization, preprocessing, and the generation of landslide susceptibility maps. For version control and collaboration, Git and GitHub were utilized to manage source code and facilitate efficient teamwork."
+  },
+  {
+    "chunk_index": 52,
+    "pages": [
+      20
+    ],
+    "text": "3.1.2 Hardware Requirements\n\nThe hardware requirements necessary the project are given below in the Table 3.1.\n\nTable 3.1: Hardware Requirements for the system\n\nS.N. Component Specification\n\n1 Processing Unit (CPU) Minimum: Intel Core i5 / AMD Ryzen 5 or equivalent; Recommended: Intel Core i7 / AMD Ryzen 7 or higher\n\n2 Memory (RAM) Minimum: 8 GB; Recommended: 16 GB for model training and raster processing\n\n3 Storage Minimum: 256 GB SSD; Recommended: 512 GB SSD or higher for datasets, intermediate rasters, and outputs\n\n4 Graphics Processing Unit (GPU)\n\nRecommended for faster training: NVIDIA GPU with 6 or 8 GB VRAM or higher\n\n5 System Type Laptop or desktop computer capable of running Python and GIS tools reliably"
+  },
+  {
+    "chunk_index": 53,
+    "pages": [
+      21
+    ],
+    "text": "3.2 Functional Requirements\n\nThe following requirements describe the core capabilities of our system.\n\n3.2.1 Receive Data:\n\nThe system should accept geospatial data like Digital Elevation Model (DEM), rainfall data, road network, etc.\n\n3.2.2 Feature Extraction:\n\nThe system should derive factors of landslide like slope, elevation, distance to roads, distance to rivers, and rainfall intensity.\n\n3.2.3 Evaluation:\n\nThe system should be able to evaluate model performance on new data using metrics like accuracy, f1 score, etc."
+  },
+  {
+    "chunk_index": 54,
+    "pages": [
+      21
+    ],
+    "text": "3.3 Non-Functional Requirements\n\nThe following requirements define the quality attributes of our system."
+  },
+  {
+    "chunk_index": 55,
+    "pages": [
+      21
+    ],
+    "text": "3.3.1 Performance\n\nThe system should complete to preprocess data and train the model within a reasonable time. The system should generate susceptibility maps and give predictions efficiently, within a reasonable time."
+  },
+  {
+    "chunk_index": 56,
+    "pages": [
+      21
+    ],
+    "text": "3.3.2 Scalability\n\nThe system should be able to support higher-resolution datasets."
+  },
+  {
+    "chunk_index": 57,
+    "pages": [
+      21
+    ],
+    "text": "3.3.3 Accuracy and Reliability\n\nThe system should be able to get an acceptable accuracy level for landslide susceptibility prediction. The predicted results should be consistent."
+  },
+  {
+    "chunk_index": 58,
+    "pages": [
+      21
+    ],
+    "text": "3.3.4 Usability\n\nThe system should generate outputs that are clearly interpretable through GIS-based visualization. The results should support analysis for decision-making and planning purposes."
+  },
+  {
+    "chunk_index": 59,
+    "pages": [
+      21
+    ],
+    "text": "3.3.5 Security\n\nThe system should not allow unauthorized access to datasets and generated results."
+  },
+  {
+    "chunk_index": 60,
+    "pages": [
+      22
+    ],
+    "text": "3.3.6 Portability\n\nThe system should be able to operate in multiple operating systems (e.g. Windows, Linux, or MacOs)"
+  },
+  {
+    "chunk_index": 61,
+    "pages": [
+      22
+    ],
+    "text": "3.4.1 Scheduling Feasibility\n\nThe project is planned to be completed within the allocated academic timeframe. The development process is divided into multiple phases like data collection, preprocessing, model development, susceptibility mapping, and documentation. Tasks will be distributed among 3 members. All works like documentation, coding, and presentations will be distributed evenly."
+  },
+  {
+    "chunk_index": 62,
+    "pages": [
+      22
+    ],
+    "text": "3.4.2 Economic Feasibility\n\nThis project will be economically feasible as all the resources we are using are personal and all the data are from open source. All the software we use will be free."
+  },
+  {
+    "chunk_index": 63,
+    "pages": [
+      22,
+      23
+    ],
+    "text": "3.4.3 Technical Feasibility\n\nThe project is technically feasible because there is geospatial datasets available publicly. Only the difficult and time-consuming part will be gathering datasets and training them. With the help of our decided methodology, we can effectively implement it and complete our project within the given time constraint.\n\nCHAPTER 4\n\nMETHODOLOGY"
+  },
+  {
+    "chunk_index": 64,
+    "pages": [
+      23
+    ],
+    "text": "3.4.3 Technical Feasibility\n\nThe methodology adopted for landslide susceptibility mapping in Ilam District using a RF and XGBoost classifier followed a structured framework that integrated geospatial analysis with supervised ML techniques. The approach began with the collection of multi-parametric spatial datasets relevant to landslide occurrence, followed by preprocessing and standardization of these datasets within a GIS environment. Subsequently, landslide conditioning factors were extracted and transformed into numerical feature vectors suitable for ML. The RF and XGBoost model was then trained and tested using labeled samples derived from landslide inventory data. Finally, the trained model was applied to generate a spatially continuous landslide susceptibility map, which was validated using appropriate statistical performance measures, occurred landslide events and slope contours analysis."
+  },
+  {
+    "chunk_index": 65,
+    "pages": [
+      23
+    ],
+    "text": "4.1 Study Area Selection\n\nFor our study, we selected Ilam District for landslide susceptibility mapping. Ilam District covered an area of approximately 1,703 km² and lay in eastern Nepal at roughly 26.9°N and 87.93°E. The elevation ranges from about 140m to 3,636m above sea level, with steep slopes throughout the hilly terrain that influences landslide occurrence.\n\nFigure 4.1: Study Area Map of Ilam District"
+  },
+  {
+    "chunk_index": 66,
+    "pages": [
+      24
+    ],
+    "text": "4.1.1 Climatology\n\nThe climate of Ilam District was humid subtropical with distinct seasonal variations. Yearly temperatures ranged from around 11°C in the coldest months (December–January) to about 32°C in the warmest months (April–May). Most of the rain fell between June and September due to monsoon winds from the Bay of Bengal, and relative humidity was highest during these months. Ilam experiences four main seasons: pre-monsoon (spring) from March to May, monsoon from June to September, post-monsoon (autumn) from October to November, and winter from December to February, each influencing local hydrology and landslide susceptibility."
+  },
+  {
+    "chunk_index": 67,
+    "pages": [
+      24
+    ],
+    "text": "4.1.2 Hydrology\n\nThe river network in Ilam District was dominated by several perennial streams that originated in the mid hills and contributed to the Kankai River system. Major rivers such as Mai Khola, Puwa Khola, Jogmai Khola, and Deumai Khola drained steep terrain and flowed southward, eventually joining larger channels that formed part of the Kankai basin. Hydrological monitoring by the Department of Hydrology and Meteorology showed that Mai Khola at Chisapani recorded discharges around 3.2m³/s, and Puwa Khola at Sajbate around 1.3m³/s, reflecting seasonal variations in streamflow influenced by rainfall and watershed characteristics [13]. These rivers experienced peak discharge during the monsoon (June – September), when heavy rainfall increased runoff and caused river levels to reach alert stages in low lying reaches [14]."
+  },
+  {
+    "chunk_index": 68,
+    "pages": [
+      24
+    ],
+    "text": "4.1.2 Hydrology\n\nThe combined flow of these tributaries played a critical role in regional flood dynamics, and variations in streamflow were important for both flood hazard and landslide susceptibility assessments in the district."
+  },
+  {
+    "chunk_index": 69,
+    "pages": [
+      24
+    ],
+    "text": "4.1.3 Urbanization\n\nIlam District had a total population of approximately 279,534 as of the 2021 census, with the majority living in rural areas and a smaller proportion in urban municipalities. The district comprised four urban municipalities and six rural municipalities, reflecting gradual urban development rather than rapid expansion. Population growth in urban centers had been modest over the past decade, and while some peripheral villages were slowly urbanizing, expansion into ecologically sensitive areas such as riverbanks, agricultural land, and forested slopes remained limited. This gradual trend of urbanization suggested that future built-up areas would increase steadily, influenced by local migration, infrastructure development, and small-scale urban planning initiatives, rather than dramatic population surges seen in larger metropolitan regions."
+  },
+  {
+    "chunk_index": 70,
+    "pages": [
+      25
+    ],
+    "text": "4.1.4 Landslide\n\nIn Ilam District, intense monsoon rainfall triggered frequent and severe landslide and flood events, causing widespread damage to life, infrastructure, and property. In early October 2025, continuous heavy rains dumped more than 250mm of rain in a 24 hour period, which led to catastrophic landslides and floods across the district, burying homes, blocking roads, and washing away bridges and settlements. These events resulted in at least 39 fatalities, dozens of injuries, and the displacement of hundreds of families, with 711 households affected and hundreds of houses completely or partially destroyed [3]. The two day disaster on October 4–5 alone caused estimated losses of over Rs 11.81 billion to roads, bridges, buildings, drinking water systems, irrigation projects, agriculture, and other infrastructure sectors. The combined impact of pluvial induced landslides and fluvial flooding highlighted the acute vulnerability of Ilam’s hilly terrain to extreme rainfall events during the monsoon season."
+  },
+  {
+    "chunk_index": 71,
+    "pages": [
+      25,
+      26
+    ],
+    "text": "4.2 Data Collection and Preparation\n\nMultiparametric spatial datasets relevant to landslide occurrence were compiled from various authoritative sources to act as input features for landslide susceptibility mapping. These datasets represented the major landslide conditioning factors (LCFs) influencing slope instability. The collected data included topographical, geological, hydrological, environmental, anthropogenic, and historical parameters, which were prepared and standardized within a GIS environment prior to feature extraction and model development.\n\nTable 4.1: Geospatial Parameters and Their Sources\n\nS.N. Data Type (LCF Criteria) Data Parameters Source\n\n1. Topographical\n\nElevation, Slope, Aspect, TWI (Topographic Wetness Index), TRI (Terrain Ruggedness Index), Flow Accumulation\n\nCopernicus DEM at 30m Resolution\n\n2. Hydrological Distance to rivers and streams OpenStreetMap (OSM)\n\n3. Environmental Land Cover\n\nInternational Centre for Integrated Mountain Development (ICIMOD)."
+  },
+  {
+    "chunk_index": 72,
+    "pages": [
+      26
+    ],
+    "text": "4.2 Data Collection and Preparation\n\n4. Anthropogenic Distance to roads OpenStreetMap (OSM)\n\n5. Historical Landslide Inventory Map (LIM)\n\nNational Disaster Risk Reduction and Management Authority (NDRRMA)"
+  },
+  {
+    "chunk_index": 73,
+    "pages": [
+      26,
+      27
+    ],
+    "text": "4.2.1 Elevation\n\nElevation represents the vertical height of the terrain above a reference level, usually the mean sea level. For the landslide study area, the elevation data were analyzed to generate the elevation map. Each cell in the raster was assigned its corresponding elevation value, creating a continuous representation of the terrain surface and its variations. This elevation map helps identify steep slopes and high-risk zones for landslide susceptibility. Elevation influences landslide occurrence as higher elevations often correspond to steeper terrain and increased gravitational instability [10]. Figure 4.2 shows the elevation map generated for our landslide study area.\n\nFigure 4.2: Elevation Map of the Study Area"
+  },
+  {
+    "chunk_index": 74,
+    "pages": [
+      27,
+      28
+    ],
+    "text": "4.2.2 Slope\n\nSlope represents the steepness or incline of the terrain. It quantifies the rate of change of elevation over a given distance, indicating how steep or flat an area is. For this study, slope was derived from the DEM corresponding to our study area. Slope is one of the most critical factors in landslide occurrence, as steeper slopes increase shear stress and reduce slope stability [7].\n\nMathematically, the slope at a cell (i, j) is calculated as the arctangent of the elevation gradient:\n\nSlopei,j = arctan\n\n\n\n\n\ns\u0012∂z\n\n∂x\n\n\u00132\n\n+\n\n\u0012∂z\n\n∂y\n\n\u00132\n\n\n\n, (4.1)\n\nwhere ∂z\n\n∂x and ∂z\n\n∂y are the changes in elevation along the x and y directions, respectively. This formula gives the slope in radians, which can be converted to degrees if required.\n\nThis formula was used to generate the slope map required for our study, as shown in\n\nFigure 4.3."
+  },
+  {
+    "chunk_index": 75,
+    "pages": [
+      28
+    ],
+    "text": "4.2.2 Slope\n\nFigure 4.3: Slope Map of the Study Area"
+  },
+  {
+    "chunk_index": 76,
+    "pages": [
+      28,
+      29
+    ],
+    "text": "4.2.3 Aspect\n\nAspect represents the compass direction that a terrain slope faces. It indicates the orientation of the slope, which can influence sunlight exposure, vegetation, and landslide susceptibility. For this study, aspect was derived from the DEM corresponding to our study area. Aspect influences landslide susceptibility by affecting sunlight exposure, soil moisture, and vegetation distribution on slopes [8].\n\nMathematically, the aspect at a cell (i, j) is calculated as:\n\nAspecti,j = arctan 2\n\n\u0012∂z\n\n∂y, ∂z\n\n∂x\n\n\u0013\n\n, (4.2)\n\nwhere ∂z\n\n∂x and ∂z\n\n∂y are the changes in elevation along the x and y directions, respectively. The resulting aspect values are usually expressed in degrees from 0° (north) clockwise to 360°. Flat areas with zero slope are typically assigned a null or special value.\n\nThis formula was used to generate the aspect map required for our study, as shown in Figure 4.4."
+  },
+  {
+    "chunk_index": 77,
+    "pages": [
+      29
+    ],
+    "text": "4.2.3 Aspect\n\nFigure 4.4: Aspect Map of the Study Area"
+  },
+  {
+    "chunk_index": 78,
+    "pages": [
+      29
+    ],
+    "text": "4.2.4 Topographic Wetness Index (TWI)\n\nThe Topographic Wetness Index (TWI) indicates the tendency of a location to accumulate water based on terrain and slope. It is widely used in hydrological studies to identify areas prone to saturation, runoff accumulation, and potential flooding. Higher TWI values correspond to areas where water is likely to accumulate, while lower values indicate well-drained regions [7].\n\nTo generate the TWI map, the elevation data of the study area were used to calculate both the upslope contributing area and the local slope for each cell. The contributing area represents the surface area draining into a cell, while the slope determines how easily water can flow away. By combining these two factors, the TWI values for all cells were computed, effectively modeling potential wetness patterns across the terrain."
+  },
+  {
+    "chunk_index": 79,
+    "pages": [
+      29,
+      30
+    ],
+    "text": "4.2.4 Topographic Wetness Index (TWI)\n\nMathematically, let As be the upslope contributing area for a cell and β be the slope at that cell in radians. The Topographic Wetness Index is calculated as:\n\nTWI = ln\n\n\u0012 As\n\ntan β\n\n\u0013\n\n. (4.3)\n\nThis formula was used to generate the TWI map required for our study, as shown in Figure 4.5.\n\nFigure 4.5: Topographic Wetness Index Map of the Study Area"
+  },
+  {
+    "chunk_index": 80,
+    "pages": [
+      30,
+      31
+    ],
+    "text": "4.2.5 Topographic Ruggedness Index (TRI)\n\nThe Topographic Ruggedness Index (TRI) measures the heterogeneity or roughness of the terrain. It quantifies the variation in elevation between a cell and its surrounding cells, providing an indication of terrain complexity. Areas with high TRI values correspond to steep and uneven terrain, which are more prone to landslides, while low TRI values indicate relatively flat or smooth regions [7].\n\nMathematically, the TRI at a cell (i, j) can be calculated as the mean of the absolute differences between the elevation of the central cell and its surrounding n neighboring cells:\n\nTRIi,j = 1\n\nn\n\nn X\n\nk=1\n\n|zi,j −zk|, (4.4)\n\nwhere zi,j is the elevation of the central cell and zk represents the elevation of each neighboring cell."
+  },
+  {
+    "chunk_index": 81,
+    "pages": [
+      31
+    ],
+    "text": "4.2.5 Topographic Ruggedness Index (TRI)\n\nThis index was used to generate the TRI map for our study area, highlighting regions with varying terrain ruggedness, as shown in Figure 4.6.\n\nFigure 4.6: Topographic Ruggedness Index Map of the Study Area"
+  },
+  {
+    "chunk_index": 82,
+    "pages": [
+      31,
+      32
+    ],
+    "text": "4.2.6 Distance to Road\n\nDistance to road represents the shortest linear distance from each location in the study area to the nearest road or transportation network. Areas closer to roads are more susceptible to landslides due to slope cutting, excavation, and human-induced disturbances [10]. To generate the distance-to-road map, as shown in Figure 4.7, the spatial locations of roads within the study area were analyzed.\n\nMathematically, let (xi,j, yi,j) be the coordinates of a cell (i, j) and (xrd, yrd) be the\n\ncoordinates of points along the roads. The distance to the nearest road is calculated as:\n\nDistToRoadi,j = min\n\nrd\n\nq\n\n(xi,j −xrd)2 + (yi,j −yrd)2. (4.5)"
+  },
+  {
+    "chunk_index": 83,
+    "pages": [
+      32
+    ],
+    "text": "4.2.6 Distance to Road\n\nThis calculation was used to generate the distance-to-road map, which helps identify areas closer to transportation networks and evaluate their potential influence on landslide occurrence.\n\nFigure 4.7: Distance to Road Map of the Study Area"
+  },
+  {
+    "chunk_index": 84,
+    "pages": [
+      32,
+      33
+    ],
+    "text": "4.2.7 Distance to River\n\nDistance to river represents the shortest linear distance from each location in the study area to the nearest river or stream. Proximity to rivers can increase landslide risk due to bank erosion and increased soil saturation [10]. To generate the distance-to-river map, as shown in Figure 4.8, the spatial locations of rivers within the study area were analyzed.\n\nMathematically, let (xi,j, yi,j) be the coordinates of a cell (i, j) and (xr, yr) be the coordinates of points along rivers. The distance to the nearest river is calculated as:\n\nDistToRiveri,j = min\n\nr\n\nq\n\n(xi,j −xr)2 + (yi,j −yr)2. (4.6)\n\nThis calculation was used to generate the distance-to-river map, which helps identify areas near water bodies that may influence landslide susceptibility."
+  },
+  {
+    "chunk_index": 85,
+    "pages": [
+      33
+    ],
+    "text": "4.2.7 Distance to River\n\nFigure 4.8: Distance to River Map of the Study Area"
+  },
+  {
+    "chunk_index": 86,
+    "pages": [
+      33,
+      34
+    ],
+    "text": "4.2.8 Flow Accumulation\n\nFlow accumulation represents the total number of upstream cells that contribute to a given cell. It is an important measure in terrain analysis, as it indicates areas where material or water might naturally collect due to the landscape’s shape and connectivity, influencing soil properties, vegetation patterns, and erosion potential, as shown in Figure 4.9.\n\nTo generate the flow accumulation map, the elevation data of the study area were analyzed in combination with the flow direction for each cell. Each cell’s flow contribution was counted by summing the number of upstream cells directing flow toward it. This process effectively models how material or runoff is naturally concentrated across the\n\nterrain.\n\nMathematically, let FlowAcci,j denote the flow accumulation at cell (i, j), and let U represent the set of upstream cells contributing to it. Then:\n\nFlowAcci,j =\n\nu∈U\n\n1. (4.7)"
+  },
+  {
+    "chunk_index": 87,
+    "pages": [
+      34
+    ],
+    "text": "4.2.8 Flow Accumulation\n\nThis formula was used to generate the flow accumulation map for our study area.\n\nFigure 4.9: Flow Accumulation Map of the Study Area"
+  },
+  {
+    "chunk_index": 88,
+    "pages": [
+      34,
+      35
+    ],
+    "text": "4.2.9 Land Cover\n\nLand Cover represents the physical surface characteristics of the Earth, describing the natural and semi-natural materials present on the ground surface such as vegetation, water, snow, rock, or soil. Unlike land use, which refers to human utilization of land, land cover strictly represents the biophysical surface properties.\n\nLand cover is an important landslide conditioning factor because different surface materials influence slope stability through variations in soil cohesion, infiltration capacity,\n\nsurface runoff behavior, and erosion potential [7]. Vegetated areas such as forests and grasslands generally enhance slope stability by providing root reinforcement and reducing surface erosion and bare soil, riverbeds, and exposed rock surfaces may increase landslide susceptibility. Snow- and glacier-covered areas may also influence slope processes due to seasonal melting and additional moisture contribution."
+  },
+  {
+    "chunk_index": 89,
+    "pages": [
+      35
+    ],
+    "text": "4.2.9 Land Cover\n\nFor this study, Land Cover data were obtained from ICIMOD and reclassified into distinct categorical classes relevant to landslide susceptibility analysis. Each class was assigned a unique integer grid value for raster-based processing and compatibility with the Random Forest classifier. The land cover classes used in this study are:\n\n• Waterbody (1)\n\n• Glacier (2)\n\n• Snow (3)\n\n• Forest (4)\n\n• Riverbed (5)\n\n• Built-up area (6)\n\n• Cropland (7)\n\n• Bare soil (8)\n\n• Bare rock (9)\n\n• Grassland (10)\n\n• Other wooded land (11)\n\nSince land cover is a categorical variable, each raster cell contains a discrete class value rather than a continuous measurement.\n\nLet LCi,j denote the land cover value at raster cell (i, j). Then,"
+  },
+  {
+    "chunk_index": 90,
+    "pages": [
+      35,
+      36
+    ],
+    "text": "4.2.9 Land Cover\n\nLCi,j ∈{1, 2, 3, . . . , 11}, (4.8)\n\nwhere each integer corresponds to a specific land cover category.\n\nThe reclassification process can be mathematically represented as:\n\nLCi,j = f(Ci,j), (4.9)\n\nwhere:\n\n• Ci,j is the original land cover category at cell (i, j),\n\n• f(·) is the mapping function that assigns predefined integer codes to each class.\n\nFigure 4.10: Flow Accumulation Map of the Study Area"
+  },
+  {
+    "chunk_index": 91,
+    "pages": [
+      36
+    ],
+    "text": "4.3.1 Coordinate Reference System (CRS) Standardization\n\nAll raster datasets were reprojected to a uniform Coordinate Reference System (CRS) to ensure correct spatial alignment across layers. The selected CRS for this study was UTM Zone 45N (EPSG: 32645)."
+  },
+  {
+    "chunk_index": 92,
+    "pages": [
+      36
+    ],
+    "text": "4.3.2 Raster Alignment and Resampling\n\nTo maintain consistency across all spatial layers and ensure they shared the same resolution, all rasters were aligned in QGIS. Two resampling methods were applied depending on the data type: nearest neighbour interpolation was used for categorical datasets, while bilinear interpolation was used for continuous datasets."
+  },
+  {
+    "chunk_index": 93,
+    "pages": [
+      36
+    ],
+    "text": "4.3.3 DEM Derivative Generation\n\nDEM-derived parameters (e.g., slope, aspect, and hydrological indices) were generated to support subsequent analysis."
+  },
+  {
+    "chunk_index": 94,
+    "pages": [
+      37
+    ],
+    "text": "4.3.4 Raster Value Extraction at Point Locations\n\nTo prepare the dataset for GIS and machine learning workflows, raster values from all conditioning-factor layers were extracted at point locations (e.g., landslide and nonlandslide samples)."
+  },
+  {
+    "chunk_index": 95,
+    "pages": [
+      37
+    ],
+    "text": "4.3.5 Landslide Inventory Map\n\nThe Landslide Inventory Map represents the spatial distribution of past landslide events within the study area. It is a fundamental dataset in landslide susceptibility analysis, as it provides the historical evidence required to understand the relationship between terrain factors and landslide occurrences. The inventory map was prepared using recorded landslide locations obtained from available geospatial data sources and field verification (where applicable).\n\nEach landslide event was mapped as a point. These landslide features were then converted into a raster format consistent with the spatial resolution of the other thematic layers used in this study. Cells corresponding to landslide-affected areas were assigned a value of 1, while non-landslide cells were assigned a value of 0, creating a binary classification map. 321 landslide points and 314 no landslide points were used to make the final inventory map.\n\nMathematically, let Li,j represent the landslide inventory value at cell (i, j). Then:\n\nLi,j =\n\n \n\n"
+  },
+  {
+    "chunk_index": 96,
+    "pages": [
+      37,
+      38
+    ],
+    "text": "4.3.5 Landslide Inventory Map\n\n1, if a landslide occurred at cell (i, j)\n\n0, otherwise\n\n(4.10)\n\nThe generated landslide inventory map for the study area is shown in Figure 4.11.\n\nFigure 4.11: Landslide Inventory Map of the Study Area"
+  },
+  {
+    "chunk_index": 97,
+    "pages": [
+      38,
+      39
+    ],
+    "text": "4.4 Model Training and Testing\n\nThe dataset was split for training, validation and testing. Training samples, consisting of feature vectors from landslide conditioning factors and their landslide labels, were used to build the classifier. Model performance was evaluated using performance metrics such as accuracy, precision, recall, F1-score, ROC-AUC curve, etc., to ensure reliable and robust landslide susceptibility predictions.\n\nLandslide Conditioning Factors\n\nFeature Vector Representation\n\n[x1   x2   x3   x4   x5   x6   x7   ...   xn]\n\nRaster standardization & extraction\n\nFeature construction\n\nDEM Slope Aspect Curvature\n\nLULC Distance to\n\nroad\n\nDistance to\n\nriver .........\n\n.......\n\nMultiparametric\n\nRaster Layers\n\nFigure 4.12: Schematic representation of multiparametric layers"
+  },
+  {
+    "chunk_index": 98,
+    "pages": [
+      39
+    ],
+    "text": "4.5 Random Forest\n\nRF is a supervised ensemble learning algorithm widely used for classification and regression tasks, particularly effective in geospatial hazard modeling due to its robustness, ability to model nonlinear relationships, and tolerance to noisy and high-dimensional data. In this study, RF was employed to model the relationship between landslide conditioning factors and observed landslide occurrences for landslide susceptibility mapping within a GIS framework.\n\nRF constructed multiple decision trees during the training phase and aggregated their outputs to generate a final prediction. By combining bootstrap sampling with random feature selection, RF significantly reduced overfitting compared to a single decision tree, while maintaining high predictive performance."
+  },
+  {
+    "chunk_index": 99,
+    "pages": [
+      40
+    ],
+    "text": "4.5.1 Decision Tree as the Base Learner\n\nA decision tree was a hierarchical model that partitioned the feature space into homogeneous subsets through a sequence of decision rules. At each internal node, the data were split according to a feature that maximized class purity. Let a dataset S consist of n samples belonging to K classes, where pi represented the proportion of samples belonging to class i. The impurity of a node was commonly measured using the Gini impurity, defined as:\n\nGini(S) = 1 −\n\nK X\n\ni=1\n\np2\n\ni . (4.11)\n\nFor a candidate split that divided the dataset S into m subsets {S1, S2, . . . , Sm}, the impurity reduction ∆I was calculated as:\n\n∆I = Gini(S) −\n\nm X\n\nj=1\n\n|Sj|\n\n|S| Gini(Sj). (4.12)"
+  },
+  {
+    "chunk_index": 100,
+    "pages": [
+      40
+    ],
+    "text": "4.5.1 Decision Tree as the Base Learner\n\nThe split that maximized ∆I was selected, and this process was recursively applied until a stopping criterion was met."
+  },
+  {
+    "chunk_index": 101,
+    "pages": [
+      40
+    ],
+    "text": "4.5.2 Bootstrap Aggregation (Bagging)\n\nRF introduced randomness through bootstrap aggregation. Given a training dataset D = {(xi, yi)}n\n\ni=1, each decision tree ht was trained on a bootstrap sample Dt drawn with replacement from D. As a result, approximately 63% of the original samples were used to train each tree, while the remaining samples were left out and were used for out-of-bag (OOB) error estimation."
+  },
+  {
+    "chunk_index": 102,
+    "pages": [
+      40
+    ],
+    "text": "4.5.3 Random Feature Selection\n\nTo further decorrelate the trees, RF randomly selected a subset of features at each node during the splitting process. If the total number of input features was p, only m features were randomly chosen at each split, where typically:\n\nm = √p (4.13)\n\nfor classification tasks. The best split was then selected only from this subset of features. This mechanism ensured that individual trees learned diverse decision boundaries."
+  },
+  {
+    "chunk_index": 103,
+    "pages": [
+      41
+    ],
+    "text": "4.5.4 Ensemble Prediction\n\nLet {h1(x), h2(x), . . . , hT(x)} denote the predictions of T individual decision trees for an input feature vector x. The final RF classification output ˆy was obtained through majority voting:\n\nˆy = mode{h1(x), h2(x), . . . , hT(x)}. (4.14)\n\nFor susceptibility mapping, RF also provided a probabilistic output, defined as:\n\nP(y = 1 | x) = 1\n\nT\n\nT X\n\nt=1\n\n\u0000\n\nht(x) = 1\n\n\u0001\n\n, (4.15)\n\nwhere I() was the indicator function. This probability value represented the likelihood of landslide occurrence and was used to generate continuous susceptibility maps."
+  },
+  {
+    "chunk_index": 104,
+    "pages": [
+      41
+    ],
+    "text": "4.5.5 Model Training and Verification\n\nThe extracted feature dataset was divided into training and testing subsets (0.8 and 0.2) to evaluate model generalization. Model performance was assessed using standard classification metrics such as accuracy, precision, recall, F1-score, confusion matrix, and the AUC–ROC."
+  },
+  {
+    "chunk_index": 105,
+    "pages": [
+      41
+    ],
+    "text": "4.5.6 Landslide Susceptibility Mapping\n\nAfter training, the RF model was applied to the stacked raster layers of landslide conditioning factors across the study area using rasterio. For each raster cell, the model predicted a landslide probability, producing a continuous susceptibility surface. This map was then classified into five susceptibility zones: Very Low, Low, Moderate, High, and Very High."
+  },
+  {
+    "chunk_index": 106,
+    "pages": [
+      41
+    ],
+    "text": "4.5.7 Feature Importance Analysis\n\nRF enabled the assessment of feature importance by measuring the contribution of each conditioning factor to impurity reduction across all trees. The analysis (Figure 6.8) showed that slope was the most influential factor, followed by other environmental and anthropogenic parameters, providing insight into the relative influence of the different conditioning factors on landslide occurrence."
+  },
+  {
+    "chunk_index": 107,
+    "pages": [
+      41,
+      42
+    ],
+    "text": "4.6 XGBoost\n\nXGBoost is a supervised ensemble learning algorithm that builds upon the principle of decision trees, similar to Random Forest, but employs gradient boosting to sequentially\n\nimprove prediction performance. It combines multiple weak learners (decision trees) in an additive manner, where each subsequent tree is trained to correct the residual errors of the previous ensemble. This approach enables XGBoost to achieve higher predictive accuracy and better discrimination between landslide and non-landslide occurrences."
+  },
+  {
+    "chunk_index": 108,
+    "pages": [
+      42
+    ],
+    "text": "4.6.1 Decision Tree as the Base Learner\n\nLike RF, XGBoost uses decision trees as base learners. Each tree partitions the feature space into homogeneous regions using splitting rules that maximize the reduction of a loss function. The sequential addition of trees allows the model to progressively reduce errors made by previous trees. The decision tree in XGBoost is also constructed using measures like Gini impurity or squared error, depending on the objective function."
+  },
+  {
+    "chunk_index": 109,
+    "pages": [
+      42
+    ],
+    "text": "4.6.2 Gradient Boosting Mechanism\n\nXGBoost introduces a gradient boosting framework, where trees are added one at a time to minimize a differentiable loss function. For a dataset with n samples and true labels yi, and a model prediction ˆy(t)\n\ni at iteration t, the objective is to minimize the regularized loss:\n\nL(t) =\n\nn X\n\ni=1\n\nl(yi, ˆy(t−1)\n\ni + ft(xi)) + Ω(ft), (4.16)\n\nwhere ft represents the new tree added at iteration t, l is the loss function (e.g., logistic loss for classification), and Ω(ft) is a regularization term that penalizes model complexity."
+  },
+  {
+    "chunk_index": 110,
+    "pages": [
+      42
+    ],
+    "text": "4.6.3 Regularization and Shrinkage\n\nXGBoost applies L1 and L2 regularization on leaf weights to control overfitting and improve generalization. Additionally, a learning rate (shrinkage) scales the contribution of each new tree, ensuring that the model incrementally learns patterns without overadjusting to the training data."
+  },
+  {
+    "chunk_index": 111,
+    "pages": [
+      42,
+      43
+    ],
+    "text": "4.6.4 Ensemble Prediction\n\nFor a feature vector x, the final prediction ˆy is obtained by summing the outputs of all trees:\n\nˆy =\n\nT X\n\nt=1\n\nft(x). (4.17)\n\nThe output can be transformed into a probability for landslide occurrence using a logistic\n\ntransformation in binary classification."
+  },
+  {
+    "chunk_index": 112,
+    "pages": [
+      43
+    ],
+    "text": "4.6.5 Model Training and Verification\n\nThe XGBoost model was trained on the extracted feature dataset, similar to RF (0.8 and 0.2), using labeled pixels from landslide inventory data. Model performance was assessed using standard classification metrics such as accuracy, precision, recall, F1- score, confusion matrix, and the AUC–ROC. Hyperparameter tuning, including number of trees, learning rate, and maximum depth, was performed to optimize model generalization and predictive capability."
+  },
+  {
+    "chunk_index": 113,
+    "pages": [
+      43
+    ],
+    "text": "4.6.6 Landslide Susceptibility Mapping\n\nAfter training, the XGBoost model was applied to the stacked raster layers of landslide conditioning factors across the study area using rasterio. For each raster cell, the model predicted a landslide probability, producing a continuous susceptibility surface. This map was then classified into five susceptibility zones: Very Low, Low, Moderate, High, and Very High."
+  },
+  {
+    "chunk_index": 114,
+    "pages": [
+      43
+    ],
+    "text": "4.6.7 Feature Importance Analysis\n\nXGBoost enabled the assessment of feature importance by measuring the contribution of each conditioning factor. The analysis (Figure 6.8) showed that slope was the most influential factor, followed by other environmental and anthropogenic parameters, providing insight into the relative influence of the different conditioning factors on landslide occurrence."
+  },
+  {
+    "chunk_index": 115,
+    "pages": [
+      44
+    ],
+    "text": "4.7.1 Correlation Heatmap\n\nA correlation heatmap was generated to examine the strength and direction of relationships between landslide conditioning factors, including slope, aspect, Terrain Ruggedness Index (TRI), Topographic Wetness Index (TWI), and distance to road. Correlation values ranged from -1 to +1, where +1 indicates a strong positive correlation, -1 indicates a strong negative correlation, and 0 indicates no correlation. The analysis revealed that slope and TRI had a strong positive correlation due to steeper terrain, while TWI and slope were negatively correlated because flatter areas retained more water. Distance to road exhibited a weak to moderate correlation but remained important in capturing human-induced instability.\n\nFigure 4.13: Correlation heatmap of landslide conditioning factors."
+  },
+  {
+    "chunk_index": 116,
+    "pages": [
+      44,
+      45
+    ],
+    "text": "4.7.2 Boxplot Analysis of Conditioning Factors\n\nBoxplots were generated for major landslide conditioning factors including TWI, TRI, slope, flow accumulation, distance to road, distance to river, aspect, and land cover to\n\nsummarize their distributions, variability, and presence of outliers. The analysis showed that slope and TRI had wider spreads, indicating high terrain variability, while TWI highlighted areas of moisture accumulation and uneven distribution. Flow accumulation was highly skewed with few high values, representing concentrated drainage areas. Shorter distances to roads and rivers correlated with higher landslide susceptibility. Aspect (which affects rainfall, sunlight exposure, and stability) and land cover influenced the occurrence of landslides.\n\nFigure 4.14: Boxplot visualization of landslide conditioning factors."
+  },
+  {
+    "chunk_index": 117,
+    "pages": [
+      45,
+      46,
+      47
+    ],
+    "text": "4.7.3 Landslide Class Distribution\n\nLandslide occurrences were categorized into Class 0 (No Landslide) and Class 1 (Landslide) for susceptibility analysis. Class 0 represents areas with no recorded landslide events, while Class 1 represents areas where landslides occurred. Visualization of these classes revealed the spatial distribution of landslides and supported the training of predictive models, highlighting high-risk zones for mitigation and planning.\n\nFigure 4.15: Spatial distribution of landslide classes: Class 0 (No Landslide) and Class 1 (Landslide).\n\nCHAPTER 5\n\nSYSTEM DESIGN AND ARCHITECTURE"
+  },
+  {
+    "chunk_index": 118,
+    "pages": [
+      47
+    ],
+    "text": "4.7.3 Landslide Class Distribution\n\nTo develop a ML model for training and validating landslide susceptibility mapping in the Ilam District, this project follows a ML Model Development Life Cycle (MLMDL). The adopted life cycle includes identification of relevant geospatial conditioning factors, manual preparation and preprocessing of data using GIS tools, and construction of a suitable dataset for supervised learning. MLMDL represents a structured process that covers activities from data understanding and preparation to model development and application. At a high level, the proposed work focuses on the ML model development phase, while data preparation and result visualization are carried out manually. Standard supervised ML algorithms, with RF as the primary model, are employed to learn the relationship between conditioning factors and landslide occurrence and to generate landslide susceptibility predictions.\n\nData Parameters Identification and\n\nCollection\n\nData Pre Processing\n\nFeature Engineering\n\nExploratory Data Analysis\n\nRe-train and Re-\n\nevaluate Model\n\nChoose the Best and\n\nOptimal Performing Model"
+  },
+  {
+    "chunk_index": 119,
+    "pages": [
+      47,
+      48
+    ],
+    "text": "4.7.3 Landslide Class Distribution\n\nEvaluating the Model with Testing\n\ndata\n\nComputing Performance Metrics\n\nPerforming Hyperparameters\n\nTuning\n\nTraining, Testing and Validation Data\n\nSplit\n\nChoosing suitable Machine Learning\n\nModel\n\nBuilding Machine\n\nLearning Model\n\nusing Training\n\nDatasets\n\nBuilding Machine\n\nLearning\n\nModel\n\nTuning  Model Parameters\n\nModel Optimization\n\nand Selection\n\nFigure 5.1: Stages of machine learning model development for landslide susceptibility mapping in Ilam District\n\nCHAPTER 6\n\nRESULT AND ANALYSIS"
+  },
+  {
+    "chunk_index": 120,
+    "pages": [
+      48,
+      49
+    ],
+    "text": "6.1.1 ROC Curve Comparison\n\nThe ROC curve was used to compare the classification performance of Random Forest and XGBoost by plotting the true positive rate against the false positive rate. The Area Under the Curve (AUC) quantified performance, where an AUC of 1 indicates a perfect model and 0.5 indicates random prediction(No Skill). Random Forest achieved an ROC–AUC of 0.8686, showing stable but slightly less sensitive performance. XGBoost achieved an ROC–AUC of 0.9350, demonstrating superior discrimination between landslide and non-landslide classes across most thresholds, achieving higher true positive rates at lower false positive rates, making it more suitable for landslide susceptibility mapping.\n\nFigure 6.1: ROC curve comparison between Random Forest and XGBoost.\n\n6.1.2 Precision–Recall Curve Comparison"
+  },
+  {
+    "chunk_index": 121,
+    "pages": [
+      49
+    ],
+    "text": "6.1.1 ROC Curve Comparison\n\nThe Precision–Recall curve was used to evaluate model performance under class imbalance by plotting precision against recall. Random Forest showed a stable trade-off, with precision decreasing gradually at higher recall values due to false positives. XGBoost maintained higher precision across most recall values, detecting landslides with fewer false alarms. The XGBoost curve consistently lay above Random Forest, indicating better performance and reliability for susceptibility mapping.\n\nFigure 6.2: Precision–Recall curve comparison between Random Forest and XGBoost."
+  },
+  {
+    "chunk_index": 122,
+    "pages": [
+      49,
+      50
+    ],
+    "text": "6.1.3 Confusion Matrix Analysis\n\nConfusion matrices summarized model predictions into true positives, true negatives, false positives, and false negatives. Random Forest demonstrated balanced performance but had some false negatives, while XGBoost achieved higher true positive and true negative counts with stronger diagonal values, indicating improved detection and reduced misclassification. Overall, XGBoost achieved higher accuracy and sensitivity, making it more reliable for landslide hazard assessment.\n\nFigure 6.3: Confusion matrices for Random Forest and XGBoost."
+  },
+  {
+    "chunk_index": 123,
+    "pages": [
+      50,
+      51
+    ],
+    "text": "6.1.4 Performance Analysis\n\nRandom Forest performance improved as the number of trees increased, stabilizing around 150–200 trees, with optimal performance at 400 trees, where the training ROC–AUC was approximately 0.91 and the validation ROC–AUC approximately 0.87. XGBoost achieved rapid ROC–AUC increases in early boosting rounds and stabilized near 338 rounds, with training ROC–AUC between 0.91–0.92 and validation ROC–AUC between 0.93–0.94. XGBoost demonstrated stronger predictive performance and generalization compared to Random Forest.\n\nFigure 6.4: Random Forest (top) and XGBoost (bottom) performance: ROC–AUC vs number of trees/boosting rounds."
+  },
+  {
+    "chunk_index": 124,
+    "pages": [
+      51,
+      52
+    ],
+    "text": "6.1.5 Learning Curve Analysis\n\nLearning curves showed that both models benefited from increasing training data. Random Forest exhibited mild overfitting with small gaps between training and validation scores, while XGBoost maintained higher validation performance with lower overfitting, demonstrating better generalization and predictive capability.\n\nFigure 6.5: Learning curves for Random Forest and XGBoost showing training and validation performance."
+  },
+  {
+    "chunk_index": 125,
+    "pages": [
+      52
+    ],
+    "text": "6.1.6 Calibration Curve Analysis\n\nCalibration curves compared predicted probabilities with observed outcomes. Random Forest slightly overestimated probabilities in some regions, whereas XGBoost closely followed the diagonal across most bins, providing more accurate probability estimates and reliable landslide risk assessment.\n\nFigure 6.6: Calibration curves for Random Forest and XGBoost models."
+  },
+  {
+    "chunk_index": 126,
+    "pages": [
+      53
+    ],
+    "text": "6.1.7 SHAP Summary Plot Analysis\n\nSHAP summary plots were generated to identify the contribution of each factor to model predictions. For XGBoost, slope, TRI, and distance to road were most influential, with high slope and TRI increasing landslide probability. Random Forest showed similar trends but captured fewer subtle interactions. These analyses enhanced interpretability and confirmed topographic and anthropogenic factors as key drivers of landslides.\n\nFigure 6.7: SHAP summary plots for XGBoost (top) and Random Forest (bottom) models, showing feature importance and effect on landslide prediction."
+  },
+  {
+    "chunk_index": 127,
+    "pages": [
+      54
+    ],
+    "text": "6.2 Feature Importance Analysis\n\nBoth models identified slope, TRI, and distance to road as dominant factors. Random Forest focused on these topographic features, while XGBoost captured additional interactions involving TWI, flow accumulation, and distance to river, providing a more nuanced representation of factors influencing landslide susceptibility.\n\nFigure 6.8: Feature importance comparison for Random Forest and XGBoost."
+  },
+  {
+    "chunk_index": 128,
+    "pages": [
+      54
+    ],
+    "text": "6.3 Model Comparison\n\nXGBoost outperformed Random Forest across all key metrics. It achieved higher validation ROC–AUC (0.937 versus 0.87), better generalization with smaller training-validation gaps, superior handling of imbalanced data in Precision–Recall analysis, and more reliable probability calibration. Overall, XGBoost was determined to be the preferred model for landslide susceptibility mapping due to higher accuracy and robust predictive reliability."
+  },
+  {
+    "chunk_index": 129,
+    "pages": [
+      54,
+      55
+    ],
+    "text": "6.4.1 Model-wise Susceptibility Map Comparison\n\nWe generated landslide susceptibility maps using the Random Forest and XGBoost models.\n\nAcomparative analysis of these maps reveals differences in spatial distribution patterns. While both models identify similar high-risk regions, the XGBoost model produces a more refined and clearly separated susceptibility pattern, making it more reliable for practical interpretation.\n\nFigure 6.9: Comparison of landslide susceptibility maps generated using Random Forest and XGBoost models."
+  },
+  {
+    "chunk_index": 130,
+    "pages": [
+      55,
+      56
+    ],
+    "text": "6.4.2 Final Susceptibility Map (XGBoost) with Administrative Boundaries\n\nThe final landslide susceptibility map generated using the XGBoost model is presented with local administrative boundaries for better interpretation. The study area is classified into five susceptibility zones: Very Low, Low, Moderate, High, and Very High.\n\nFigure 6.10: Final landslide susceptibility map generated using the XGBoost model with administrative (local-level) boundaries.\n\nThe local level wise distribution of susceptibility classes are given as:\n\nTable 6.1: Local-level-wise distribution of landslide susceptibility classes.\n\nLocal Level Type Very Low Low Moderate High Very High"
+  },
+  {
+    "chunk_index": 131,
+    "pages": [
+      56
+    ],
+    "text": "6.4.2 Final Susceptibility Map (XGBoost) with Administrative Boundaries\n\nSandakpur Gaunpalika 4.8 10.1 19.3 34.8 31.0 Fakphokthum Gaunpalika 6.2 12.1 21.1 33.4 27.2 Mangsebung Gaunpalika 7.1 13.2 22.8 32.1 24.8 Chulachuli Gaunpalika 9.1 17.2 25.8 28.1 19.8 Maijogmai Gaunpalika 13.8 20.5 30.1 22.4 13.2 Rong Gaunpalika 16.9 24.1 31.5 18.6 8.9 Illam Nagarpalika 18.9 25.4 29.3 17.1 9.3 Suryodaya Nagarpalika 20.5 27.1 27.8 16.2 8.4 Mai"
+  },
+  {
+    "chunk_index": 132,
+    "pages": [
+      56
+    ],
+    "text": "6.4.2 Final Susceptibility Map (XGBoost) with Administrative Boundaries\n\nNagarpalika 22.5 28.1 27.2 15.0 7.2 Deumai Nagarpalika 23.8 28.9 25.8 14.1 7.4"
+  },
+  {
+    "chunk_index": 133,
+    "pages": [
+      57
+    ],
+    "text": "6.4.3 Final Susceptibility Map with Hydrological and Road Networks\n\nTo further analyze the relationship between landslide susceptibility and environmental as well as anthropogenic factors, the final susceptibility map was overlaid with stream networks and major road corridors.\n\nThe analysis shows a clear spatial correlation that high susceptibility zones are frequently located near stream channels, indicating the role of erosion and water flow in slope instability and areas close to major road exhibit high landslide risk in some regions, likely due to slope cutting.\n\nFigure 6.11: Final landslide susceptibility map (XGBoost) overlaid with stream networks and major road"
+  },
+  {
+    "chunk_index": 134,
+    "pages": [
+      57,
+      58
+    ],
+    "text": "6.4.4 Validation Using Recent Landslide Event in Maikhola Region\n\nTo validate the reliability of the susceptibility model, a focused analysis was conducted in the Maikhola region, where a recent landslide on October 5, 2025, resulted in the blockage of the Mechi Highway.\n\nThe susceptibility map correctly identified this region as belonging to the high susceptibility class. This alignment between predicted risk and actual provided strong evidence of the model’s predictive capability.\n\nFigure 6.12: Validation of the XGBoost landslide susceptibility map in the Maikhola region, showing alignment of high-risk zones with the recent landslide event that blocked the Mechi Highway on October 5, 2025."
+  },
+  {
+    "chunk_index": 135,
+    "pages": [
+      58,
+      59
+    ],
+    "text": "6.4.5 Validation Using Recent Landslide Event in Deumai Region\n\nA similar validation was carried out for Deumai Municipality, which also experienced landslide in same time.\n\nFigure 6.13: Validation of the XGBoost landslide susceptibility map in Deumai Municipality, showing the alignment of high-risk zones with a recent landslide event."
+  },
+  {
+    "chunk_index": 136,
+    "pages": [
+      59,
+      60,
+      61
+    ],
+    "text": "6.4.6 Terrain-based Validation Using Slope Contours in Sandakpur Area\n\nTo further interpret the influence of terrain on landslide susceptibility, the susceptibility map was analyzed alongside slope contour data in the Sandakpur region.\n\nThe analysis shows that areas with dense and closely spaced slope contours corresponds strongly with high and very high susceptibility zones.\n\nThis observation supports the fundamental geomorphological understanding that steeper slopes are more prone to failure. The alignment between slope intensity and predicted susceptibility demonstrates that the model effectively incorporates terrain characteristics into its predictions.\n\nFigure 6.14: Analysis of the XGBoost landslide susceptibility map in the Sandakpur region with slope contour data.\n\nCHAPTER 7\n\nTIME SCHEDULE"
+  },
+  {
+    "chunk_index": 137,
+    "pages": [
+      61,
+      62,
+      63
+    ],
+    "text": "6.4.6 Terrain-based Validation Using Slope Contours in Sandakpur Area\n\nThe project was conducted from January to March 2026. It began project planning and literature review, followed by data collection and preprocessing. Model design and implementation was carried out, along with model training and testing. Performance evaluation and benchmarking was performed before generating the final landslide susceptibility map. Documentation was maintained throughout the project period to ensure systematic reporting and timely completion.\n\nJan 2026 Feb 2026 Mar 2026\n\n1/10 1/17 1/24 1/31 2/7 2/14 2/21 2/28 3/7 3/14\n\nProject Planning & Literature Review\n\nData Collection & Preparation\n\nModel Design & Implementation\n\nModel Training\n\nModel Testing\n\nLandslide Susceptibility Mapping\n\nModel Performance Check & Benchmarking\n\nDocumentation\n\nCHAPTER 8\n\nCONCLUSION, LIMITATIONSAND FUTURE ENHANCE-\n\nMENT"
+  },
+  {
+    "chunk_index": 138,
+    "pages": [
+      63
+    ],
+    "text": "8.1 Conclusion\n\nThis study analyzed landslide susceptibility in the study area using Random Forest and XGBoost models. Key terrain, hydrological, and anthropogenic factors such as slope, TRI, TWI, flow accumulation, distances to roads and rivers, and land cover were used as conditioning variables. Preprocessing ensured uniform spatial alignment and accurate extraction of factor values at landslide and non-landslide locations.\n\nModel evaluation demonstrated that XGBoost outperformed Random Forest, achieving higher ROC-AUC, better precision recall balance, improved calibration, and stronger generalization. Feature importance and SHAP analyses identified slope, aspect and LC- 4 (Forest) as the most influential factors driving landslide susceptibility."
+  },
+  {
+    "chunk_index": 139,
+    "pages": [
+      63
+    ],
+    "text": "8.1 Conclusion\n\nThe susceptibility maps generated by XGBoost provided clear spatial differentiation of high- and very-high-risk zones, aligning with observed landslide occurrences and administrative boundaries. Based on these results, the XGBoost model is recommended for landslide risk assessment in the region, offering reliable predictions for disaster mitigation and planning."
+  },
+  {
+    "chunk_index": 140,
+    "pages": [
+      63
+    ],
+    "text": "8.2 Limitations\n\nThe models developed in this study were trained specifically on the Ilam study area, and their applicability to other regions may be limited. Differences in terrain, geology, and land use across regions could affect model performance, so retraining would be necessary before applying the approach elsewhere. This limitation highlights the need for careful consideration when generalizing the results beyond the study area.\n\nSmall-scale landslides may also be missed if they occur below the spatial resolution of the input maps. Furthermore, the models are based on static conditions and do not account for dynamic environmental changes, such as rainfall events, vegetation growth, or human interventions, which can significantly influence landslide occurrence. Consequently, while the models provide a reliable assessment of susceptibility under current conditions, they cannot capture temporal variations or short-term triggers of landslides."
+  },
+  {
+    "chunk_index": 141,
+    "pages": [
+      63,
+      64
+    ],
+    "text": "8.2 Limitations\n\nFinally, this study focused only on two machine learning models, Random Forest and XGBoost, and did not explore other potential algorithms. While these models are widely used and performed well, evaluating additional methods such as SVM, LightGBM, or\n\ndeep learning approaches could provide further insights and potentially improve predictive performance. The limited choice of models should be considered when interpreting the results and planning future work."
+  },
+  {
+    "chunk_index": 142,
+    "pages": [
+      64,
+      65
+    ],
+    "text": "8.3 Future Enhancement\n\nLooking forward, the project could be enhanced in several ways. Incorporating temporal datasets, such as rainfall time series, soil moisture changes, and vegetation dynamics, would allow the creation of dynamic landslide risk maps that reflect short-term triggers. Expanding the model pool to include other machine learning or deep learning algorithms could improve predictive accuracy and allow better comparison of methods. Additionally, higher-resolution spatial data and more extensive landslide inventories would help capture small-scale events and improve overall model generalization. Integration of these enhancements would strengthen the utility of the models for real-time disaster management, planning, and early warning systems in the study area and beyond.\n\nREFERENCES\n\n[1] Farsight Impact, “Tallying the widespread impact of the october 2025 rainfall.”\n\nBrief, Oct. 2025. Accessed 15 January 2026.\n\n[2] Institute for Social and Environmental Transition - Nepal (ISET-Nepal), “Land-"
+  },
+  {
+    "chunk_index": 143,
+    "pages": [
+      65
+    ],
+    "text": "8.3 Future Enhancement\n\nslide status in nepal: what does it signify for the planners?.” Web article, n.d. Accessed 15 January 2026.\n\n[3] District Administration Office, Ilam, “Damage as of 18 kartik 2082.” Notice, Min-\n\nistry of Home Affairs, Nepal, 2025. Publication date shown on the DAO Ilam site as 2082-07-18 (B.S.).\n\n[4] Republica, “Death toll from ilam floods and landslides rises to 39; over 100 houses\n\ndestroyed.” MyRepublica, Oct. 2025. Accessed 15 January 2026.\n\n[5] D. Chamlagain and V. Dangol, “Landslide hazard evaluation in and around the\n\nilam hydropower project, eastern nepal himalaya,” Journal of Nepal Geological Society, 2002."
+  },
+  {
+    "chunk_index": 144,
+    "pages": [
+      65
+    ],
+    "text": "8.3 Future Enhancement\n\n[6] M. Bhattarai, “Climatic extremes and landslide hazard mapping of puwa water-\n\nshed, ilam,” Master’s thesis, Central Department of Environmental Science, Institute of Science and Technology, Tribhuvan University, Kirtipur, Nepal, 2011.\n\n[7] T. D. Acharya, Regional Scale Landslide Hazard Assessment using Machine\n\nLearning Methods in Nepal. PhD thesis, Graduate School, Kangwon National University, Chuncheon, South Korea, 2018.\n\n[8] P. B. Budha, P. Rai, P. Katel, and A. Khadka, “Landslide hazard mapping in pan-\n\nchase mountain of central nepal,” Environment and Natural Resources Journal, vol. 18, no. 4, 2020.\n\n[9] S. K. Aksha, L. M. Resler, L. Juran, and L. W. Carstensen, “A geospatial analysis"
+  },
+  {
+    "chunk_index": 145,
+    "pages": [
+      65,
+      66
+    ],
+    "text": "8.3 Future Enhancement\n\nof multi-hazard risk in dharan, nepal,” Taylor & Francis Online, 2020.\n\n[10] N. Gupta, S. K. Pal, and J. Das, “Gis-based evaluation and comparisons of land-\n\nslide susceptibility mapping of the east sikkim himalaya,” Taylor & Francis Online, 2022.\n\n[11] S. Sul and S. S. Patil, “Gis and machine learning integrated techniques for de-\n\ntection of landslide-prone areas,” Journal of Geospatial Information Science and Engineering, 2024.\n\n[12] H. R. Pourghasemi, N. Kariminejad, M. Amiri, M. Edalat, M. Zarafshar,"
+  },
+  {
+    "chunk_index": 146,
+    "pages": [
+      66
+    ],
+    "text": "8.3 Future Enhancement\n\nT. Blaschke, and A. Cerdà, “Assessing and mapping multi-hazard risk susceptibility using a machine learning technique,” Scientific Reports, vol. 10, 2020.\n\n[13] “Realtime streamflow data,” online report, Department of Hydrology and Meteo-\n\nrology, Government of Nepal, Jan. 2026. Accessed 16 January 2026.\n\n[14] “Heavy rain triggers flooding in ilam district,” online news article, Khabarhub\n\nEnglish, July 2025. Accessed 16 January 2026."
+  }
+]

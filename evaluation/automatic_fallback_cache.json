@@ -1,0 +1,181 @@
+{
+    "expanded_queries": {
+        "What is the general objective of the project?": [
+            "What is the general objective of the project?",
+            "What is the primary goal of the project regarding landslide susceptibility?",
+            "What aims does the project have concerning landslide susceptibility?",
+            "What is the overarching purpose of the project on landslide susceptibility?"
+        ],
+        "Why was Ilam District selected as the study area?": [
+            "Why was Ilam District selected as the study area?",
+            "What led to the choice of Ilam District as the study area for landslide susceptibility?",
+            "For what reasons was Ilam District chosen as the study area involving landslide susceptibility?",
+            "What justified selecting Ilam District as the study area regarding landslide susceptibility?"
+        ],
+        "What are the major rivers in Ilam District?": [
+            "What are the major rivers in Ilam District?",
+            "What are the primary rivers located within Ilam District?",
+            "Which major rivers flow through Ilam District?",
+            "Name the principal rivers of Ilam District."
+        ],
+        "What datasets were collected for landslide susceptibility mapping?": [
+            "What datasets were collected for landslide susceptibility mapping?",
+            "What data sources were used for landslide susceptibility mapping?",
+            "Which datasets served as inputs for landslide susceptibility mapping?",
+            "What spatial data and variables were gathered for landslide susceptibility mapping?"
+        ],
+        "Which coordinate reference system was used in the study?": [
+            "Which coordinate reference system was used in the study?",
+            "What coordinate reference system was utilized in the research?",
+            "Which coordinate reference system was applied for the study?",
+            "What coordinate reference system was employed in this investigation?"
+        ],
+        "Which resampling methods were used for categorical and continuous raster data?": [
+            "Which resampling methods were used for categorical and continuous raster data?",
+            "What resampling methods were utilized for continuous and categorical raster data?",
+            "For categorical and continuous raster data, what resampling techniques were applied?",
+            "Which resampling algorithms were implemented for continuous raster datasets and categorical raster datasets?"
+        ],
+        "What does the Topographic Wetness Index measure?": [
+            "What does the Topographic Wetness Index measure?",
+            "What is measured by the Topographic Wetness Index?",
+            "How does the Topographic Wetness Index quantify landscape hydrology in relation to landslide susceptibility?",
+            "What parameters are evaluated by the Topographic Wetness Index?"
+        ],
+        "What does the Topographic Ruggedness Index measure?": [
+            "What does the Topographic Ruggedness Index measure?",
+            "What is quantified by the Topographic Ruggedness Index",
+            "How does the Topographic Ruggedness Index assess landslide susceptibility",
+            "What are the measurements provided by the Topographic Ruggedness Index in relation to landslide susceptibility"
+        ],
+        "Why are areas closer to roads more susceptible to landslides?": [
+            "Why are areas closer to roads more susceptible to landslides?",
+            "What causes regions near roads to exhibit higher landslide susceptibility?",
+            "What factors make zones adjacent to roadways have greater landslide susceptibility?",
+            "Why do locations close to roads experience increased landslide susceptibility?"
+        ],
+        "How can proximity to rivers influence landslide occurrence?": [
+            "How can proximity to rivers influence landslide occurrence?",
+            "In what ways does proximity to rivers affect landslide susceptibility?",
+            "What is the influence of river distance on landslide susceptibility?",
+            "How does being near rivers impact landslide susceptibility?"
+        ],
+        "What is flow accumulation?": [
+            "What is flow accumulation?",
+            "Define flow accumulation",
+            "How is flow accumulation calculated",
+            "What does flow accumulation mean"
+        ],
+        "What is the purpose of a landslide inventory map?": [
+            "What is the purpose of a landslide inventory map?",
+            "What is the objective of a landslide inventory map?",
+            "Why do we create a landslide inventory map?",
+            "What function does a landslide inventory map serve?"
+        ],
+        "How does bootstrap aggregation work in Random Forest?": [
+            "How does bootstrap aggregation work in Random Forest?",
+            "How does bootstrap aggregation function within Random Forest?",
+            "What is the mechanism of bootstrap aggregation in Random Forest?",
+            "In what way does bootstrap aggregation operate inside Random Forest?"
+        ],
+        "Why does Random Forest use random feature selection?": [
+            "Why does Random Forest use random feature selection?",
+            "What is the purpose of random feature selection in Random Forest?",
+            "How does random feature selection work within the Random Forest algorithm?",
+            "Why does the Random Forest method employ random feature selection?"
+        ],
+        "How does Random Forest generate its final prediction?": [
+            "How does Random Forest generate its final prediction?",
+            "What is the prediction mechanism of Random Forest?",
+            "How does the Random Forest algorithm compute its final output?",
+            "In what way does Random Forest produce its ultimate prediction?"
+        ],
+        "How was the dataset divided for Random Forest training and testing?": [
+            "How was the dataset divided for Random Forest training and testing?",
+            "In what manner was the dataset split for Random Forest training and testing?",
+            "How was the data partitioned for training and testing the Random Forest model?",
+            "What was the data splitting strategy used for Random Forest training and testing?"
+        ],
+        "How does the gradient boosting mechanism work in XGBoost?": [
+            "How does the gradient boosting mechanism work in XGBoost?",
+            "How does the gradient boosting mechanism operate in XGBoost?",
+            "What is the working mechanism of gradient boosting in XGBoost?",
+            "How does the gradient boosting algorithm function within XGBoost?"
+        ],
+        "How does regularization help XGBoost?": [
+            "How does regularization help XGBoost?",
+            "In what ways does regularization improve XGBoost performance?",
+            "What is the role of regularization in XGBoost?",
+            "How does regularization benefit the XGBoost algorithm?"
+        ],
+        "What were the validation ROC-AUC scores of Random Forest and XGBoost?": [
+            "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+            "What validation ROC-AUC scores were achieved by Random Forest and XGBoost in landslide susceptibility modeling?",
+            "How did Random Forest and XGBoost perform in terms of validation ROC-AUC scores for landslide susceptibility?",
+            "What were the validation ROC-AUC metrics for XGBoost and Random Forest regarding landslide susceptibility?"
+        ],
+        "Which factors were most influential according to the SHAP analysis?": [
+            "Which factors were most influential according to the SHAP analysis?",
+            "Which variables had the highest importance according to the SHAP analysis?",
+            "Based on the SHAP analysis, which factors played the most important role?",
+            "What were the most impactful features determined by the SHAP analysis?"
+        ],
+        "Which landslide conditioning factors were identified as dominant by both models?": [
+            "Which landslide conditioning factors were identified as dominant by both models?",
+            "What landslide conditioning factors were determined to be dominant by both models?",
+            "Which variables for landslide conditioning were identified as primary by the two models?",
+            "What dominant landslide conditioning factors were shared by both models?"
+        ],
+        "What are the five landslide susceptibility zones?": [
+            "What are the five landslide susceptibility zones?",
+            "What are the five zones of landslide susceptibility?",
+            "Which five categories comprise landslide susceptibility zones?",
+            "What are the five distinct landslide susceptibility classes?"
+        ],
+        "What are the main limitations of the developed models?": [
+            "What are the main limitations of the developed models?",
+            "What are the primary shortcomings of the developed models for landslide susceptibility?",
+            "Which major constraints are associated with the developed models regarding landslide susceptibility?",
+            "What are the key limitations found in the models developed for landslide susceptibility?"
+        ],
+        "What future enhancements were suggested for the project?": [
+            "What future enhancements were suggested for the project?",
+            "What upcoming improvements were recommended for the project?",
+            "Which future enhancements were proposed for the landslide susceptibility project?",
+            "What future upgrades were advised for the project?"
+        ],
+        "What are the main conclusions of the landslide susceptibility study?": [
+            "What are the main conclusions of the landslide susceptibility study?",
+            "What were the primary findings of the landslide susceptibility study?",
+            "Could you summarize the core conclusions from the landslide susceptibility research?",
+            "What are the key takeaways detailed in the landslide susceptibility analysis?"
+        ]
+    },
+    "fallback_questions": {
+        "What is the general objective of the project?": "general objective of the project",
+        "Why was Ilam District selected as the study area?": "reasons for selecting Ilam District as the study area",
+        "What are the major rivers in Ilam District?": "major rivers in Ilam District",
+        "What datasets were collected for landslide susceptibility mapping?": "datasets collected for landslide susceptibility mapping",
+        "Which coordinate reference system was used in the study?": "coordinate reference system used in the study",
+        "Which resampling methods were used for categorical and continuous raster data?": "resampling methods used for categorical raster data and continuous raster data",
+        "What does the Topographic Wetness Index measure?": "Definition and measurement of Topographic Wetness Index",
+        "What does the Topographic Ruggedness Index measure?": "Definition and measurement methodology of the Topographic Ruggedness Index",
+        "Why are areas closer to roads more susceptible to landslides?": "causes of increased landslide susceptibility near roads",
+        "How can proximity to rivers influence landslide occurrence?": "mechanisms of river proximity influence on landslide occurrence and slope stability",
+        "What is flow accumulation?": "definition of flow accumulation hydrological GIS geographic information systems",
+        "What is the purpose of a landslide inventory map?": "Purpose and objectives of a landslide inventory map in geological and hazard assessment",
+        "How does bootstrap aggregation work in Random Forest?": "How does bootstrap aggregation function within the Random Forest algorithm",
+        "Why does Random Forest use random feature selection?": "Reason for random feature selection in Random Forest algorithm",
+        "How does Random Forest generate its final prediction?": "Random Forest final prediction aggregation method classification regression voting averaging",
+        "How was the dataset divided for Random Forest training and testing?": "Random Forest training and testing dataset split ratio division percentage",
+        "How does the gradient boosting mechanism work in XGBoost?": "XGBoost gradient boosting mechanism algorithm working principle",
+        "How does regularization help XGBoost?": "mechanisms and effects of regularization in XGBoost",
+        "What were the validation ROC-AUC scores of Random Forest and XGBoost?": "Random Forest validation ROC-AUC score and XGBoost validation ROC-AUC score",
+        "Which factors were most influential according to the SHAP analysis?": "most influential factors according to SHAP analysis feature importance values",
+        "Which landslide conditioning factors were identified as dominant by both models?": "dominant landslide conditioning factors identified by both models",
+        "What are the five landslide susceptibility zones?": "five landslide susceptibility zones classification categories",
+        "What are the main limitations of the developed models?": "main limitations and drawbacks of the developed models",
+        "What future enhancements were suggested for the project?": "suggested future enhancements for the project",
+        "What are the main conclusions of the landslide susceptibility study?": "main conclusions landslide susceptibility study results findings"
+    }
+}

@@ -1,0 +1,1747 @@
+{
+    "configuration": {
+        "document": "Sample.pdf",
+        "total_questions": 25,
+        "candidate_k_per_query": 75,
+        "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "top_score_tolerance": 0.5,
+        "retrieval": "cached_production_equivalent_multi_query_rrf"
+    },
+    "aggregate_results": {
+        "Original": {
+            "precision_at_5": 0.23200000000000004,
+            "recall_at_5": 0.92,
+            "recall_at_10": 0.92,
+            "mrr_at_10": 0.8866666666666667
+        },
+        "Current": {
+            "precision_at_5": 0.23200000000000004,
+            "recall_at_5": 0.92,
+            "recall_at_10": 0.92,
+            "mrr_at_10": 0.9133333333333333
+        },
+        "Margin-based": {
+            "precision_at_5": 0.23200000000000004,
+            "recall_at_5": 0.92,
+            "recall_at_10": 0.96,
+            "mrr_at_10": 0.8853333333333333
+        },
+        "Combined": {
+            "precision_at_5": 0.23200000000000004,
+            "recall_at_5": 0.92,
+            "recall_at_10": 0.92,
+            "mrr_at_10": 0.9133333333333333
+        }
+    },
+    "fallback_selections": {
+        "Original": 0,
+        "Current": 6,
+        "Margin-based": 8,
+        "Combined": 4
+    },
+    "details": [
+        {
+            "question_id": "Q01",
+            "question": "What is the general objective of the project?",
+            "fallback_question": "general objective of the project",
+            "candidate_pool_size": 103,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.202104568481445,
+                "second_score": -3.4065933227539062,
+                "margin": 11.608697891235352
+            },
+            "fallback_scores": {
+                "top_score": 9.090316772460938,
+                "second_score": -2.932359218597412,
+                "margin": 12.02267599105835
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q02",
+            "question": "Why was Ilam District selected as the study area?",
+            "fallback_question": "reasons for selecting Ilam District as the study area",
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 7.175098419189453,
+                "second_score": 3.3695590496063232,
+                "margin": 3.80553936958313
+            },
+            "fallback_scores": {
+                "top_score": 6.375688552856445,
+                "second_score": 3.7947964668273926,
+                "margin": 2.5808920860290527
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q03",
+            "question": "What are the major rivers in Ilam District?",
+            "fallback_question": "major rivers in Ilam District",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.151834487915039,
+                "second_score": 1.1812849044799805,
+                "margin": 6.970549583435059
+            },
+            "fallback_scores": {
+                "top_score": 8.648294448852539,
+                "second_score": 3.180650234222412,
+                "margin": 5.467644214630127
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            27
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            28
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            27
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            27
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q04",
+            "question": "What datasets were collected for landslide susceptibility mapping?",
+            "fallback_question": "datasets collected for landslide susceptibility mapping",
+            "candidate_pool_size": 88,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 9.119146347045898,
+                "second_score": 7.3772783279418945,
+                "margin": 1.741868019104004
+            },
+            "fallback_scores": {
+                "top_score": 9.419486045837402,
+                "second_score": 8.339856147766113,
+                "margin": 1.079629898071289
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            43
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            54
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            43
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 0.5,
+                        "recall_at_10": 0.5,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            43
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q05",
+            "question": "Which coordinate reference system was used in the study?",
+            "fallback_question": "coordinate reference system used in the study",
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 7.387584686279297,
+                "second_score": -1.884596586227417,
+                "margin": 9.272181272506714
+            },
+            "fallback_scores": {
+                "top_score": 7.152164459228516,
+                "second_score": -0.9019291400909424,
+                "margin": 8.054093599319458
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q06",
+            "question": "Which resampling methods were used for categorical and continuous raster data?",
+            "fallback_question": "resampling methods used for categorical raster data and continuous raster data",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.909080505371094,
+                "second_score": 1.1053729057312012,
+                "margin": 7.803707599639893
+            },
+            "fallback_scores": {
+                "top_score": 8.744230270385742,
+                "second_score": 1.3515164852142334,
+                "margin": 7.392713785171509
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q07",
+            "question": "What does the Topographic Wetness Index measure?",
+            "fallback_question": "Definition and measurement of Topographic Wetness Index",
+            "candidate_pool_size": 101,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.408407211303711,
+                "second_score": 6.665831089019775,
+                "margin": 1.7425761222839355
+            },
+            "fallback_scores": {
+                "top_score": 7.829413890838623,
+                "second_score": 6.270232200622559,
+                "margin": 1.5591816902160645
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q08",
+            "question": "What does the Topographic Ruggedness Index measure?",
+            "fallback_question": "Definition and measurement methodology of the Topographic Ruggedness Index",
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 9.373266220092773,
+                "second_score": 5.846930503845215,
+                "margin": 3.5263357162475586
+            },
+            "fallback_scores": {
+                "top_score": 6.806169509887695,
+                "second_score": 4.641482830047607,
+                "margin": 2.164686679840088
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q09",
+            "question": "Why are areas closer to roads more susceptible to landslides?",
+            "fallback_question": "causes of increased landslide susceptibility near roads",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 7.264390468597412,
+                "second_score": 3.712127685546875,
+                "margin": 3.552262783050537
+            },
+            "fallback_scores": {
+                "top_score": 5.055047035217285,
+                "second_score": 3.2593822479248047,
+                "margin": 1.7956647872924805
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q10",
+            "question": "How can proximity to rivers influence landslide occurrence?",
+            "fallback_question": "mechanisms of river proximity influence on landslide occurrence and slope stability",
+            "candidate_pool_size": 92,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 6.691009998321533,
+                "second_score": 5.64705753326416,
+                "margin": 1.043952465057373
+            },
+            "fallback_scores": {
+                "top_score": 5.5713114738464355,
+                "second_score": 3.6152265071868896,
+                "margin": 1.956084966659546
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.3333333333333333,
+                        "relevant_ranks": [
+                            3
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q11",
+            "question": "What is flow accumulation?",
+            "fallback_question": "definition of flow accumulation hydrological GIS geographic information systems",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.073122024536133,
+                "second_score": 4.621029853820801,
+                "margin": 3.452092170715332
+            },
+            "fallback_scores": {
+                "top_score": 3.2808263301849365,
+                "second_score": -0.06332384049892426,
+                "margin": 3.344150170683861
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q12",
+            "question": "What is the purpose of a landslide inventory map?",
+            "fallback_question": "Purpose and objectives of a landslide inventory map in geological and hazard assessment",
+            "candidate_pool_size": 89,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 7.793730735778809,
+                "second_score": 3.5874109268188477,
+                "margin": 4.206319808959961
+            },
+            "fallback_scores": {
+                "top_score": 5.56179141998291,
+                "second_score": 4.628296852111816,
+                "margin": 0.9334945678710938
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q13",
+            "question": "How does bootstrap aggregation work in Random Forest?",
+            "fallback_question": "How does bootstrap aggregation function within the Random Forest algorithm",
+            "candidate_pool_size": 97,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 5.4500250816345215,
+                "second_score": 4.749507904052734,
+                "margin": 0.7005171775817871
+            },
+            "fallback_scores": {
+                "top_score": 4.246299743652344,
+                "second_score": 3.9882001876831055,
+                "margin": 0.2580995559692383
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q14",
+            "question": "Why does Random Forest use random feature selection?",
+            "fallback_question": "Reason for random feature selection in Random Forest algorithm",
+            "candidate_pool_size": 97,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 5.784210205078125,
+                "second_score": 5.13103723526001,
+                "margin": 0.6531729698181152
+            },
+            "fallback_scores": {
+                "top_score": 5.748556137084961,
+                "second_score": 5.339215278625488,
+                "margin": 0.40934085845947266
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.5,
+                        "relevant_ranks": [
+                            2
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.5,
+                        "relevant_ranks": [
+                            2
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.5,
+                        "relevant_ranks": [
+                            2
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.5,
+                        "relevant_ranks": [
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q15",
+            "question": "How does Random Forest generate its final prediction?",
+            "fallback_question": "Random Forest final prediction aggregation method classification regression voting averaging",
+            "candidate_pool_size": 103,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 6.327985763549805,
+                "second_score": 3.529458522796631,
+                "margin": 2.798527240753174
+            },
+            "fallback_scores": {
+                "top_score": 3.764679431915283,
+                "second_score": 0.9182283282279968,
+                "margin": 2.8464511036872864
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.0,
+                        "recall_at_5": 0.0,
+                        "recall_at_10": 0.0,
+                        "mrr_at_10": 0.0,
+                        "relevant_ranks": [
+                            15
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.0,
+                        "recall_at_5": 0.0,
+                        "recall_at_10": 0.0,
+                        "mrr_at_10": 0.0,
+                        "relevant_ranks": [
+                            15
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.2,
+                        "relevant_ranks": [
+                            5
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.0,
+                        "recall_at_5": 0.0,
+                        "recall_at_10": 0.0,
+                        "mrr_at_10": 0.0,
+                        "relevant_ranks": [
+                            15
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q16",
+            "question": "How was the dataset divided for Random Forest training and testing?",
+            "fallback_question": "Random Forest training and testing dataset split ratio division percentage",
+            "candidate_pool_size": 92,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 2.7206969261169434,
+                "second_score": 2.699610471725464,
+                "margin": 0.021086454391479492
+            },
+            "fallback_scores": {
+                "top_score": 1.3381659984588623,
+                "second_score": -0.39938077330589294,
+                "margin": 1.7375467717647552
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.3333333333333333,
+                        "relevant_ranks": [
+                            3
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.3333333333333333,
+                        "relevant_ranks": [
+                            3
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.0,
+                        "recall_at_5": 0.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.1,
+                        "relevant_ranks": [
+                            10
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.3333333333333333,
+                        "relevant_ranks": [
+                            3
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q17",
+            "question": "How does the gradient boosting mechanism work in XGBoost?",
+            "fallback_question": "XGBoost gradient boosting mechanism algorithm working principle",
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.31248664855957,
+                "second_score": 6.21647834777832,
+                "margin": 2.09600830078125
+            },
+            "fallback_scores": {
+                "top_score": 7.306392669677734,
+                "second_score": 7.074521541595459,
+                "margin": 0.2318711280822754
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q18",
+            "question": "How does regularization help XGBoost?",
+            "fallback_question": "mechanisms and effects of regularization in XGBoost",
+            "candidate_pool_size": 106,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 7.50175142288208,
+                "second_score": 5.089542865753174,
+                "margin": 2.4122085571289062
+            },
+            "fallback_scores": {
+                "top_score": 6.374646186828613,
+                "second_score": 4.893484115600586,
+                "margin": 1.4811620712280273
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q19",
+            "question": "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+            "fallback_question": "Random Forest validation ROC-AUC score and XGBoost validation ROC-AUC score",
+            "candidate_pool_size": 96,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.494738578796387,
+                "second_score": 8.003625869750977,
+                "margin": 0.49111270904541016
+            },
+            "fallback_scores": {
+                "top_score": 9.135810852050781,
+                "second_score": 7.739964485168457,
+                "margin": 1.3958463668823242
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q20",
+            "question": "Which factors were most influential according to the SHAP analysis?",
+            "fallback_question": "most influential factors according to SHAP analysis feature importance values",
+            "candidate_pool_size": 111,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 8.424989700317383,
+                "second_score": 6.212849140167236,
+                "margin": 2.2121405601501465
+            },
+            "fallback_scores": {
+                "top_score": 7.195230960845947,
+                "second_score": 7.190613269805908,
+                "margin": 0.0046176910400390625
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q21",
+            "question": "Which landslide conditioning factors were identified as dominant by both models?",
+            "fallback_question": "dominant landslide conditioning factors identified by both models",
+            "candidate_pool_size": 82,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 6.779506206512451,
+                "second_score": 6.090241432189941,
+                "margin": 0.6892647743225098
+            },
+            "fallback_scores": {
+                "top_score": 6.700705051422119,
+                "second_score": 6.128321647644043,
+                "margin": 0.5723834037780762
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q22",
+            "question": "What are the five landslide susceptibility zones?",
+            "fallback_question": "five landslide susceptibility zones classification categories",
+            "candidate_pool_size": 88,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 7.94080924987793,
+                "second_score": 7.629538536071777,
+                "margin": 0.31127071380615234
+            },
+            "fallback_scores": {
+                "top_score": 7.9941086769104,
+                "second_score": 7.527067184448242,
+                "margin": 0.4670414924621582
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 0.3333333333333333,
+                        "relevant_ranks": [
+                            3
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q23",
+            "question": "What are the main limitations of the developed models?",
+            "fallback_question": "main limitations and drawbacks of the developed models",
+            "candidate_pool_size": 108,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 6.304974555969238,
+                "second_score": 3.4870870113372803,
+                "margin": 2.817887544631958
+            },
+            "fallback_scores": {
+                "top_score": 5.0955810546875,
+                "second_score": 1.6127419471740723,
+                "margin": 3.4828391075134277
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q24",
+            "question": "What future enhancements were suggested for the project?",
+            "fallback_question": "suggested future enhancements for the project",
+            "candidate_pool_size": 115,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 5.978498458862305,
+                "second_score": 0.493750661611557,
+                "margin": 5.484747797250748
+            },
+            "fallback_scores": {
+                "top_score": 6.214599609375,
+                "second_score": 0.7944490313529968,
+                "margin": 5.420150578022003
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.2,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1
+                        ]
+                    }
+                }
+            }
+        },
+        {
+            "question_id": "Q25",
+            "question": "What are the main conclusions of the landslide susceptibility study?",
+            "fallback_question": "main conclusions landslide susceptibility study results findings",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "original_scores": {
+                "top_score": 5.829740047454834,
+                "second_score": 4.605227470397949,
+                "margin": 1.2245125770568848
+            },
+            "fallback_scores": {
+                "top_score": 5.795594215393066,
+                "second_score": 4.115421295166016,
+                "margin": 1.6801729202270508
+            },
+            "strategies": {
+                "Original": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Current": {
+                    "decision": "original",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Margin-based": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                },
+                "Combined": {
+                    "decision": "fallback",
+                    "metrics": {
+                        "precision_at_5": 0.4,
+                        "recall_at_5": 1.0,
+                        "recall_at_10": 1.0,
+                        "mrr_at_10": 1.0,
+                        "relevant_ranks": [
+                            1,
+                            2
+                        ]
+                    }
+                }
+            }
+        }
+    ]
+}

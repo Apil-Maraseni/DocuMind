@@ -1,0 +1,956 @@
+{
+    "configuration": {
+        "document": "Sample.pdf",
+        "total_questions": 25,
+        "candidate_k_per_query": 75,
+        "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "gemini_model": "gemini-3.5-flash-lite",
+        "retrieval": "production_equivalent_multi_query_rrf"
+    },
+    "aggregate_results": {
+        "Original": {
+            "precision_at_5": 0.23200000000000004,
+            "recall_at_5": 0.92,
+            "recall_at_10": 0.92,
+            "mrr_at_10": 0.8866666666666667
+        },
+        "Always fallback": {
+            "precision_at_5": 0.21600000000000003,
+            "recall_at_5": 0.86,
+            "recall_at_10": 0.92,
+            "mrr_at_10": 0.7586666666666666
+        },
+        "Selective fallback": {
+            "precision_at_5": 0.23200000000000004,
+            "recall_at_5": 0.92,
+            "recall_at_10": 0.92,
+            "mrr_at_10": 0.9133333333333333
+        }
+    },
+    "fallback_generated_count": 25,
+    "fallback_selected_count": 6,
+    "average_reformulation_time": 3.2253073079999375,
+    "details": [
+        {
+            "question_id": "Q01",
+            "question": "What is the general objective of the project?",
+            "fallback_question": "general objective of the project",
+            "candidate_pool_size": 103,
+            "candidate_recall": 1.0,
+            "decision": "fallback",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "39": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "39": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "39": 1
+                }
+            },
+            "reformulation_time": 2.531256199999916
+        },
+        {
+            "question_id": "Q02",
+            "question": "Why was Ilam District selected as the study area?",
+            "fallback_question": "reasons for selecting Ilam District as the study area",
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "65": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "65": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "65": 1
+                }
+            },
+            "reformulation_time": 2.74238940000032
+        },
+        {
+            "question_id": "Q03",
+            "question": "What are the major rivers in Ilam District?",
+            "fallback_question": "major rivers in Ilam District",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "decision": "fallback",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 0.5,
+                "recall_at_10": 0.5,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "67": 1,
+                    "68": 27
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 0.5,
+                "recall_at_10": 0.5,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "67": 1,
+                    "68": 28
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 0.5,
+                "recall_at_10": 0.5,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "67": 1,
+                    "68": 28
+                }
+            },
+            "reformulation_time": 2.365292799999679
+        },
+        {
+            "question_id": "Q04",
+            "question": "What datasets were collected for landslide susceptibility mapping?",
+            "fallback_question": "datasets collected for landslide susceptibility mapping",
+            "candidate_pool_size": 88,
+            "candidate_recall": 1.0,
+            "decision": "fallback",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 0.5,
+                "recall_at_10": 0.5,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "71": 1,
+                    "72": 43
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 0.5,
+                "recall_at_10": 0.5,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "71": 1,
+                    "72": 54
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 0.5,
+                "recall_at_10": 0.5,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "71": 1,
+                    "72": 54
+                }
+            },
+            "reformulation_time": 3.20960070000001
+        },
+        {
+            "question_id": "Q05",
+            "question": "Which coordinate reference system was used in the study?",
+            "fallback_question": "coordinate reference system used in the study",
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "91": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "91": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "91": 1
+                }
+            },
+            "reformulation_time": 2.897533899999871
+        },
+        {
+            "question_id": "Q06",
+            "question": "Which resampling methods were used for categorical and continuous raster data?",
+            "fallback_question": "resampling methods used for categorical raster data and continuous raster data",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "92": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "92": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "92": 1
+                }
+            },
+            "reformulation_time": 3.152154899999914
+        },
+        {
+            "question_id": "Q07",
+            "question": "What does the Topographic Wetness Index measure?",
+            "fallback_question": "Definition and measurement of Topographic Wetness Index",
+            "candidate_pool_size": 101,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "78": 1,
+                    "79": 2
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "78": 1,
+                    "79": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "78": 1,
+                    "79": 2
+                }
+            },
+            "reformulation_time": 3.7072183999998742
+        },
+        {
+            "question_id": "Q08",
+            "question": "What does the Topographic Ruggedness Index measure?",
+            "fallback_question": "Definition and measurement methodology of the Topographic Ruggedness Index",
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "80": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "80": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "80": 1
+                }
+            },
+            "reformulation_time": 3.184242499999982
+        },
+        {
+            "question_id": "Q09",
+            "question": "Why are areas closer to roads more susceptible to landslides?",
+            "fallback_question": "causes of increased landslide susceptibility near roads",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "82": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.0,
+                "recall_at_5": 0.0,
+                "recall_at_10": 0.0,
+                "mrr_at_10": 0.0,
+                "relevant_ranks": {
+                    "82": 12
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "82": 1
+                }
+            },
+            "reformulation_time": 3.067351499999859
+        },
+        {
+            "question_id": "Q10",
+            "question": "How can proximity to rivers influence landslide occurrence?",
+            "fallback_question": "mechanisms of river proximity influence on landslide occurrence and slope stability",
+            "candidate_pool_size": 92,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "84": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.3333333333333333,
+                "relevant_ranks": {
+                    "84": 3
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "84": 1
+                }
+            },
+            "reformulation_time": 2.8429747999998654
+        },
+        {
+            "question_id": "Q11",
+            "question": "What is flow accumulation?",
+            "fallback_question": "definition of flow accumulation hydrological GIS geographic information systems",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "86": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "86": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "86": 1
+                }
+            },
+            "reformulation_time": 3.4558954999997695
+        },
+        {
+            "question_id": "Q12",
+            "question": "What is the purpose of a landslide inventory map?",
+            "fallback_question": "Purpose and objectives of a landslide inventory map in geological and hazard assessment",
+            "candidate_pool_size": 89,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "95": 1,
+                    "96": 2
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 0.5,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "95": 1,
+                    "96": 6
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "95": 1,
+                    "96": 2
+                }
+            },
+            "reformulation_time": 3.728257300000223
+        },
+        {
+            "question_id": "Q13",
+            "question": "How does bootstrap aggregation work in Random Forest?",
+            "fallback_question": "How does bootstrap aggregation function within the Random Forest algorithm",
+            "candidate_pool_size": 97,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "101": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.5,
+                "relevant_ranks": {
+                    "101": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "101": 1
+                }
+            },
+            "reformulation_time": 3.6610029999997096
+        },
+        {
+            "question_id": "Q14",
+            "question": "Why does Random Forest use random feature selection?",
+            "fallback_question": "Reason for random feature selection in Random Forest algorithm",
+            "candidate_pool_size": 97,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.5,
+                "relevant_ranks": {
+                    "102": 2
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.5,
+                "relevant_ranks": {
+                    "102": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.5,
+                "relevant_ranks": {
+                    "102": 2
+                }
+            },
+            "reformulation_time": 3.663477999999941
+        },
+        {
+            "question_id": "Q15",
+            "question": "How does Random Forest generate its final prediction?",
+            "fallback_question": "Random Forest final prediction aggregation method classification regression voting averaging",
+            "candidate_pool_size": 103,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.0,
+                "recall_at_5": 0.0,
+                "recall_at_10": 0.0,
+                "mrr_at_10": 0.0,
+                "relevant_ranks": {
+                    "103": 15
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.2,
+                "relevant_ranks": {
+                    "103": 5
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.0,
+                "recall_at_5": 0.0,
+                "recall_at_10": 0.0,
+                "mrr_at_10": 0.0,
+                "relevant_ranks": {
+                    "103": 15
+                }
+            },
+            "reformulation_time": 3.1484294999995655
+        },
+        {
+            "question_id": "Q16",
+            "question": "How was the dataset divided for Random Forest training and testing?",
+            "fallback_question": "Random Forest training and testing dataset split ratio division percentage",
+            "candidate_pool_size": 92,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.3333333333333333,
+                "relevant_ranks": {
+                    "104": 3
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.0,
+                "recall_at_5": 0.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.1,
+                "relevant_ranks": {
+                    "104": 10
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.3333333333333333,
+                "relevant_ranks": {
+                    "104": 3
+                }
+            },
+            "reformulation_time": 3.079079399999955
+        },
+        {
+            "question_id": "Q17",
+            "question": "How does the gradient boosting mechanism work in XGBoost?",
+            "fallback_question": "XGBoost gradient boosting mechanism algorithm working principle",
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "109": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.5,
+                "relevant_ranks": {
+                    "109": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "109": 1
+                }
+            },
+            "reformulation_time": 3.4733447999997225
+        },
+        {
+            "question_id": "Q18",
+            "question": "How does regularization help XGBoost?",
+            "fallback_question": "mechanisms and effects of regularization in XGBoost",
+            "candidate_pool_size": 106,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "110": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.5,
+                "relevant_ranks": {
+                    "110": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "110": 1
+                }
+            },
+            "reformulation_time": 2.9858604999999443
+        },
+        {
+            "question_id": "Q19",
+            "question": "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+            "fallback_question": "Random Forest validation ROC-AUC score and XGBoost validation ROC-AUC score",
+            "candidate_pool_size": 96,
+            "candidate_recall": 1.0,
+            "decision": "fallback",
+            "original": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "123": 1,
+                    "128": 2
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "123": 1,
+                    "128": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "123": 1,
+                    "128": 2
+                }
+            },
+            "reformulation_time": 2.612010000000282
+        },
+        {
+            "question_id": "Q20",
+            "question": "Which factors were most influential according to the SHAP analysis?",
+            "fallback_question": "most influential factors according to SHAP analysis feature importance values",
+            "candidate_pool_size": 111,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "126": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.3333333333333333,
+                "relevant_ranks": {
+                    "126": 3
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "126": 1
+                }
+            },
+            "reformulation_time": 4.531133599999976
+        },
+        {
+            "question_id": "Q21",
+            "question": "Which landslide conditioning factors were identified as dominant by both models?",
+            "fallback_question": "dominant landslide conditioning factors identified by both models",
+            "candidate_pool_size": 82,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "127": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "127": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "127": 1
+                }
+            },
+            "reformulation_time": 2.1899813999998514
+        },
+        {
+            "question_id": "Q22",
+            "question": "What are the five landslide susceptibility zones?",
+            "fallback_question": "five landslide susceptibility zones classification categories",
+            "candidate_pool_size": 88,
+            "candidate_recall": 1.0,
+            "decision": "fallback",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 0.3333333333333333,
+                "relevant_ranks": {
+                    "130": 3
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "130": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "130": 1
+                }
+            },
+            "reformulation_time": 0.599040800000239
+        },
+        {
+            "question_id": "Q23",
+            "question": "What are the main limitations of the developed models?",
+            "fallback_question": "main limitations and drawbacks of the developed models",
+            "candidate_pool_size": 108,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "140": 1,
+                    "141": 2
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "140": 1,
+                    "141": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "140": 1,
+                    "141": 2
+                }
+            },
+            "reformulation_time": 2.8220102000000225
+        },
+        {
+            "question_id": "Q24",
+            "question": "What future enhancements were suggested for the project?",
+            "fallback_question": "suggested future enhancements for the project",
+            "candidate_pool_size": 115,
+            "candidate_recall": 1.0,
+            "decision": "fallback",
+            "original": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "142": 1
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "142": 1
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.2,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "142": 1
+                }
+            },
+            "reformulation_time": 7.1764852999999675
+        },
+        {
+            "question_id": "Q25",
+            "question": "What are the main conclusions of the landslide susceptibility study?",
+            "fallback_question": "main conclusions landslide susceptibility study results findings",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "decision": "original",
+            "original": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "138": 1,
+                    "139": 2
+                }
+            },
+            "always_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "138": 1,
+                    "139": 2
+                }
+            },
+            "selective_fallback": {
+                "precision_at_5": 0.4,
+                "recall_at_5": 1.0,
+                "recall_at_10": 1.0,
+                "mrr_at_10": 1.0,
+                "relevant_ranks": {
+                    "138": 1,
+                    "139": 2
+                }
+            },
+            "reformulation_time": 3.806658299999981
+        }
+    ]
+}
