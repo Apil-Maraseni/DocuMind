@@ -1,0 +1,2197 @@
+{
+    "document": "Sample.pdf",
+    "candidate_count": 103,
+    "relevant_chunks": [
+        103
+    ],
+    "results": {
+        "Original": {
+            "question": "How does Random Forest generate its final prediction?",
+            "top5": [
+                98,
+                111,
+                126,
+                122,
+                28
+            ],
+            "top10": [
+                98,
+                111,
+                126,
+                122,
+                28,
+                120,
+                107,
+                125,
+                123,
+                124
+            ],
+            "relevant_positions": [
+                {
+                    "chunk_index": 103,
+                    "rank": 15,
+                    "score": -2.8530468940734863
+                }
+            ],
+            "reranking_time": 1.1039,
+            "ranked_results": [
+                {
+                    "chunk_index": 98,
+                    "rrf_score": 0.12821399899600705,
+                    "rerank_score": 6.327985763549805
+                },
+                {
+                    "chunk_index": 111,
+                    "rrf_score": 0.12287748873655945,
+                    "rerank_score": 3.52945876121521
+                },
+                {
+                    "chunk_index": 126,
+                    "rrf_score": 0.11282552088115894,
+                    "rerank_score": 2.7148520946502686
+                },
+                {
+                    "chunk_index": 122,
+                    "rrf_score": 0.0999441463727178,
+                    "rerank_score": 1.440050482749939
+                },
+                {
+                    "chunk_index": 28,
+                    "rrf_score": 0.11404313273808722,
+                    "rerank_score": 0.8460794687271118
+                },
+                {
+                    "chunk_index": 120,
+                    "rrf_score": 0.11561707272115498,
+                    "rerank_score": 0.8012852072715759
+                },
+                {
+                    "chunk_index": 107,
+                    "rrf_score": 0.12164672309369418,
+                    "rerank_score": 0.7171702980995178
+                },
+                {
+                    "chunk_index": 125,
+                    "rrf_score": 0.11644542257535959,
+                    "rerank_score": -0.4077301025390625
+                },
+                {
+                    "chunk_index": 123,
+                    "rrf_score": 0.12179924859625246,
+                    "rerank_score": -1.0932615995407104
+                },
+                {
+                    "chunk_index": 124,
+                    "rrf_score": 0.11165780043620939,
+                    "rerank_score": -1.7527720928192139
+                },
+                {
+                    "chunk_index": 129,
+                    "rrf_score": 0.10550117866448153,
+                    "rerank_score": -2.1850500106811523
+                },
+                {
+                    "chunk_index": 128,
+                    "rrf_score": 0.10404727280663169,
+                    "rerank_score": -2.3230130672454834
+                },
+                {
+                    "chunk_index": 121,
+                    "rrf_score": 0.10299177369201779,
+                    "rerank_score": -2.4953176975250244
+                },
+                {
+                    "chunk_index": 141,
+                    "rrf_score": 0.10156737849940224,
+                    "rerank_score": -2.6666064262390137
+                },
+                {
+                    "chunk_index": 103,
+                    "rrf_score": 0.11262689922951175,
+                    "rerank_score": -2.8530468940734863
+                },
+                {
+                    "chunk_index": 127,
+                    "rrf_score": 0.1000437242436958,
+                    "rerank_score": -3.017974853515625
+                },
+                {
+                    "chunk_index": 6,
+                    "rrf_score": 0.0900881400884403,
+                    "rerank_score": -3.385314464569092
+                },
+                {
+                    "chunk_index": 138,
+                    "rrf_score": 0.10360801507652068,
+                    "rerank_score": -3.931107997894287
+                },
+                {
+                    "chunk_index": 27,
+                    "rrf_score": 0.11511589801743544,
+                    "rerank_score": -4.768981456756592
+                },
+                {
+                    "chunk_index": 7,
+                    "rrf_score": 0.09612061692720061,
+                    "rerank_score": -5.2277913093566895
+                },
+                {
+                    "chunk_index": 16,
+                    "rrf_score": 0.09694696322796145,
+                    "rerank_score": -5.244272232055664
+                },
+                {
+                    "chunk_index": 89,
+                    "rrf_score": 0.087513715259734,
+                    "rerank_score": -6.330968379974365
+                },
+                {
+                    "chunk_index": 102,
+                    "rrf_score": 0.1027582631774624,
+                    "rerank_score": -6.619213104248047
+                },
+                {
+                    "chunk_index": 17,
+                    "rrf_score": 0.08771967713841308,
+                    "rerank_score": -7.676882743835449
+                },
+                {
+                    "chunk_index": 55,
+                    "rrf_score": 0.05373542851231614,
+                    "rerank_score": -8.418864250183105
+                },
+                {
+                    "chunk_index": 101,
+                    "rrf_score": 0.08251610287535625,
+                    "rerank_score": -8.485834121704102
+                },
+                {
+                    "chunk_index": 109,
+                    "rrf_score": 0.09276301973876139,
+                    "rerank_score": -8.503390312194824
+                },
+                {
+                    "chunk_index": 29,
+                    "rrf_score": 0.04131105524356798,
+                    "rerank_score": -8.569807052612305
+                },
+                {
+                    "chunk_index": 130,
+                    "rrf_score": 0.05989309607765464,
+                    "rerank_score": -8.70437240600586
+                },
+                {
+                    "chunk_index": 139,
+                    "rrf_score": 0.07369208648424398,
+                    "rerank_score": -8.8171968460083
+                },
+                {
+                    "chunk_index": 137,
+                    "rrf_score": 0.0333973970309977,
+                    "rerank_score": -10.136388778686523
+                },
+                {
+                    "chunk_index": 19,
+                    "rrf_score": 0.08113487244795514,
+                    "rerank_score": -10.247596740722656
+                },
+                {
+                    "chunk_index": 32,
+                    "rrf_score": 0.09432393575745229,
+                    "rerank_score": -10.31594467163086
+                },
+                {
+                    "chunk_index": 57,
+                    "rrf_score": 0.07641038913069619,
+                    "rerank_score": -10.327415466308594
+                },
+                {
+                    "chunk_index": 73,
+                    "rrf_score": 0.06078529657477026,
+                    "rerank_score": -10.535636901855469
+                },
+                {
+                    "chunk_index": 93,
+                    "rrf_score": 0.017591813849172973,
+                    "rerank_score": -10.548362731933594
+                },
+                {
+                    "chunk_index": 133,
+                    "rrf_score": 0.05245560472945274,
+                    "rerank_score": -10.560800552368164
+                },
+                {
+                    "chunk_index": 118,
+                    "rrf_score": 0.07427034091780275,
+                    "rerank_score": -10.607595443725586
+                },
+                {
+                    "chunk_index": 95,
+                    "rrf_score": 0.0508697271081172,
+                    "rerank_score": -10.628666877746582
+                },
+                {
+                    "chunk_index": 86,
+                    "rrf_score": 0.05553826065618467,
+                    "rerank_score": -10.688987731933594
+                },
+                {
+                    "chunk_index": 136,
+                    "rrf_score": 0.05723715415534215,
+                    "rerank_score": -10.715179443359375
+                },
+                {
+                    "chunk_index": 74,
+                    "rrf_score": 0.0691064925997669,
+                    "rerank_score": -10.73651123046875
+                },
+                {
+                    "chunk_index": 45,
+                    "rrf_score": 0.09969132201824926,
+                    "rerank_score": -10.736775398254395
+                },
+                {
+                    "chunk_index": 22,
+                    "rrf_score": 0.036646824909360845,
+                    "rerank_score": -10.741583824157715
+                },
+                {
+                    "chunk_index": 105,
+                    "rrf_score": 0.032816573093617074,
+                    "rerank_score": -10.838889122009277
+                },
+                {
+                    "chunk_index": 113,
+                    "rrf_score": 0.03279149439577905,
+                    "rerank_score": -10.89089584350586
+                },
+                {
+                    "chunk_index": 84,
+                    "rrf_score": 0.03108476361758825,
+                    "rerank_score": -10.917200088500977
+                },
+                {
+                    "chunk_index": 78,
+                    "rrf_score": 0.07281704052909896,
+                    "rerank_score": -10.920111656188965
+                },
+                {
+                    "chunk_index": 58,
+                    "rrf_score": 0.016636957813428402,
+                    "rerank_score": -10.926036834716797
+                },
+                {
+                    "chunk_index": 134,
+                    "rrf_score": 0.06638190665994897,
+                    "rerank_score": -10.940557479858398
+                },
+                {
+                    "chunk_index": 142,
+                    "rrf_score": 0.07006371960367813,
+                    "rerank_score": -10.953376770019531
+                },
+                {
+                    "chunk_index": 39,
+                    "rrf_score": 0.05617554777562675,
+                    "rerank_score": -10.970603942871094
+                },
+                {
+                    "chunk_index": 23,
+                    "rrf_score": 0.049355069480687325,
+                    "rerank_score": -10.987083435058594
+                },
+                {
+                    "chunk_index": 64,
+                    "rrf_score": 0.06677326672629894,
+                    "rerank_score": -11.03251838684082
+                },
+                {
+                    "chunk_index": 30,
+                    "rrf_score": 0.05041630145107966,
+                    "rerank_score": -11.038790702819824
+                },
+                {
+                    "chunk_index": 82,
+                    "rrf_score": 0.032278248067721754,
+                    "rerank_score": -11.066088676452637
+                },
+                {
+                    "chunk_index": 108,
+                    "rrf_score": 0.08717979431270304,
+                    "rerank_score": -11.084037780761719
+                },
+                {
+                    "chunk_index": 117,
+                    "rrf_score": 0.03321823056134754,
+                    "rerank_score": -11.087383270263672
+                },
+                {
+                    "chunk_index": 83,
+                    "rrf_score": 0.016012909632571994,
+                    "rerank_score": -11.117620468139648
+                },
+                {
+                    "chunk_index": 47,
+                    "rrf_score": 0.016411084207694375,
+                    "rerank_score": -11.122949600219727
+                },
+                {
+                    "chunk_index": 132,
+                    "rrf_score": 0.034447399998670414,
+                    "rerank_score": -11.136022567749023
+                },
+                {
+                    "chunk_index": 41,
+                    "rrf_score": 0.07209581437235761,
+                    "rerank_score": -11.163549423217773
+                },
+                {
+                    "chunk_index": 96,
+                    "rrf_score": 0.017043847241867045,
+                    "rerank_score": -11.16968822479248
+                },
+                {
+                    "chunk_index": 97,
+                    "rrf_score": 0.017042606516290727,
+                    "rerank_score": -11.17085075378418
+                },
+                {
+                    "chunk_index": 88,
+                    "rrf_score": 0.015349729635443923,
+                    "rerank_score": -11.191165924072266
+                },
+                {
+                    "chunk_index": 80,
+                    "rrf_score": 0.06997240856343531,
+                    "rerank_score": -11.202560424804688
+                },
+                {
+                    "chunk_index": 106,
+                    "rrf_score": 0.0679250869711453,
+                    "rerank_score": -11.205936431884766
+                },
+                {
+                    "chunk_index": 112,
+                    "rrf_score": 0.0765420467299248,
+                    "rerank_score": -11.241554260253906
+                },
+                {
+                    "chunk_index": 48,
+                    "rrf_score": 0.018276972624798712,
+                    "rerank_score": -11.241653442382812
+                },
+                {
+                    "chunk_index": 140,
+                    "rrf_score": 0.06367506150621137,
+                    "rerank_score": -11.243314743041992
+                },
+                {
+                    "chunk_index": 33,
+                    "rrf_score": 0.03411741089542358,
+                    "rerank_score": -11.253026962280273
+                },
+                {
+                    "chunk_index": 46,
+                    "rrf_score": 0.0536265961164086,
+                    "rerank_score": -11.256011962890625
+                },
+                {
+                    "chunk_index": 87,
+                    "rrf_score": 0.01574712643678161,
+                    "rerank_score": -11.263723373413086
+                },
+                {
+                    "chunk_index": 99,
+                    "rrf_score": 0.07122189079834616,
+                    "rerank_score": -11.289939880371094
+                },
+                {
+                    "chunk_index": 43,
+                    "rrf_score": 0.05405414097283924,
+                    "rerank_score": -11.299068450927734
+                },
+                {
+                    "chunk_index": 35,
+                    "rrf_score": 0.015625,
+                    "rerank_score": -11.307929992675781
+                },
+                {
+                    "chunk_index": 67,
+                    "rrf_score": 0.015424311926605505,
+                    "rerank_score": -11.309514999389648
+                },
+                {
+                    "chunk_index": 40,
+                    "rrf_score": 0.03321048777112927,
+                    "rerank_score": -11.310312271118164
+                },
+                {
+                    "chunk_index": 34,
+                    "rrf_score": 0.015263157894736843,
+                    "rerank_score": -11.315075874328613
+                },
+                {
+                    "chunk_index": 18,
+                    "rrf_score": 0.047777480635624966,
+                    "rerank_score": -11.317755699157715
+                },
+                {
+                    "chunk_index": 110,
+                    "rrf_score": 0.07410521425283395,
+                    "rerank_score": -11.318283081054688
+                },
+                {
+                    "chunk_index": 42,
+                    "rrf_score": 0.03150665646154639,
+                    "rerank_score": -11.319219589233398
+                },
+                {
+                    "chunk_index": 100,
+                    "rrf_score": 0.05106312929163606,
+                    "rerank_score": -11.33216667175293
+                },
+                {
+                    "chunk_index": 63,
+                    "rrf_score": 0.018826322930800544,
+                    "rerank_score": -11.350265502929688
+                },
+                {
+                    "chunk_index": 3,
+                    "rrf_score": 0.016729947793070715,
+                    "rerank_score": -11.3519287109375
+                },
+                {
+                    "chunk_index": 53,
+                    "rrf_score": 0.015246376811594204,
+                    "rerank_score": -11.360639572143555
+                },
+                {
+                    "chunk_index": 114,
+                    "rrf_score": 0.0504576990366055,
+                    "rerank_score": -11.365499496459961
+                },
+                {
+                    "chunk_index": 51,
+                    "rrf_score": 0.019969278033794162,
+                    "rerank_score": -11.366817474365234
+                },
+                {
+                    "chunk_index": 135,
+                    "rrf_score": 0.03337824854624428,
+                    "rerank_score": -11.373908996582031
+                },
+                {
+                    "chunk_index": 44,
+                    "rrf_score": 0.05123271527698647,
+                    "rerank_score": -11.377388000488281
+                },
+                {
+                    "chunk_index": 0,
+                    "rrf_score": 0.07343002410241721,
+                    "rerank_score": -11.386307716369629
+                },
+                {
+                    "chunk_index": 144,
+                    "rrf_score": 0.03133134461757645,
+                    "rerank_score": -11.38759994506836
+                },
+                {
+                    "chunk_index": 90,
+                    "rrf_score": 0.033830542201967996,
+                    "rerank_score": -11.39703369140625
+                },
+                {
+                    "chunk_index": 143,
+                    "rrf_score": 0.07979427193966199,
+                    "rerank_score": -11.401378631591797
+                },
+                {
+                    "chunk_index": 61,
+                    "rrf_score": 0.015889896778229592,
+                    "rerank_score": -11.408531188964844
+                },
+                {
+                    "chunk_index": 104,
+                    "rrf_score": 0.0672595942028715,
+                    "rerank_score": -11.409041404724121
+                },
+                {
+                    "chunk_index": 145,
+                    "rrf_score": 0.03362273645292513,
+                    "rerank_score": -11.409904479980469
+                },
+                {
+                    "chunk_index": 68,
+                    "rrf_score": 0.01626468769325912,
+                    "rerank_score": -11.411388397216797
+                },
+                {
+                    "chunk_index": 119,
+                    "rrf_score": 0.06734353455408991,
+                    "rerank_score": -11.414732933044434
+                },
+                {
+                    "chunk_index": 146,
+                    "rrf_score": 0.032920757419677996,
+                    "rerank_score": -11.420424461364746
+                },
+                {
+                    "chunk_index": 49,
+                    "rrf_score": 0.015617433414043584,
+                    "rerank_score": -11.426885604858398
+                },
+                {
+                    "chunk_index": 31,
+                    "rrf_score": 0.031085803427868142,
+                    "rerank_score": -11.435077667236328
+                },
+                {
+                    "chunk_index": 1,
+                    "rrf_score": 0.016403361344537813,
+                    "rerank_score": -11.448108673095703
+                }
+            ]
+        },
+        "Majority voting": {
+            "question": "What is majority voting in Random Forest, and how does it determine the final class?",
+            "top5": [
+                103,
+                98,
+                121,
+                89,
+                120
+            ],
+            "top10": [
+                103,
+                98,
+                121,
+                89,
+                120,
+                7,
+                127,
+                124,
+                107,
+                122
+            ],
+            "relevant_positions": [
+                {
+                    "chunk_index": 103,
+                    "rank": 1,
+                    "score": -2.9552173614501953
+                }
+            ],
+            "reranking_time": 1.1496,
+            "ranked_results": [
+                {
+                    "chunk_index": 103,
+                    "rrf_score": 0.11262689922951175,
+                    "rerank_score": -2.9552173614501953
+                },
+                {
+                    "chunk_index": 98,
+                    "rrf_score": 0.12821399899600705,
+                    "rerank_score": -3.154326915740967
+                },
+                {
+                    "chunk_index": 121,
+                    "rrf_score": 0.10299177369201779,
+                    "rerank_score": -4.325498580932617
+                },
+                {
+                    "chunk_index": 89,
+                    "rrf_score": 0.087513715259734,
+                    "rerank_score": -4.72092866897583
+                },
+                {
+                    "chunk_index": 120,
+                    "rrf_score": 0.11561707272115498,
+                    "rerank_score": -4.855691909790039
+                },
+                {
+                    "chunk_index": 7,
+                    "rrf_score": 0.09612061692720061,
+                    "rerank_score": -5.399102210998535
+                },
+                {
+                    "chunk_index": 127,
+                    "rrf_score": 0.1000437242436958,
+                    "rerank_score": -6.069692611694336
+                },
+                {
+                    "chunk_index": 124,
+                    "rrf_score": 0.11165780043620939,
+                    "rerank_score": -6.465169429779053
+                },
+                {
+                    "chunk_index": 107,
+                    "rrf_score": 0.12164672309369418,
+                    "rerank_score": -6.530013561248779
+                },
+                {
+                    "chunk_index": 122,
+                    "rrf_score": 0.0999441463727178,
+                    "rerank_score": -6.681374549865723
+                },
+                {
+                    "chunk_index": 128,
+                    "rrf_score": 0.10404727280663169,
+                    "rerank_score": -6.71865701675415
+                },
+                {
+                    "chunk_index": 125,
+                    "rrf_score": 0.11644542257535959,
+                    "rerank_score": -6.9496750831604
+                },
+                {
+                    "chunk_index": 123,
+                    "rrf_score": 0.12179924859625246,
+                    "rerank_score": -6.977317810058594
+                },
+                {
+                    "chunk_index": 102,
+                    "rrf_score": 0.1027582631774624,
+                    "rerank_score": -7.158337593078613
+                },
+                {
+                    "chunk_index": 28,
+                    "rrf_score": 0.11404313273808722,
+                    "rerank_score": -7.414765357971191
+                },
+                {
+                    "chunk_index": 141,
+                    "rrf_score": 0.10156737849940224,
+                    "rerank_score": -7.814519882202148
+                },
+                {
+                    "chunk_index": 126,
+                    "rrf_score": 0.11282552088115894,
+                    "rerank_score": -7.833657264709473
+                },
+                {
+                    "chunk_index": 27,
+                    "rrf_score": 0.11511589801743544,
+                    "rerank_score": -7.998697280883789
+                },
+                {
+                    "chunk_index": 16,
+                    "rrf_score": 0.09694696322796145,
+                    "rerank_score": -8.003835678100586
+                },
+                {
+                    "chunk_index": 129,
+                    "rrf_score": 0.10550117866448153,
+                    "rerank_score": -8.22105598449707
+                },
+                {
+                    "chunk_index": 138,
+                    "rrf_score": 0.10360801507652068,
+                    "rerank_score": -8.346527099609375
+                },
+                {
+                    "chunk_index": 111,
+                    "rrf_score": 0.12287748873655945,
+                    "rerank_score": -9.28108024597168
+                },
+                {
+                    "chunk_index": 130,
+                    "rrf_score": 0.05989309607765464,
+                    "rerank_score": -9.603717803955078
+                },
+                {
+                    "chunk_index": 99,
+                    "rrf_score": 0.07122189079834616,
+                    "rerank_score": -10.189201354980469
+                },
+                {
+                    "chunk_index": 117,
+                    "rrf_score": 0.03321823056134754,
+                    "rerank_score": -10.241888999938965
+                },
+                {
+                    "chunk_index": 6,
+                    "rrf_score": 0.0900881400884403,
+                    "rerank_score": -10.296167373657227
+                },
+                {
+                    "chunk_index": 32,
+                    "rrf_score": 0.09432393575745229,
+                    "rerank_score": -10.661725997924805
+                },
+                {
+                    "chunk_index": 101,
+                    "rrf_score": 0.08251610287535625,
+                    "rerank_score": -10.714715003967285
+                },
+                {
+                    "chunk_index": 17,
+                    "rrf_score": 0.08771967713841308,
+                    "rerank_score": -10.767569541931152
+                },
+                {
+                    "chunk_index": 90,
+                    "rrf_score": 0.033830542201967996,
+                    "rerank_score": -10.86610221862793
+                },
+                {
+                    "chunk_index": 95,
+                    "rrf_score": 0.0508697271081172,
+                    "rerank_score": -10.975944519042969
+                },
+                {
+                    "chunk_index": 100,
+                    "rrf_score": 0.05106312929163606,
+                    "rerank_score": -11.065414428710938
+                },
+                {
+                    "chunk_index": 119,
+                    "rrf_score": 0.06734353455408991,
+                    "rerank_score": -11.074084281921387
+                },
+                {
+                    "chunk_index": 45,
+                    "rrf_score": 0.09969132201824926,
+                    "rerank_score": -11.121257781982422
+                },
+                {
+                    "chunk_index": 118,
+                    "rrf_score": 0.07427034091780275,
+                    "rerank_score": -11.147871971130371
+                },
+                {
+                    "chunk_index": 29,
+                    "rrf_score": 0.04131105524356798,
+                    "rerank_score": -11.167678833007812
+                },
+                {
+                    "chunk_index": 74,
+                    "rrf_score": 0.0691064925997669,
+                    "rerank_score": -11.178136825561523
+                },
+                {
+                    "chunk_index": 18,
+                    "rrf_score": 0.047777480635624966,
+                    "rerank_score": -11.179824829101562
+                },
+                {
+                    "chunk_index": 134,
+                    "rrf_score": 0.06638190665994897,
+                    "rerank_score": -11.192665100097656
+                },
+                {
+                    "chunk_index": 108,
+                    "rrf_score": 0.08717979431270304,
+                    "rerank_score": -11.20905876159668
+                },
+                {
+                    "chunk_index": 133,
+                    "rrf_score": 0.05245560472945274,
+                    "rerank_score": -11.214998245239258
+                },
+                {
+                    "chunk_index": 64,
+                    "rrf_score": 0.06677326672629894,
+                    "rerank_score": -11.219858169555664
+                },
+                {
+                    "chunk_index": 132,
+                    "rrf_score": 0.034447399998670414,
+                    "rerank_score": -11.222023010253906
+                },
+                {
+                    "chunk_index": 80,
+                    "rrf_score": 0.06997240856343531,
+                    "rerank_score": -11.226398468017578
+                },
+                {
+                    "chunk_index": 78,
+                    "rrf_score": 0.07281704052909896,
+                    "rerank_score": -11.226518630981445
+                },
+                {
+                    "chunk_index": 86,
+                    "rrf_score": 0.05553826065618467,
+                    "rerank_score": -11.242515563964844
+                },
+                {
+                    "chunk_index": 22,
+                    "rrf_score": 0.036646824909360845,
+                    "rerank_score": -11.250253677368164
+                },
+                {
+                    "chunk_index": 88,
+                    "rrf_score": 0.015349729635443923,
+                    "rerank_score": -11.266010284423828
+                },
+                {
+                    "chunk_index": 137,
+                    "rrf_score": 0.0333973970309977,
+                    "rerank_score": -11.268699645996094
+                },
+                {
+                    "chunk_index": 73,
+                    "rrf_score": 0.06078529657477026,
+                    "rerank_score": -11.28304672241211
+                },
+                {
+                    "chunk_index": 97,
+                    "rrf_score": 0.017042606516290727,
+                    "rerank_score": -11.292409896850586
+                },
+                {
+                    "chunk_index": 35,
+                    "rrf_score": 0.015625,
+                    "rerank_score": -11.303071975708008
+                },
+                {
+                    "chunk_index": 109,
+                    "rrf_score": 0.09276301973876139,
+                    "rerank_score": -11.305997848510742
+                },
+                {
+                    "chunk_index": 33,
+                    "rrf_score": 0.03411741089542358,
+                    "rerank_score": -11.31757926940918
+                },
+                {
+                    "chunk_index": 41,
+                    "rrf_score": 0.07209581437235761,
+                    "rerank_score": -11.318216323852539
+                },
+                {
+                    "chunk_index": 46,
+                    "rrf_score": 0.0536265961164086,
+                    "rerank_score": -11.327791213989258
+                },
+                {
+                    "chunk_index": 39,
+                    "rrf_score": 0.05617554777562675,
+                    "rerank_score": -11.329025268554688
+                },
+                {
+                    "chunk_index": 67,
+                    "rrf_score": 0.015424311926605505,
+                    "rerank_score": -11.337794303894043
+                },
+                {
+                    "chunk_index": 34,
+                    "rrf_score": 0.015263157894736843,
+                    "rerank_score": -11.337934494018555
+                },
+                {
+                    "chunk_index": 58,
+                    "rrf_score": 0.016636957813428402,
+                    "rerank_score": -11.340325355529785
+                },
+                {
+                    "chunk_index": 142,
+                    "rrf_score": 0.07006371960367813,
+                    "rerank_score": -11.350266456604004
+                },
+                {
+                    "chunk_index": 140,
+                    "rrf_score": 0.06367506150621137,
+                    "rerank_score": -11.350284576416016
+                },
+                {
+                    "chunk_index": 3,
+                    "rrf_score": 0.016729947793070715,
+                    "rerank_score": -11.351545333862305
+                },
+                {
+                    "chunk_index": 55,
+                    "rrf_score": 0.05373542851231614,
+                    "rerank_score": -11.358779907226562
+                },
+                {
+                    "chunk_index": 112,
+                    "rrf_score": 0.0765420467299248,
+                    "rerank_score": -11.360132217407227
+                },
+                {
+                    "chunk_index": 84,
+                    "rrf_score": 0.03108476361758825,
+                    "rerank_score": -11.362083435058594
+                },
+                {
+                    "chunk_index": 136,
+                    "rrf_score": 0.05723715415534215,
+                    "rerank_score": -11.364295959472656
+                },
+                {
+                    "chunk_index": 110,
+                    "rrf_score": 0.07410521425283395,
+                    "rerank_score": -11.365198135375977
+                },
+                {
+                    "chunk_index": 57,
+                    "rrf_score": 0.07641038913069619,
+                    "rerank_score": -11.371326446533203
+                },
+                {
+                    "chunk_index": 106,
+                    "rrf_score": 0.0679250869711453,
+                    "rerank_score": -11.372758865356445
+                },
+                {
+                    "chunk_index": 93,
+                    "rrf_score": 0.017591813849172973,
+                    "rerank_score": -11.373466491699219
+                },
+                {
+                    "chunk_index": 104,
+                    "rrf_score": 0.0672595942028715,
+                    "rerank_score": -11.3744535446167
+                },
+                {
+                    "chunk_index": 0,
+                    "rrf_score": 0.07343002410241721,
+                    "rerank_score": -11.37556266784668
+                },
+                {
+                    "chunk_index": 43,
+                    "rrf_score": 0.05405414097283924,
+                    "rerank_score": -11.375894546508789
+                },
+                {
+                    "chunk_index": 105,
+                    "rrf_score": 0.032816573093617074,
+                    "rerank_score": -11.377933502197266
+                },
+                {
+                    "chunk_index": 19,
+                    "rrf_score": 0.08113487244795514,
+                    "rerank_score": -11.382532119750977
+                },
+                {
+                    "chunk_index": 113,
+                    "rrf_score": 0.03279149439577905,
+                    "rerank_score": -11.382692337036133
+                },
+                {
+                    "chunk_index": 42,
+                    "rrf_score": 0.03150665646154639,
+                    "rerank_score": -11.38662052154541
+                },
+                {
+                    "chunk_index": 40,
+                    "rrf_score": 0.03321048777112927,
+                    "rerank_score": -11.387563705444336
+                },
+                {
+                    "chunk_index": 61,
+                    "rrf_score": 0.015889896778229592,
+                    "rerank_score": -11.388986587524414
+                },
+                {
+                    "chunk_index": 48,
+                    "rrf_score": 0.018276972624798712,
+                    "rerank_score": -11.38920783996582
+                },
+                {
+                    "chunk_index": 47,
+                    "rrf_score": 0.016411084207694375,
+                    "rerank_score": -11.389369010925293
+                },
+                {
+                    "chunk_index": 83,
+                    "rrf_score": 0.016012909632571994,
+                    "rerank_score": -11.398460388183594
+                },
+                {
+                    "chunk_index": 30,
+                    "rrf_score": 0.05041630145107966,
+                    "rerank_score": -11.398641586303711
+                },
+                {
+                    "chunk_index": 82,
+                    "rrf_score": 0.032278248067721754,
+                    "rerank_score": -11.39927864074707
+                },
+                {
+                    "chunk_index": 139,
+                    "rrf_score": 0.07369208648424398,
+                    "rerank_score": -11.399728775024414
+                },
+                {
+                    "chunk_index": 51,
+                    "rrf_score": 0.019969278033794162,
+                    "rerank_score": -11.404879570007324
+                },
+                {
+                    "chunk_index": 23,
+                    "rrf_score": 0.049355069480687325,
+                    "rerank_score": -11.407663345336914
+                },
+                {
+                    "chunk_index": 144,
+                    "rrf_score": 0.03133134461757645,
+                    "rerank_score": -11.4088134765625
+                },
+                {
+                    "chunk_index": 53,
+                    "rrf_score": 0.015246376811594204,
+                    "rerank_score": -11.409686088562012
+                },
+                {
+                    "chunk_index": 143,
+                    "rrf_score": 0.07979427193966199,
+                    "rerank_score": -11.412342071533203
+                },
+                {
+                    "chunk_index": 114,
+                    "rrf_score": 0.0504576990366055,
+                    "rerank_score": -11.421384811401367
+                },
+                {
+                    "chunk_index": 31,
+                    "rrf_score": 0.031085803427868142,
+                    "rerank_score": -11.422853469848633
+                },
+                {
+                    "chunk_index": 135,
+                    "rrf_score": 0.03337824854624428,
+                    "rerank_score": -11.435434341430664
+                },
+                {
+                    "chunk_index": 44,
+                    "rrf_score": 0.05123271527698647,
+                    "rerank_score": -11.435848236083984
+                },
+                {
+                    "chunk_index": 87,
+                    "rrf_score": 0.01574712643678161,
+                    "rerank_score": -11.44198226928711
+                },
+                {
+                    "chunk_index": 68,
+                    "rrf_score": 0.01626468769325912,
+                    "rerank_score": -11.442485809326172
+                },
+                {
+                    "chunk_index": 96,
+                    "rrf_score": 0.017043847241867045,
+                    "rerank_score": -11.44825267791748
+                },
+                {
+                    "chunk_index": 63,
+                    "rrf_score": 0.018826322930800544,
+                    "rerank_score": -11.449531555175781
+                },
+                {
+                    "chunk_index": 145,
+                    "rrf_score": 0.03362273645292513,
+                    "rerank_score": -11.465398788452148
+                },
+                {
+                    "chunk_index": 49,
+                    "rrf_score": 0.015617433414043584,
+                    "rerank_score": -11.466649055480957
+                },
+                {
+                    "chunk_index": 1,
+                    "rrf_score": 0.016403361344537813,
+                    "rerank_score": -11.471328735351562
+                },
+                {
+                    "chunk_index": 146,
+                    "rrf_score": 0.032920757419677996,
+                    "rerank_score": -11.472555160522461
+                }
+            ]
+        },
+        "Tree combination": {
+            "question": "How are predictions from individual decision trees combined to produce the final Random Forest output?",
+            "top5": [
+                103,
+                98,
+                111,
+                107,
+                102
+            ],
+            "top10": [
+                103,
+                98,
+                111,
+                107,
+                102,
+                123,
+                122,
+                126,
+                120,
+                28
+            ],
+            "relevant_positions": [
+                {
+                    "chunk_index": 103,
+                    "rank": 1,
+                    "score": 3.965554714202881
+                }
+            ],
+            "reranking_time": 1.1579,
+            "ranked_results": [
+                {
+                    "chunk_index": 103,
+                    "rrf_score": 0.11262689922951175,
+                    "rerank_score": 3.965554714202881
+                },
+                {
+                    "chunk_index": 98,
+                    "rrf_score": 0.12821399899600705,
+                    "rerank_score": 3.6477231979370117
+                },
+                {
+                    "chunk_index": 111,
+                    "rrf_score": 0.12287748873655945,
+                    "rerank_score": 3.3842711448669434
+                },
+                {
+                    "chunk_index": 107,
+                    "rrf_score": 0.12164672309369418,
+                    "rerank_score": 2.377464771270752
+                },
+                {
+                    "chunk_index": 102,
+                    "rrf_score": 0.1027582631774624,
+                    "rerank_score": -1.2935900688171387
+                },
+                {
+                    "chunk_index": 123,
+                    "rrf_score": 0.12179924859625246,
+                    "rerank_score": -2.5061044692993164
+                },
+                {
+                    "chunk_index": 122,
+                    "rrf_score": 0.0999441463727178,
+                    "rerank_score": -2.771146535873413
+                },
+                {
+                    "chunk_index": 126,
+                    "rrf_score": 0.11282552088115894,
+                    "rerank_score": -3.0487327575683594
+                },
+                {
+                    "chunk_index": 120,
+                    "rrf_score": 0.11561707272115498,
+                    "rerank_score": -3.290745735168457
+                },
+                {
+                    "chunk_index": 28,
+                    "rrf_score": 0.11404313273808722,
+                    "rerank_score": -3.49997615814209
+                },
+                {
+                    "chunk_index": 16,
+                    "rrf_score": 0.09694696322796145,
+                    "rerank_score": -3.9878315925598145
+                },
+                {
+                    "chunk_index": 125,
+                    "rrf_score": 0.11644542257535959,
+                    "rerank_score": -4.1859354972839355
+                },
+                {
+                    "chunk_index": 101,
+                    "rrf_score": 0.08251610287535625,
+                    "rerank_score": -4.381812572479248
+                },
+                {
+                    "chunk_index": 124,
+                    "rrf_score": 0.11165780043620939,
+                    "rerank_score": -4.641784191131592
+                },
+                {
+                    "chunk_index": 108,
+                    "rrf_score": 0.08717979431270304,
+                    "rerank_score": -5.290472984313965
+                },
+                {
+                    "chunk_index": 128,
+                    "rrf_score": 0.10404727280663169,
+                    "rerank_score": -6.483567237854004
+                },
+                {
+                    "chunk_index": 141,
+                    "rrf_score": 0.10156737849940224,
+                    "rerank_score": -6.4838433265686035
+                },
+                {
+                    "chunk_index": 121,
+                    "rrf_score": 0.10299177369201779,
+                    "rerank_score": -6.490265846252441
+                },
+                {
+                    "chunk_index": 100,
+                    "rrf_score": 0.05106312929163606,
+                    "rerank_score": -7.011875152587891
+                },
+                {
+                    "chunk_index": 27,
+                    "rrf_score": 0.11511589801743544,
+                    "rerank_score": -7.320417404174805
+                },
+                {
+                    "chunk_index": 129,
+                    "rrf_score": 0.10550117866448153,
+                    "rerank_score": -7.482399940490723
+                },
+                {
+                    "chunk_index": 127,
+                    "rrf_score": 0.1000437242436958,
+                    "rerank_score": -7.564404010772705
+                },
+                {
+                    "chunk_index": 18,
+                    "rrf_score": 0.047777480635624966,
+                    "rerank_score": -7.585648536682129
+                },
+                {
+                    "chunk_index": 99,
+                    "rrf_score": 0.07122189079834616,
+                    "rerank_score": -7.767034530639648
+                },
+                {
+                    "chunk_index": 138,
+                    "rrf_score": 0.10360801507652068,
+                    "rerank_score": -8.094576835632324
+                },
+                {
+                    "chunk_index": 109,
+                    "rrf_score": 0.09276301973876139,
+                    "rerank_score": -8.287810325622559
+                },
+                {
+                    "chunk_index": 6,
+                    "rrf_score": 0.0900881400884403,
+                    "rerank_score": -8.40440559387207
+                },
+                {
+                    "chunk_index": 89,
+                    "rrf_score": 0.087513715259734,
+                    "rerank_score": -8.871557235717773
+                },
+                {
+                    "chunk_index": 45,
+                    "rrf_score": 0.09969132201824926,
+                    "rerank_score": -8.90435791015625
+                },
+                {
+                    "chunk_index": 58,
+                    "rrf_score": 0.016636957813428402,
+                    "rerank_score": -9.230523109436035
+                },
+                {
+                    "chunk_index": 7,
+                    "rrf_score": 0.09612061692720061,
+                    "rerank_score": -9.345553398132324
+                },
+                {
+                    "chunk_index": 17,
+                    "rrf_score": 0.08771967713841308,
+                    "rerank_score": -9.453802108764648
+                },
+                {
+                    "chunk_index": 57,
+                    "rrf_score": 0.07641038913069619,
+                    "rerank_score": -10.074158668518066
+                },
+                {
+                    "chunk_index": 55,
+                    "rrf_score": 0.05373542851231614,
+                    "rerank_score": -10.63098430633545
+                },
+                {
+                    "chunk_index": 19,
+                    "rrf_score": 0.08113487244795514,
+                    "rerank_score": -10.773384094238281
+                },
+                {
+                    "chunk_index": 139,
+                    "rrf_score": 0.07369208648424398,
+                    "rerank_score": -10.84595775604248
+                },
+                {
+                    "chunk_index": 29,
+                    "rrf_score": 0.04131105524356798,
+                    "rerank_score": -10.860774993896484
+                },
+                {
+                    "chunk_index": 130,
+                    "rrf_score": 0.05989309607765464,
+                    "rerank_score": -10.92190933227539
+                },
+                {
+                    "chunk_index": 32,
+                    "rrf_score": 0.09432393575745229,
+                    "rerank_score": -10.964889526367188
+                },
+                {
+                    "chunk_index": 93,
+                    "rrf_score": 0.017591813849172973,
+                    "rerank_score": -11.03935432434082
+                },
+                {
+                    "chunk_index": 112,
+                    "rrf_score": 0.0765420467299248,
+                    "rerank_score": -11.061700820922852
+                },
+                {
+                    "chunk_index": 113,
+                    "rrf_score": 0.03279149439577905,
+                    "rerank_score": -11.10621452331543
+                },
+                {
+                    "chunk_index": 105,
+                    "rrf_score": 0.032816573093617074,
+                    "rerank_score": -11.109843254089355
+                },
+                {
+                    "chunk_index": 106,
+                    "rrf_score": 0.0679250869711453,
+                    "rerank_score": -11.121086120605469
+                },
+                {
+                    "chunk_index": 95,
+                    "rrf_score": 0.0508697271081172,
+                    "rerank_score": -11.145305633544922
+                },
+                {
+                    "chunk_index": 22,
+                    "rrf_score": 0.036646824909360845,
+                    "rerank_score": -11.153238296508789
+                },
+                {
+                    "chunk_index": 118,
+                    "rrf_score": 0.07427034091780275,
+                    "rerank_score": -11.157337188720703
+                },
+                {
+                    "chunk_index": 117,
+                    "rrf_score": 0.03321823056134754,
+                    "rerank_score": -11.189956665039062
+                },
+                {
+                    "chunk_index": 136,
+                    "rrf_score": 0.05723715415534215,
+                    "rerank_score": -11.194074630737305
+                },
+                {
+                    "chunk_index": 137,
+                    "rrf_score": 0.0333973970309977,
+                    "rerank_score": -11.197724342346191
+                },
+                {
+                    "chunk_index": 134,
+                    "rrf_score": 0.06638190665994897,
+                    "rerank_score": -11.213802337646484
+                },
+                {
+                    "chunk_index": 142,
+                    "rrf_score": 0.07006371960367813,
+                    "rerank_score": -11.218880653381348
+                },
+                {
+                    "chunk_index": 86,
+                    "rrf_score": 0.05553826065618467,
+                    "rerank_score": -11.224529266357422
+                },
+                {
+                    "chunk_index": 110,
+                    "rrf_score": 0.07410521425283395,
+                    "rerank_score": -11.233176231384277
+                },
+                {
+                    "chunk_index": 97,
+                    "rrf_score": 0.017042606516290727,
+                    "rerank_score": -11.247923851013184
+                },
+                {
+                    "chunk_index": 133,
+                    "rrf_score": 0.05245560472945274,
+                    "rerank_score": -11.251745223999023
+                },
+                {
+                    "chunk_index": 78,
+                    "rrf_score": 0.07281704052909896,
+                    "rerank_score": -11.252405166625977
+                },
+                {
+                    "chunk_index": 74,
+                    "rrf_score": 0.0691064925997669,
+                    "rerank_score": -11.2566499710083
+                },
+                {
+                    "chunk_index": 48,
+                    "rrf_score": 0.018276972624798712,
+                    "rerank_score": -11.26786994934082
+                },
+                {
+                    "chunk_index": 64,
+                    "rrf_score": 0.06677326672629894,
+                    "rerank_score": -11.278701782226562
+                },
+                {
+                    "chunk_index": 43,
+                    "rrf_score": 0.05405414097283924,
+                    "rerank_score": -11.280196189880371
+                },
+                {
+                    "chunk_index": 40,
+                    "rrf_score": 0.03321048777112927,
+                    "rerank_score": -11.284149169921875
+                },
+                {
+                    "chunk_index": 132,
+                    "rrf_score": 0.034447399998670414,
+                    "rerank_score": -11.286245346069336
+                },
+                {
+                    "chunk_index": 88,
+                    "rrf_score": 0.015349729635443923,
+                    "rerank_score": -11.287330627441406
+                },
+                {
+                    "chunk_index": 39,
+                    "rrf_score": 0.05617554777562675,
+                    "rerank_score": -11.290376663208008
+                },
+                {
+                    "chunk_index": 80,
+                    "rrf_score": 0.06997240856343531,
+                    "rerank_score": -11.307541847229004
+                },
+                {
+                    "chunk_index": 33,
+                    "rrf_score": 0.03411741089542358,
+                    "rerank_score": -11.310847282409668
+                },
+                {
+                    "chunk_index": 73,
+                    "rrf_score": 0.06078529657477026,
+                    "rerank_score": -11.3134126663208
+                },
+                {
+                    "chunk_index": 46,
+                    "rrf_score": 0.0536265961164086,
+                    "rerank_score": -11.333331108093262
+                },
+                {
+                    "chunk_index": 140,
+                    "rrf_score": 0.06367506150621137,
+                    "rerank_score": -11.34543228149414
+                },
+                {
+                    "chunk_index": 41,
+                    "rrf_score": 0.07209581437235761,
+                    "rerank_score": -11.347764015197754
+                },
+                {
+                    "chunk_index": 35,
+                    "rrf_score": 0.015625,
+                    "rerank_score": -11.352520942687988
+                },
+                {
+                    "chunk_index": 67,
+                    "rrf_score": 0.015424311926605505,
+                    "rerank_score": -11.354825973510742
+                },
+                {
+                    "chunk_index": 63,
+                    "rrf_score": 0.018826322930800544,
+                    "rerank_score": -11.359733581542969
+                },
+                {
+                    "chunk_index": 34,
+                    "rrf_score": 0.015263157894736843,
+                    "rerank_score": -11.360264778137207
+                },
+                {
+                    "chunk_index": 96,
+                    "rrf_score": 0.017043847241867045,
+                    "rerank_score": -11.3704833984375
+                },
+                {
+                    "chunk_index": 3,
+                    "rrf_score": 0.016729947793070715,
+                    "rerank_score": -11.377124786376953
+                },
+                {
+                    "chunk_index": 42,
+                    "rrf_score": 0.03150665646154639,
+                    "rerank_score": -11.383527755737305
+                },
+                {
+                    "chunk_index": 51,
+                    "rrf_score": 0.019969278033794162,
+                    "rerank_score": -11.386312484741211
+                },
+                {
+                    "chunk_index": 87,
+                    "rrf_score": 0.01574712643678161,
+                    "rerank_score": -11.387785911560059
+                },
+                {
+                    "chunk_index": 47,
+                    "rrf_score": 0.016411084207694375,
+                    "rerank_score": -11.387925148010254
+                },
+                {
+                    "chunk_index": 84,
+                    "rrf_score": 0.03108476361758825,
+                    "rerank_score": -11.389945983886719
+                },
+                {
+                    "chunk_index": 23,
+                    "rrf_score": 0.049355069480687325,
+                    "rerank_score": -11.394062042236328
+                },
+                {
+                    "chunk_index": 0,
+                    "rrf_score": 0.07343002410241721,
+                    "rerank_score": -11.395938873291016
+                },
+                {
+                    "chunk_index": 68,
+                    "rrf_score": 0.01626468769325912,
+                    "rerank_score": -11.397241592407227
+                },
+                {
+                    "chunk_index": 82,
+                    "rrf_score": 0.032278248067721754,
+                    "rerank_score": -11.403644561767578
+                },
+                {
+                    "chunk_index": 30,
+                    "rrf_score": 0.05041630145107966,
+                    "rerank_score": -11.40420913696289
+                },
+                {
+                    "chunk_index": 44,
+                    "rrf_score": 0.05123271527698647,
+                    "rerank_score": -11.405510902404785
+                },
+                {
+                    "chunk_index": 114,
+                    "rrf_score": 0.0504576990366055,
+                    "rerank_score": -11.407984733581543
+                },
+                {
+                    "chunk_index": 119,
+                    "rrf_score": 0.06734353455408991,
+                    "rerank_score": -11.412261009216309
+                },
+                {
+                    "chunk_index": 53,
+                    "rrf_score": 0.015246376811594204,
+                    "rerank_score": -11.414718627929688
+                },
+                {
+                    "chunk_index": 83,
+                    "rrf_score": 0.016012909632571994,
+                    "rerank_score": -11.422247886657715
+                },
+                {
+                    "chunk_index": 104,
+                    "rrf_score": 0.0672595942028715,
+                    "rerank_score": -11.423705101013184
+                },
+                {
+                    "chunk_index": 144,
+                    "rrf_score": 0.03133134461757645,
+                    "rerank_score": -11.42845630645752
+                },
+                {
+                    "chunk_index": 61,
+                    "rrf_score": 0.015889896778229592,
+                    "rerank_score": -11.433694839477539
+                },
+                {
+                    "chunk_index": 146,
+                    "rrf_score": 0.032920757419677996,
+                    "rerank_score": -11.444293975830078
+                },
+                {
+                    "chunk_index": 135,
+                    "rrf_score": 0.03337824854624428,
+                    "rerank_score": -11.445837020874023
+                },
+                {
+                    "chunk_index": 143,
+                    "rrf_score": 0.07979427193966199,
+                    "rerank_score": -11.4530668258667
+                },
+                {
+                    "chunk_index": 145,
+                    "rrf_score": 0.03362273645292513,
+                    "rerank_score": -11.458250045776367
+                },
+                {
+                    "chunk_index": 49,
+                    "rrf_score": 0.015617433414043584,
+                    "rerank_score": -11.459358215332031
+                },
+                {
+                    "chunk_index": 90,
+                    "rrf_score": 0.033830542201967996,
+                    "rerank_score": -11.461294174194336
+                },
+                {
+                    "chunk_index": 1,
+                    "rrf_score": 0.016403361344537813,
+                    "rerank_score": -11.464143753051758
+                },
+                {
+                    "chunk_index": 31,
+                    "rrf_score": 0.031085803427868142,
+                    "rerank_score": -11.473492622375488
+                }
+            ]
+        },
+        "Final classification": {
+            "question": "How does Random Forest produce its final classification from the predictions of individual decision trees?",
+            "top5": [
+                98,
+                103,
+                102,
+                111,
+                107
+            ],
+            "top10": [
+                98,
+                103,
+                102,
+                111,
+                107,
+                120,
+                122,
+                126,
+                16,
+                125
+            ],
+            "relevant_positions": [
+                {
+                    "chunk_index": 103,
+                    "rank": 2,
+                    "score": 3.8298211097717285
+                }
+            ],
+            "reranking_time": 1.1392,
+            "ranked_results": [
+                {
+                    "chunk_index": 98,
+                    "rrf_score": 0.12821399899600705,
+                    "rerank_score": 4.832470417022705
+                },
+                {
+                    "chunk_index": 103,
+                    "rrf_score": 0.11262689922951175,
+                    "rerank_score": 3.8298211097717285
+                },
+                {
+                    "chunk_index": 102,
+                    "rrf_score": 0.1027582631774624,
+                    "rerank_score": 1.7534387111663818
+                },
+                {
+                    "chunk_index": 111,
+                    "rrf_score": 0.12287748873655945,
+                    "rerank_score": 1.3243408203125
+                },
+                {
+                    "chunk_index": 107,
+                    "rrf_score": 0.12164672309369418,
+                    "rerank_score": 1.1146817207336426
+                },
+                {
+                    "chunk_index": 120,
+                    "rrf_score": 0.11561707272115498,
+                    "rerank_score": 0.10651320219039917
+                },
+                {
+                    "chunk_index": 122,
+                    "rrf_score": 0.0999441463727178,
+                    "rerank_score": -0.9290861487388611
+                },
+                {
+                    "chunk_index": 126,
+                    "rrf_score": 0.11282552088115894,
+                    "rerank_score": -1.687732458114624
+                },
+                {
+                    "chunk_index": 16,
+                    "rrf_score": 0.09694696322796145,
+                    "rerank_score": -3.2907772064208984
+                },
+                {
+                    "chunk_index": 125,
+                    "rrf_score": 0.11644542257535959,
+                    "rerank_score": -3.3456075191497803
+                },
+                {
+                    "chunk_index": 28,
+                    "rrf_score": 0.11404313273808722,
+                    "rerank_score": -3.435295820236206
+                },
+                {
+                    "chunk_index": 123,
+                    "rrf_score": 0.12179924859625246,
+                    "rerank_score": -3.914875030517578
+                },
+                {
+                    "chunk_index": 124,
+                    "rrf_score": 0.11165780043620939,
+                    "rerank_score": -4.0320658683776855
+                },
+                {
+                    "chunk_index": 121,
+                    "rrf_score": 0.10299177369201779,
+                    "rerank_score": -4.50169563293457
+                },
+                {
+                    "chunk_index": 101,
+                    "rrf_score": 0.08251610287535625,
+                    "rerank_score": -4.822355270385742
+                },
+                {
+                    "chunk_index": 108,
+                    "rrf_score": 0.08717979431270304,
+                    "rerank_score": -4.872145652770996
+                },
+                {
+                    "chunk_index": 127,
+                    "rrf_score": 0.1000437242436958,
+                    "rerank_score": -5.118467807769775
+                },
+                {
+                    "chunk_index": 129,
+                    "rrf_score": 0.10550117866448153,
+                    "rerank_score": -5.3167877197265625
+                },
+                {
+                    "chunk_index": 141,
+                    "rrf_score": 0.10156737849940224,
+                    "rerank_score": -5.367156505584717
+                },
+                {
+                    "chunk_index": 128,
+                    "rrf_score": 0.10404727280663169,
+                    "rerank_score": -5.716249465942383
+                },
+                {
+                    "chunk_index": 89,
+                    "rrf_score": 0.087513715259734,
+                    "rerank_score": -5.769350051879883
+                },
+                {
+                    "chunk_index": 7,
+                    "rrf_score": 0.09612061692720061,
+                    "rerank_score": -6.397711753845215
+                },
+                {
+                    "chunk_index": 27,
+                    "rrf_score": 0.11511589801743544,
+                    "rerank_score": -6.766307353973389
+                },
+                {
+                    "chunk_index": 45,
+                    "rrf_score": 0.09969132201824926,
+                    "rerank_score": -6.852783203125
+                },
+                {
+                    "chunk_index": 138,
+                    "rrf_score": 0.10360801507652068,
+                    "rerank_score": -6.889613151550293
+                },
+                {
+                    "chunk_index": 99,
+                    "rrf_score": 0.07122189079834616,
+                    "rerank_score": -7.391174793243408
+                },
+                {
+                    "chunk_index": 100,
+                    "rrf_score": 0.05106312929163606,
+                    "rerank_score": -7.922232627868652
+                },
+                {
+                    "chunk_index": 6,
+                    "rrf_score": 0.0900881400884403,
+                    "rerank_score": -8.042943954467773
+                },
+                {
+                    "chunk_index": 18,
+                    "rrf_score": 0.047777480635624966,
+                    "rerank_score": -8.150334358215332
+                },
+                {
+                    "chunk_index": 109,
+                    "rrf_score": 0.09276301973876139,
+                    "rerank_score": -8.271483421325684
+                },
+                {
+                    "chunk_index": 17,
+                    "rrf_score": 0.08771967713841308,
+                    "rerank_score": -9.158836364746094
+                },
+                {
+                    "chunk_index": 130,
+                    "rrf_score": 0.05989309607765464,
+                    "rerank_score": -10.18028450012207
+                },
+                {
+                    "chunk_index": 57,
+                    "rrf_score": 0.07641038913069619,
+                    "rerank_score": -10.406240463256836
+                },
+                {
+                    "chunk_index": 95,
+                    "rrf_score": 0.0508697271081172,
+                    "rerank_score": -10.555416107177734
+                },
+                {
+                    "chunk_index": 139,
+                    "rrf_score": 0.07369208648424398,
+                    "rerank_score": -10.598823547363281
+                },
+                {
+                    "chunk_index": 55,
+                    "rrf_score": 0.05373542851231614,
+                    "rerank_score": -10.599784851074219
+                },
+                {
+                    "chunk_index": 32,
+                    "rrf_score": 0.09432393575745229,
+                    "rerank_score": -10.816512107849121
+                },
+                {
+                    "chunk_index": 19,
+                    "rrf_score": 0.08113487244795514,
+                    "rerank_score": -10.87114143371582
+                },
+                {
+                    "chunk_index": 112,
+                    "rrf_score": 0.0765420467299248,
+                    "rerank_score": -10.885612487792969
+                },
+                {
+                    "chunk_index": 58,
+                    "rrf_score": 0.016636957813428402,
+                    "rerank_score": -10.89367961883545
+                },
+                {
+                    "chunk_index": 117,
+                    "rrf_score": 0.03321823056134754,
+                    "rerank_score": -11.042644500732422
+                },
+                {
+                    "chunk_index": 105,
+                    "rrf_score": 0.032816573093617074,
+                    "rerank_score": -11.061735153198242
+                },
+                {
+                    "chunk_index": 113,
+                    "rrf_score": 0.03279149439577905,
+                    "rerank_score": -11.067922592163086
+                },
+                {
+                    "chunk_index": 136,
+                    "rrf_score": 0.05723715415534215,
+                    "rerank_score": -11.073163032531738
+                },
+                {
+                    "chunk_index": 29,
+                    "rrf_score": 0.04131105524356798,
+                    "rerank_score": -11.120862007141113
+                },
+                {
+                    "chunk_index": 93,
+                    "rrf_score": 0.017591813849172973,
+                    "rerank_score": -11.143047332763672
+                },
+                {
+                    "chunk_index": 22,
+                    "rrf_score": 0.036646824909360845,
+                    "rerank_score": -11.15250301361084
+                },
+                {
+                    "chunk_index": 134,
+                    "rrf_score": 0.06638190665994897,
+                    "rerank_score": -11.171064376831055
+                },
+                {
+                    "chunk_index": 118,
+                    "rrf_score": 0.07427034091780275,
+                    "rerank_score": -11.199234008789062
+                },
+                {
+                    "chunk_index": 133,
+                    "rrf_score": 0.05245560472945274,
+                    "rerank_score": -11.226173400878906
+                },
+                {
+                    "chunk_index": 74,
+                    "rrf_score": 0.0691064925997669,
+                    "rerank_score": -11.24563980102539
+                },
+                {
+                    "chunk_index": 97,
+                    "rrf_score": 0.017042606516290727,
+                    "rerank_score": -11.248756408691406
+                },
+                {
+                    "chunk_index": 48,
+                    "rrf_score": 0.018276972624798712,
+                    "rerank_score": -11.256502151489258
+                },
+                {
+                    "chunk_index": 132,
+                    "rrf_score": 0.034447399998670414,
+                    "rerank_score": -11.268898010253906
+                },
+                {
+                    "chunk_index": 137,
+                    "rrf_score": 0.0333973970309977,
+                    "rerank_score": -11.273311614990234
+                },
+                {
+                    "chunk_index": 88,
+                    "rrf_score": 0.015349729635443923,
+                    "rerank_score": -11.279888153076172
+                },
+                {
+                    "chunk_index": 73,
+                    "rrf_score": 0.06078529657477026,
+                    "rerank_score": -11.281540870666504
+                },
+                {
+                    "chunk_index": 78,
+                    "rrf_score": 0.07281704052909896,
+                    "rerank_score": -11.282135009765625
+                },
+                {
+                    "chunk_index": 106,
+                    "rrf_score": 0.0679250869711453,
+                    "rerank_score": -11.294025421142578
+                },
+                {
+                    "chunk_index": 86,
+                    "rrf_score": 0.05553826065618467,
+                    "rerank_score": -11.296862602233887
+                },
+                {
+                    "chunk_index": 64,
+                    "rrf_score": 0.06677326672629894,
+                    "rerank_score": -11.301680564880371
+                },
+                {
+                    "chunk_index": 43,
+                    "rrf_score": 0.05405414097283924,
+                    "rerank_score": -11.303253173828125
+                },
+                {
+                    "chunk_index": 80,
+                    "rrf_score": 0.06997240856343531,
+                    "rerank_score": -11.307515144348145
+                },
+                {
+                    "chunk_index": 142,
+                    "rrf_score": 0.07006371960367813,
+                    "rerank_score": -11.310007095336914
+                },
+                {
+                    "chunk_index": 40,
+                    "rrf_score": 0.03321048777112927,
+                    "rerank_score": -11.32928466796875
+                },
+                {
+                    "chunk_index": 39,
+                    "rrf_score": 0.05617554777562675,
+                    "rerank_score": -11.329817771911621
+                },
+                {
+                    "chunk_index": 33,
+                    "rrf_score": 0.03411741089542358,
+                    "rerank_score": -11.338645935058594
+                },
+                {
+                    "chunk_index": 41,
+                    "rrf_score": 0.07209581437235761,
+                    "rerank_score": -11.347541809082031
+                },
+                {
+                    "chunk_index": 35,
+                    "rrf_score": 0.015625,
+                    "rerank_score": -11.349798202514648
+                },
+                {
+                    "chunk_index": 110,
+                    "rrf_score": 0.07410521425283395,
+                    "rerank_score": -11.351394653320312
+                },
+                {
+                    "chunk_index": 46,
+                    "rrf_score": 0.0536265961164086,
+                    "rerank_score": -11.351980209350586
+                },
+                {
+                    "chunk_index": 140,
+                    "rrf_score": 0.06367506150621137,
+                    "rerank_score": -11.356685638427734
+                },
+                {
+                    "chunk_index": 67,
+                    "rrf_score": 0.015424311926605505,
+                    "rerank_score": -11.361278533935547
+                },
+                {
+                    "chunk_index": 34,
+                    "rrf_score": 0.015263157894736843,
+                    "rerank_score": -11.37306022644043
+                },
+                {
+                    "chunk_index": 23,
+                    "rrf_score": 0.049355069480687325,
+                    "rerank_score": -11.37883472442627
+                },
+                {
+                    "chunk_index": 104,
+                    "rrf_score": 0.0672595942028715,
+                    "rerank_score": -11.388778686523438
+                },
+                {
+                    "chunk_index": 42,
+                    "rrf_score": 0.03150665646154639,
+                    "rerank_score": -11.394819259643555
+                },
+                {
+                    "chunk_index": 84,
+                    "rrf_score": 0.03108476361758825,
+                    "rerank_score": -11.400997161865234
+                },
+                {
+                    "chunk_index": 51,
+                    "rrf_score": 0.019969278033794162,
+                    "rerank_score": -11.403226852416992
+                },
+                {
+                    "chunk_index": 90,
+                    "rrf_score": 0.033830542201967996,
+                    "rerank_score": -11.410581588745117
+                },
+                {
+                    "chunk_index": 3,
+                    "rrf_score": 0.016729947793070715,
+                    "rerank_score": -11.412683486938477
+                },
+                {
+                    "chunk_index": 63,
+                    "rrf_score": 0.018826322930800544,
+                    "rerank_score": -11.421350479125977
+                },
+                {
+                    "chunk_index": 47,
+                    "rrf_score": 0.016411084207694375,
+                    "rerank_score": -11.42418098449707
+                },
+                {
+                    "chunk_index": 82,
+                    "rrf_score": 0.032278248067721754,
+                    "rerank_score": -11.428359031677246
+                },
+                {
+                    "chunk_index": 114,
+                    "rrf_score": 0.0504576990366055,
+                    "rerank_score": -11.431200981140137
+                },
+                {
+                    "chunk_index": 0,
+                    "rrf_score": 0.07343002410241721,
+                    "rerank_score": -11.43284797668457
+                },
+                {
+                    "chunk_index": 30,
+                    "rrf_score": 0.05041630145107966,
+                    "rerank_score": -11.435253143310547
+                },
+                {
+                    "chunk_index": 44,
+                    "rrf_score": 0.05123271527698647,
+                    "rerank_score": -11.437858581542969
+                },
+                {
+                    "chunk_index": 53,
+                    "rrf_score": 0.015246376811594204,
+                    "rerank_score": -11.437978744506836
+                },
+                {
+                    "chunk_index": 87,
+                    "rrf_score": 0.01574712643678161,
+                    "rerank_score": -11.447013854980469
+                },
+                {
+                    "chunk_index": 119,
+                    "rrf_score": 0.06734353455408991,
+                    "rerank_score": -11.44740104675293
+                },
+                {
+                    "chunk_index": 144,
+                    "rrf_score": 0.03133134461757645,
+                    "rerank_score": -11.449758529663086
+                },
+                {
+                    "chunk_index": 68,
+                    "rrf_score": 0.01626468769325912,
+                    "rerank_score": -11.454834938049316
+                },
+                {
+                    "chunk_index": 135,
+                    "rrf_score": 0.03337824854624428,
+                    "rerank_score": -11.45661735534668
+                },
+                {
+                    "chunk_index": 49,
+                    "rrf_score": 0.015617433414043584,
+                    "rerank_score": -11.457125663757324
+                },
+                {
+                    "chunk_index": 96,
+                    "rrf_score": 0.017043847241867045,
+                    "rerank_score": -11.458535194396973
+                },
+                {
+                    "chunk_index": 61,
+                    "rrf_score": 0.015889896778229592,
+                    "rerank_score": -11.461902618408203
+                },
+                {
+                    "chunk_index": 83,
+                    "rrf_score": 0.016012909632571994,
+                    "rerank_score": -11.462059020996094
+                },
+                {
+                    "chunk_index": 143,
+                    "rrf_score": 0.07979427193966199,
+                    "rerank_score": -11.464019775390625
+                },
+                {
+                    "chunk_index": 146,
+                    "rrf_score": 0.032920757419677996,
+                    "rerank_score": -11.473051071166992
+                },
+                {
+                    "chunk_index": 31,
+                    "rrf_score": 0.031085803427868142,
+                    "rerank_score": -11.47325325012207
+                },
+                {
+                    "chunk_index": 1,
+                    "rrf_score": 0.016403361344537813,
+                    "rerank_score": -11.478997230529785
+                },
+                {
+                    "chunk_index": 145,
+                    "rrf_score": 0.03362273645292513,
+                    "rerank_score": -11.483556747436523
+                }
+            ]
+        }
+    }
+}
