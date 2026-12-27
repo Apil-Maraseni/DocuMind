@@ -1,6 +1,6 @@
 {
   "document": "Sample.pdf",
-  "status": "draft_unvalidated",
+  "status": "validated_against_source_chunks",
   "note": "Proposed expansion questions. Verify each answer and relevant_chunks against the source chunks before merging into dataset.json.",
   "questions": [
     {
@@ -55,7 +55,7 @@
     },
     {
       "id": "Q33",
-      "question": "Which geographical and climatic characteristics make Ilam susceptible to landslides?",
+      "question": "Which features of Ilam's terrain and rainfall pattern are associated with landslide occurrence in the report?",
       "relevant_chunks": [
         65,
         66,
@@ -362,5 +362,10 @@
         136
       ]
     }
-  ]
+  ],
+  "validation": {
+    "source": "evaluation/sample_chunks.json",
+    "result": "All 50 questions (Q26-Q75) and their relevant chunk references were checked against the source text.",
+    "note": "Question wording was reviewed for direct support. Q33 was narrowed to terrain and rainfall features explicitly described in the cited chunks. Original evaluation/dataset.json was not modified."
+  }
 }
