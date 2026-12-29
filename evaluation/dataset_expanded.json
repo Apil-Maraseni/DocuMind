@@ -1,0 +1,547 @@
+{
+    "document": "Sample.pdf",
+    "questions": [
+        {
+            "id": "Q01",
+            "question": "What is the general objective of the project?",
+            "relevant_chunks": [
+                39
+            ]
+        },
+        {
+            "id": "Q02",
+            "question": "Why was Ilam District selected as the study area?",
+            "relevant_chunks": [
+                65
+            ]
+        },
+        {
+            "id": "Q03",
+            "question": "What are the major rivers in Ilam District?",
+            "relevant_chunks": [
+                67,
+                68
+            ]
+        },
+        {
+            "id": "Q04",
+            "question": "What datasets were collected for landslide susceptibility mapping?",
+            "relevant_chunks": [
+                71,
+                72
+            ]
+        },
+        {
+            "id": "Q05",
+            "question": "Which coordinate reference system was used in the study?",
+            "relevant_chunks": [
+                91
+            ]
+        },
+        {
+            "id": "Q06",
+            "question": "Which resampling methods were used for categorical and continuous raster data?",
+            "relevant_chunks": [
+                92
+            ]
+        },
+        {
+            "id": "Q07",
+            "question": "What does the Topographic Wetness Index measure?",
+            "relevant_chunks": [
+                78,
+                79
+            ]
+        },
+        {
+            "id": "Q08",
+            "question": "What does the Topographic Ruggedness Index measure?",
+            "relevant_chunks": [
+                80
+            ]
+        },
+        {
+            "id": "Q09",
+            "question": "Why are areas closer to roads more susceptible to landslides?",
+            "relevant_chunks": [
+                82
+            ]
+        },
+        {
+            "id": "Q10",
+            "question": "How can proximity to rivers influence landslide occurrence?",
+            "relevant_chunks": [
+                84
+            ]
+        },
+        {
+            "id": "Q11",
+            "question": "What is flow accumulation?",
+            "relevant_chunks": [
+                86
+            ]
+        },
+        {
+            "id": "Q12",
+            "question": "What is the purpose of a landslide inventory map?",
+            "relevant_chunks": [
+                95,
+                96
+            ]
+        },
+        {
+            "id": "Q13",
+            "question": "How does bootstrap aggregation work in Random Forest?",
+            "relevant_chunks": [
+                101
+            ]
+        },
+        {
+            "id": "Q14",
+            "question": "Why does Random Forest use random feature selection?",
+            "relevant_chunks": [
+                102
+            ]
+        },
+        {
+            "id": "Q15",
+            "question": "How does Random Forest generate its final prediction?",
+            "relevant_chunks": [
+                103
+            ]
+        },
+        {
+            "id": "Q16",
+            "question": "How was the dataset divided for Random Forest training and testing?",
+            "relevant_chunks": [
+                104
+            ]
+        },
+        {
+            "id": "Q17",
+            "question": "How does the gradient boosting mechanism work in XGBoost?",
+            "relevant_chunks": [
+                109
+            ]
+        },
+        {
+            "id": "Q18",
+            "question": "How does regularization help XGBoost?",
+            "relevant_chunks": [
+                110
+            ]
+        },
+        {
+            "id": "Q19",
+            "question": "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+            "relevant_chunks": [
+                123,
+                128
+            ]
+        },
+        {
+            "id": "Q20",
+            "question": "Which factors were most influential according to the SHAP analysis?",
+            "relevant_chunks": [
+                126
+            ]
+        },
+        {
+            "id": "Q21",
+            "question": "Which landslide conditioning factors were identified as dominant by both models?",
+            "relevant_chunks": [
+                127
+            ]
+        },
+        {
+            "id": "Q22",
+            "question": "What are the five landslide susceptibility zones?",
+            "relevant_chunks": [
+                130
+            ]
+        },
+        {
+            "id": "Q23",
+            "question": "What are the main limitations of the developed models?",
+            "relevant_chunks": [
+                140,
+                141
+            ]
+        },
+        {
+            "id": "Q24",
+            "question": "What future enhancements were suggested for the project?",
+            "relevant_chunks": [
+                142
+            ]
+        },
+        {
+            "id": "Q25",
+            "question": "What are the main conclusions of the landslide susceptibility study?",
+            "relevant_chunks": [
+                138,
+                139
+            ]
+        },
+        {
+            "id": "Q26",
+            "question": "What is the approximate geographical area of Ilam District, and what is its elevation range?",
+            "relevant_chunks": [
+                65
+            ]
+        },
+        {
+            "id": "Q27",
+            "question": "What are the four main climatic seasons experienced in Ilam District?",
+            "relevant_chunks": [
+                66
+            ]
+        },
+        {
+            "id": "Q28",
+            "question": "During which months does Ilam receive most of its rainfall, and what drives this seasonal rainfall?",
+            "relevant_chunks": [
+                66
+            ]
+        },
+        {
+            "id": "Q29",
+            "question": "What discharge measurements were recorded for Mai Khola at Chisapani and Puwa Khola at Sajbate?",
+            "relevant_chunks": [
+                67
+            ]
+        },
+        {
+            "id": "Q30",
+            "question": "How do the tributaries of the Kankai River system contribute to regional flood dynamics?",
+            "relevant_chunks": [
+                67,
+                68
+            ]
+        },
+        {
+            "id": "Q31",
+            "question": "What was Ilam District's approximate population in the 2021 census, and how many urban and rural municipalities does it have?",
+            "relevant_chunks": [
+                69
+            ]
+        },
+        {
+            "id": "Q32",
+            "question": "What types of infrastructure were damaged during the October 2025 rainfall disaster in Ilam?",
+            "relevant_chunks": [
+                70
+            ]
+        },
+        {
+            "id": "Q33",
+            "question": "Which features of Ilam's terrain and rainfall pattern are associated with landslide occurrence in the report?",
+            "relevant_chunks": [
+                65,
+                66,
+                70
+            ]
+        },
+        {
+            "id": "Q34",
+            "question": "Which organization provided the land-cover data used in the study?",
+            "relevant_chunks": [
+                71
+            ]
+        },
+        {
+            "id": "Q35",
+            "question": "What was the spatial resolution of the Copernicus DEM used in the study?",
+            "relevant_chunks": [
+                71
+            ]
+        },
+        {
+            "id": "Q36",
+            "question": "Which data source was used to obtain the road and river network information?",
+            "relevant_chunks": [
+                71,
+                72
+            ]
+        },
+        {
+            "id": "Q37",
+            "question": "How can elevation influence landslide occurrence in the study area?",
+            "relevant_chunks": [
+                73
+            ]
+        },
+        {
+            "id": "Q38",
+            "question": "Why can steeper slopes increase the likelihood of landslides?",
+            "relevant_chunks": [
+                74
+            ]
+        },
+        {
+            "id": "Q39",
+            "question": "How is aspect derived from elevation gradients, and how are its values expressed?",
+            "relevant_chunks": [
+                76
+            ]
+        },
+        {
+            "id": "Q40",
+            "question": "How are upslope contributing area and local slope combined to calculate the Topographic Wetness Index?",
+            "relevant_chunks": [
+                78,
+                79
+            ]
+        },
+        {
+            "id": "Q41",
+            "question": "How is the Terrain Ruggedness Index calculated from a central cell and its neighboring cells?",
+            "relevant_chunks": [
+                80
+            ]
+        },
+        {
+            "id": "Q42",
+            "question": "How is the shortest distance from a raster cell to the nearest road determined?",
+            "relevant_chunks": [
+                82
+            ]
+        },
+        {
+            "id": "Q43",
+            "question": "What two physical processes explain the influence of river proximity on landslide susceptibility?",
+            "relevant_chunks": [
+                84
+            ]
+        },
+        {
+            "id": "Q44",
+            "question": "How is flow accumulation calculated using upstream cells and flow direction?",
+            "relevant_chunks": [
+                86
+            ]
+        },
+        {
+            "id": "Q45",
+            "question": "How does land cover differ from land use?",
+            "relevant_chunks": [
+                88
+            ]
+        },
+        {
+            "id": "Q46",
+            "question": "What integer codes represent forest, riverbed, and built-up area in the study's land-cover classification?",
+            "relevant_chunks": [
+                89
+            ]
+        },
+        {
+            "id": "Q47",
+            "question": "Why are land-cover categories represented by discrete integer values in the raster dataset?",
+            "relevant_chunks": [
+                89,
+                90
+            ]
+        },
+        {
+            "id": "Q48",
+            "question": "Why were all raster datasets reprojected to a uniform Coordinate Reference System?",
+            "relevant_chunks": [
+                91
+            ]
+        },
+        {
+            "id": "Q49",
+            "question": "In which software were the raster layers aligned, and what consistency was alignment intended to achieve?",
+            "relevant_chunks": [
+                92
+            ]
+        },
+        {
+            "id": "Q50",
+            "question": "Which resampling method was applied to continuous raster datasets?",
+            "relevant_chunks": [
+                92
+            ]
+        },
+        {
+            "id": "Q51",
+            "question": "Which terrain-related parameters were generated from the DEM during preprocessing?",
+            "relevant_chunks": [
+                93
+            ]
+        },
+        {
+            "id": "Q52",
+            "question": "How were raster-layer values converted into feature values for the landslide and non-landslide sample locations?",
+            "relevant_chunks": [
+                94
+            ]
+        },
+        {
+            "id": "Q53",
+            "question": "How many landslide points and non-landslide points were used to prepare the final inventory map?",
+            "relevant_chunks": [
+                95
+            ]
+        },
+        {
+            "id": "Q54",
+            "question": "What numerical labels were assigned to landslide-affected and non-landslide cells in the inventory raster?",
+            "relevant_chunks": [
+                95,
+                96
+            ]
+        },
+        {
+            "id": "Q55",
+            "question": "How were recorded landslide locations converted into a binary raster inventory map?",
+            "relevant_chunks": [
+                95,
+                96
+            ]
+        },
+        {
+            "id": "Q56",
+            "question": "What range can correlation values take in the conditioning-factor correlation heatmap, and what do the endpoints represent?",
+            "relevant_chunks": [
+                115
+            ]
+        },
+        {
+            "id": "Q57",
+            "question": "What relationship was observed between slope and TRI in the correlation analysis, and why?",
+            "relevant_chunks": [
+                115
+            ]
+        },
+        {
+            "id": "Q58",
+            "question": "What information about conditioning factors was examined using boxplots?",
+            "relevant_chunks": [
+                116
+            ]
+        },
+        {
+            "id": "Q59",
+            "question": "Which conditioning factors showed wider distributions in the boxplot analysis?",
+            "relevant_chunks": [
+                116
+            ]
+        },
+        {
+            "id": "Q60",
+            "question": "What does the highly skewed flow-accumulation distribution indicate about drainage areas?",
+            "relevant_chunks": [
+                116
+            ]
+        },
+        {
+            "id": "Q61",
+            "question": "What do Class 0 and Class 1 represent in the landslide class distribution?",
+            "relevant_chunks": [
+                117
+            ]
+        },
+        {
+            "id": "Q62",
+            "question": "Which major stages are included in the machine-learning model development lifecycle described in the report?",
+            "relevant_chunks": [
+                118,
+                119
+            ]
+        },
+        {
+            "id": "Q63",
+            "question": "At what stage of the model development lifecycle are model parameters tuned and optimized?",
+            "relevant_chunks": [
+                119
+            ]
+        },
+        {
+            "id": "Q64",
+            "question": "Which four prediction categories are represented in a confusion matrix?",
+            "relevant_chunks": [
+                122
+            ]
+        },
+        {
+            "id": "Q65",
+            "question": "What do AUC values of 1.0 and 0.5 indicate when evaluating a classifier?",
+            "relevant_chunks": [
+                120
+            ]
+        },
+        {
+            "id": "Q66",
+            "question": "How did the precision–recall performance of XGBoost compare with Random Forest?",
+            "relevant_chunks": [
+                121
+            ]
+        },
+        {
+            "id": "Q67",
+            "question": "At approximately how many trees did Random Forest performance stabilize, and how many trees were used for its optimal reported performance?",
+            "relevant_chunks": [
+                123
+            ]
+        },
+        {
+            "id": "Q68",
+            "question": "At approximately how many boosting rounds did XGBoost performance stabilize?",
+            "relevant_chunks": [
+                123
+            ]
+        },
+        {
+            "id": "Q69",
+            "question": "What differences in training and validation behavior did the learning curves reveal about Random Forest and XGBoost?",
+            "relevant_chunks": [
+                124
+            ]
+        },
+        {
+            "id": "Q70",
+            "question": "Which model produced better-calibrated probability estimates according to the calibration-curve analysis?",
+            "relevant_chunks": [
+                125
+            ]
+        },
+        {
+            "id": "Q71",
+            "question": "What differences were observed between the spatial patterns of the Random Forest and XGBoost susceptibility maps?",
+            "relevant_chunks": [
+                129
+            ]
+        },
+        {
+            "id": "Q72",
+            "question": "Which local administrative area had the highest reported percentage of very-high-susceptibility zones?",
+            "relevant_chunks": [
+                130,
+                131
+            ]
+        },
+        {
+            "id": "Q73",
+            "question": "What spatial relationship was observed between high-susceptibility zones, stream channels, and major roads?",
+            "relevant_chunks": [
+                133
+            ]
+        },
+        {
+            "id": "Q74",
+            "question": "How did the Maikhola-region landslide event provide a validation case for the XGBoost susceptibility map?",
+            "relevant_chunks": [
+                134
+            ]
+        },
+        {
+            "id": "Q75",
+            "question": "What relationship between slope contours and susceptibility classes was observed in the Sandakpur area?",
+            "relevant_chunks": [
+                136
+            ]
+        }
+    ]
+}

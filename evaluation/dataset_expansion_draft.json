@@ -164,11 +164,9 @@
       ]
     },
     {
-      "id": "Q48",
-      "question": "Which coordinate reference system was selected, and what was its EPSG code?",
-      "relevant_chunks": [
-        91
-      ]
+    "id": "Q48",
+    "question": "Why were all raster datasets reprojected to a uniform Coordinate Reference System?",
+    "relevant_chunks": [91]
     },
     {
       "id": "Q49",
@@ -214,11 +212,9 @@
       ]
     },
     {
-      "id": "Q55",
-      "question": "Why is a landslide inventory map a fundamental input for susceptibility analysis?",
-      "relevant_chunks": [
-        95
-      ]
+    "id": "Q55",
+    "question": "How were recorded landslide locations converted into a binary raster inventory map?",
+    "relevant_chunks": [95, 96]
     },
     {
       "id": "Q56",
