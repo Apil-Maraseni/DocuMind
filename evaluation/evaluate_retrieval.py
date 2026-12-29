@@ -1,5 +1,7 @@
-
+import argparse
+import hashlib
 import json
+import os
 import pickle
 import time
 from pathlib import Path
@@ -12,15 +14,24 @@ from src.hybrid_retriever import hybrid_retrieve
 from src.query_expansion import expand_query
 
 
-# ==================================================
+# ============================================================
 # CONFIGURATION
-# ==================================================
+# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-DATASET_PATH = BASE_DIR / "evaluation" / "dataset.json"
-DOCUMENTS_DIR = BASE_DIR / "data" / "processed" / "documents"
-OUTPUT_PATH = BASE_DIR / "evaluation" / "results.json"
+EVALUATION_DIR = BASE_DIR / "evaluation"
+
+DOCUMENTS_DIR = (
+    BASE_DIR / "data" / "processed" / "documents"
+)
+
+DATASET_PATHS = {
+    "original": EVALUATION_DIR / "dataset.json",
+    "expanded": EVALUATION_DIR / "dataset_expanded.json"
+}
+
+CACHE_PATH = EVALUATION_DIR / "query_expansion_cache.json"
 
 DOCUMENT_NAME = "Sample.pdf"
 
@@ -32,42 +43,488 @@ FINAL_K = 5
 
 RERANK_DEPTHS = [30, 50, 75, "all"]
 
+REQUEST_INTERVAL = 4.5
 
-# ==================================================
-# LOAD DOCUMENT
-# ==================================================
+EVALUATION_VERSION = 2
 
-def load_document():
+METRIC_NAMES = [
+    "precision@5",
+    "recall@5",
+    "recall@10",
+    "mrr@10"
+]
 
-    for file_path in DOCUMENTS_DIR.glob("*.pkl"):
+CONFIGURATIONS = {
+    "Single-query hybrid": "single_query",
+    "Multi-query RRF": "multi_query",
+    "Full pipeline": "full_pipeline"
+}
 
-        with open(file_path, "rb") as file:
-            document = pickle.load(file)
+last_request_time = 0.0
 
-        if document["filename"] == DOCUMENT_NAME:
 
-            print("Loaded document:", document["filename"])
-            print("Total chunks:", len(document["chunks"]))
+# ============================================================
+# COMMAND-LINE ARGUMENTS
+# ============================================================
 
-            return document
+def parse_arguments():
 
-    raise FileNotFoundError(
-        f"{DOCUMENT_NAME} not found in {DOCUMENTS_DIR}"
+    parser = argparse.ArgumentParser(
+        description="DocuMind retrieval evaluation"
+    )
+
+    parser.add_argument(
+        "--dataset",
+        choices=["original", "expanded"],
+        default="original",
+        help="Choose the evaluation dataset."
+    )
+
+    parser.add_argument(
+        "--fresh",
+        action="store_true",
+        help="Ignore an existing evaluation checkpoint."
+    )
+
+    parser.add_argument(
+        "--refresh-queries",
+        action="store_true",
+        help="Regenerate expanded queries and restart evaluation."
+    )
+
+    parser.add_argument(
+        "--diagnostics",
+        action="store_true",
+        help="Enable detailed Q15 diagnostics."
+    )
+
+    return parser.parse_args()
+
+
+# ============================================================
+# JSON UTILITIES
+# ============================================================
+
+def load_json(path):
+
+    with open(path, "r", encoding="utf-8-sig") as file:
+        return json.load(file)
+
+
+def json_converter(value):
+
+    if isinstance(value, np.integer):
+        return int(value)
+
+    if isinstance(value, np.floating):
+        return float(value)
+
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+
+    raise TypeError(
+        f"Cannot serialize object of type {type(value)}"
     )
 
 
-# ==================================================
-# METRICS
-# ==================================================
+def save_json(path, data):
+
+    temporary_path = path.with_suffix(".tmp")
+
+    with open(temporary_path, "w", encoding="utf-8") as file:
+
+        json.dump(
+            data,
+            file,
+            indent=4,
+            ensure_ascii=False,
+            default=json_converter,
+            allow_nan=False
+        )
+
+    os.replace(temporary_path, path)
+
+
+# ============================================================
+# DATASET LOADING
+# ============================================================
+
+def load_dataset(dataset_name):
+
+    path = DATASET_PATHS[dataset_name]
+
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Dataset not found: {path}"
+        )
+
+    dataset = load_json(path)
+
+    if dataset["document"] != DOCUMENT_NAME:
+        raise ValueError(
+            "Dataset document does not match configuration."
+        )
+
+    questions = dataset["questions"]
+
+    expected_count = (
+        25 if dataset_name == "original" else 75
+    )
+
+    if len(questions) != expected_count:
+        raise ValueError(
+            f"Expected {expected_count} questions, "
+            f"found {len(questions)}."
+        )
+
+    for position, item in enumerate(questions, start=1):
+
+        expected_id = f"Q{position:02d}"
+
+        if item["id"] != expected_id:
+            raise ValueError(
+                f"Expected {expected_id}, found {item['id']}."
+            )
+
+        relevant = item["relevant_chunks"]
+
+        if not relevant or any(
+            type(index) is not int for index in relevant
+        ):
+            raise ValueError(
+                f"Invalid relevant chunks for {expected_id}."
+            )
+
+        if len(relevant) != len(set(relevant)):
+            raise ValueError(
+                f"Duplicate chunk labels for {expected_id}."
+            )
+
+    if dataset_name == "expanded":
+
+        original = load_json(DATASET_PATHS["original"])
+
+        if questions[:25] != original["questions"]:
+            raise ValueError(
+                "The original 25 questions have changed "
+                "inside the expanded dataset."
+            )
+
+    print("\n========== DATASET ==========")
+    print("Dataset:", dataset_name)
+    print("Document:", dataset["document"])
+    print("Total questions:", len(questions))
+    print("=============================")
+
+    return dataset
+
+
+# ============================================================
+# DOCUMENT LOADING
+# ============================================================
+
+def load_document():
+
+    matching_documents = []
+
+    for file_path in sorted(DOCUMENTS_DIR.glob("*.pkl")):
+
+        try:
+
+            with open(file_path, "rb") as file:
+                document = pickle.load(file)
+
+            if (
+                isinstance(document, dict)
+                and document.get("filename") == DOCUMENT_NAME
+            ):
+
+                matching_documents.append(
+                    (file_path, document)
+                )
+
+        except Exception as error:
+
+            print(
+                f"Skipping {file_path.name}: {error}"
+            )
+
+    if not matching_documents:
+        raise FileNotFoundError(
+            f"{DOCUMENT_NAME} not found in {DOCUMENTS_DIR}"
+        )
+
+    selected_path, document = max(
+        matching_documents,
+        key=lambda item: len(item[1].get("chunks", []))
+    )
+
+    if len(document["chunks"]) != len(document["embeddings"]):
+        raise ValueError(
+            "Chunk count and embedding count do not match."
+        )
+
+    print("\n========== DOCUMENT ==========")
+    print("Loaded:", document["filename"])
+    print("Source file:", selected_path.name)
+    print("Total chunks:", len(document["chunks"]))
+    print("==============================")
+
+    return document, selected_path
+
+
+# ============================================================
+# DOCUMENT VALIDATION
+# ============================================================
+
+def validate_document(document, questions):
+
+    chunks = document["chunks"]
+
+    exported_path = (
+        EVALUATION_DIR / "sample_chunks.json"
+    )
+
+    if not exported_path.exists():
+        raise FileNotFoundError(
+            "sample_chunks.json is required to verify "
+            "the evaluation document."
+        )
+
+    exported_chunks = load_json(exported_path)
+
+    if len(chunks) != len(exported_chunks):
+        raise ValueError(
+            "Document chunk count differs from sample_chunks.json."
+        )
+
+    for index, (chunk, exported) in enumerate(
+        zip(chunks, exported_chunks)
+    ):
+
+        if (
+            exported["chunk_index"] != index
+            or chunk["text"] != exported["text"]
+        ):
+
+            raise ValueError(
+                f"Chunk mismatch detected at index {index}."
+            )
+
+    for item in questions:
+
+        for index in item["relevant_chunks"]:
+
+            if not 0 <= index < len(chunks):
+
+                raise ValueError(
+                    f"Invalid chunk {index} in {item['id']}."
+                )
+
+    print("Document and chunk validation: PASSED")
+
+
+# ============================================================
+# QUERY EXPANSION CACHE
+# ============================================================
+
+def load_query_cache():
+
+    if CACHE_PATH.exists():
+
+        cache = load_json(CACHE_PATH)
+
+        print(
+            "\nCached query expansions:",
+            len(cache)
+        )
+
+        return cache
+
+    return {}
+
+
+def wait_for_request():
+
+    global last_request_time
+
+    elapsed = time.monotonic() - last_request_time
+
+    remaining = REQUEST_INTERVAL - elapsed
+
+    if remaining > 0:
+        time.sleep(remaining)
+
+    last_request_time = time.monotonic()
+
+
+def get_expanded_queries(
+    question,
+    cache,
+    refresh=False
+):
+
+    if not refresh and question in cache:
+
+        queries = cache[question]
+
+        if (
+            isinstance(queries, list)
+            and len(queries) == 4
+            and queries[0] == question
+        ):
+
+            return queries, True, None
+
+    print("Generating query expansions...")
+
+    wait_for_request()
+
+    start = time.perf_counter()
+
+    generated_queries = expand_query(question)
+
+    generation_time = time.perf_counter() - start
+
+    if not isinstance(generated_queries, (list, tuple)):
+
+        raise RuntimeError(
+            "Query expansion returned an invalid response."
+        )
+
+    unique_queries = []
+    seen = set()
+
+    for query in [question] + list(generated_queries):
+
+        if not isinstance(query, str):
+            continue
+
+        cleaned = query.strip()
+
+        normalized = cleaned.casefold()
+
+        if cleaned and normalized not in seen:
+
+            unique_queries.append(cleaned)
+            seen.add(normalized)
+
+    if len(unique_queries) != 4:
+
+        raise RuntimeError(
+            "Expected the original question and three unique "
+            "expanded queries. Evaluation stopped to avoid "
+            "saving an inconsistent experiment. "
+            "Run the command again to resume."
+        )
+
+    cache[question] = unique_queries
+
+    save_json(CACHE_PATH, cache)
+
+    return unique_queries, False, generation_time
+
+
+# ============================================================
+# CHECKPOINT MANAGEMENT
+# ============================================================
+
+def file_fingerprint(path):
+
+    digest = hashlib.sha256()
+
+    with open(path, "rb") as file:
+
+        for block in iter(
+            lambda: file.read(1024 * 1024),
+            b""
+        ):
+
+            digest.update(block)
+
+    return digest.hexdigest()
+
+
+def build_experiment_signature(
+    dataset_name,
+    document_path,
+    diagnostics
+):
+
+    return {
+        "version": EVALUATION_VERSION,
+        "dataset": dataset_name,
+        "dataset_fingerprint": file_fingerprint(
+            DATASET_PATHS[dataset_name]
+        ),
+        "document_fingerprint": file_fingerprint(
+            document_path
+        ),
+        "reranker": RERANKER_NAME,
+        "candidate_k": CANDIDATE_K,
+        "metric_k": METRIC_K,
+        "final_k": FINAL_K,
+        "diagnostics": diagnostics,
+        "script_fingerprint": file_fingerprint(
+            Path(__file__)
+        ),
+        "retriever_fingerprint": file_fingerprint(
+            BASE_DIR / "src" / "hybrid_retriever.py"
+        ),
+        "expansion_fingerprint": file_fingerprint(
+            BASE_DIR / "src" / "query_expansion.py"
+        ),
+        "embedding_fingerprint": file_fingerprint(
+            BASE_DIR / "src" / "embeddings.py"
+        )
+    }
+
+
+def load_checkpoint(path, signature, fresh=False):
+
+    if fresh or not path.exists():
+        return []
+
+    checkpoint = load_json(path)
+
+    if checkpoint.get("signature") != signature:
+
+        raise ValueError(
+            "The dataset, document, code or evaluation "
+            "configuration has changed. Use --fresh "
+            "to start a new evaluation."
+        )
+
+    completed = checkpoint["details"]
+
+    print("\nCheckpoint found.")
+    print("Completed questions:", len(completed))
+
+    return completed
+
+
+def save_checkpoint(path, signature, details):
+
+    checkpoint = {
+        "signature": signature,
+        "completed_questions": len(details),
+        "details": details
+    }
+
+    save_json(path, checkpoint)
+
+
+# ============================================================
+# RETRIEVAL METRICS
+# ============================================================
 
 def precision_at_k(retrieved, relevant, k):
 
     if not retrieved:
         return 0.0
 
-    hits = sum(
-        index in relevant
-        for index in retrieved[:k]
+    hits = len(
+        set(retrieved[:k]).intersection(relevant)
     )
 
     return hits / k
@@ -78,9 +535,8 @@ def recall_at_k(retrieved, relevant, k):
     if not relevant:
         return 0.0
 
-    hits = sum(
-        index in relevant
-        for index in retrieved[:k]
+    hits = len(
+        set(retrieved[:k]).intersection(relevant)
     )
 
     return hits / len(relevant)
@@ -88,7 +544,10 @@ def recall_at_k(retrieved, relevant, k):
 
 def reciprocal_rank(retrieved, relevant, k=METRIC_K):
 
-    for rank, index in enumerate(retrieved[:k], start=1):
+    for rank, index in enumerate(
+        retrieved[:k],
+        start=1
+    ):
 
         if index in relevant:
             return 1 / rank
@@ -100,26 +559,34 @@ def calculate_metrics(retrieved, relevant):
 
     return {
         "precision@5": precision_at_k(
-            retrieved, relevant, 5
+            retrieved,
+            relevant,
+            FINAL_K
         ),
 
         "recall@5": recall_at_k(
-            retrieved, relevant, 5
+            retrieved,
+            relevant,
+            FINAL_K
         ),
 
         "recall@10": recall_at_k(
-            retrieved, relevant, 10
+            retrieved,
+            relevant,
+            METRIC_K
         ),
 
         "mrr@10": reciprocal_rank(
-            retrieved, relevant, 10
+            retrieved,
+            relevant,
+            METRIC_K
         )
     }
 
 
-# ==================================================
-# SINGLE-QUERY RETRIEVAL
-# ==================================================
+# ============================================================
+# SINGLE-QUERY HYBRID RETRIEVAL
+# ============================================================
 
 def single_query_retrieval(
     question,
@@ -141,16 +608,16 @@ def single_query_retrieval(
     elapsed = time.perf_counter() - start
 
     retrieved = [
-        result["chunk_index"]
+        int(result["chunk_index"])
         for result in results
     ]
 
     return retrieved, elapsed
 
 
-# ==================================================
-# MULTI-QUERY RRF
-# ==================================================
+# ============================================================
+# MULTI-QUERY RRF RETRIEVAL
+# ============================================================
 
 def multi_query_retrieval(
     expanded_queries,
@@ -175,7 +642,7 @@ def multi_query_retrieval(
 
         for result in results:
 
-            chunk_index = result["chunk_index"]
+            chunk_index = int(result["chunk_index"])
 
             if chunk_index not in candidates:
 
@@ -187,12 +654,19 @@ def multi_query_retrieval(
                 }
 
             candidates[chunk_index]["rrf_score"] += (
-                result["rrf_score"]
+                float(result["rrf_score"])
             )
 
-            candidates[chunk_index]["retrieval_evidence"].append({
+            candidates[chunk_index][
+                "retrieval_evidence"
+            ].append({
+
                 "query": expanded_query,
-                "rrf_score": float(result["rrf_score"]),
+
+                "rrf_score": float(
+                    result["rrf_score"]
+                ),
+
                 "cosine_similarity": float(
                     result["cosine_similarity"]
                 )
@@ -200,12 +674,13 @@ def multi_query_retrieval(
 
     ranked_candidates = sorted(
         candidates.values(),
-        key=lambda x: x["rrf_score"],
+        key=lambda item: item["rrf_score"],
         reverse=True
     )
 
     for rank, candidate in enumerate(
-        ranked_candidates, start=1
+        ranked_candidates,
+        start=1
     ):
 
         candidate["rrf_rank"] = rank
@@ -215,9 +690,9 @@ def multi_query_retrieval(
     return ranked_candidates, elapsed
 
 
-# ==================================================
+# ============================================================
 # CROSS-ENCODER RERANKING
-# ==================================================
+# ============================================================
 
 def rerank_candidates(
     question,
@@ -225,10 +700,10 @@ def rerank_candidates(
     reranker
 ):
 
-    start = time.perf_counter()
-
     if not candidates:
         return [], 0.0
+
+    start = time.perf_counter()
 
     pairs = [
         [question, candidate["text"]]
@@ -248,12 +723,13 @@ def rerank_candidates(
         ranked_candidates.append(updated)
 
     ranked_candidates.sort(
-        key=lambda x: x["rerank_score"],
+        key=lambda item: item["rerank_score"],
         reverse=True
     )
 
     for rank, candidate in enumerate(
-        ranked_candidates, start=1
+        ranked_candidates,
+        start=1
     ):
 
         candidate["rerank_rank"] = rank
@@ -263,9 +739,9 @@ def rerank_candidates(
     return ranked_candidates, elapsed
 
 
-# ==================================================
+# ============================================================
 # RELEVANT CHUNK DIAGNOSTICS
-# ==================================================
+# ============================================================
 
 def get_relevant_chunk_diagnostics(
     relevant,
@@ -288,38 +764,44 @@ def get_relevant_chunk_diagnostics(
     for chunk_index in sorted(relevant):
 
         candidate = candidate_lookup.get(chunk_index)
-        reranked_candidate = reranked_lookup.get(chunk_index)
 
-        if candidate is None:
+        reranked_candidate = reranked_lookup.get(
+            chunk_index
+        )
 
-            diagnostics.append({
-                "chunk_index": chunk_index,
-                "in_candidate_pool": False,
-                "rrf_rank": None,
-                "rrf_score": None,
-                "rerank_rank": None,
-                "rerank_score": None
-            })
+        diagnostics.append({
 
-        else:
+            "chunk_index": chunk_index,
 
-            diagnostics.append({
-                "chunk_index": chunk_index,
-                "in_candidate_pool": True,
-                "rrf_rank": candidate["rrf_rank"],
-                "rrf_score": float(candidate["rrf_score"]),
-                "rerank_rank": reranked_candidate["rerank_rank"],
-                "rerank_score": float(
-                    reranked_candidate["rerank_score"]
-                )
-            })
+            "in_candidate_pool": candidate is not None,
+
+            "rrf_rank": (
+                candidate["rrf_rank"]
+                if candidate else None
+            ),
+
+            "rrf_score": (
+                candidate["rrf_score"]
+                if candidate else None
+            ),
+
+            "rerank_rank": (
+                reranked_candidate["rerank_rank"]
+                if reranked_candidate else None
+            ),
+
+            "rerank_score": (
+                reranked_candidate["rerank_score"]
+                if reranked_candidate else None
+            )
+        })
 
     return diagnostics
 
 
-# ==================================================
-# Q15 TOP-20 INSPECTION
-# ==================================================
+# ============================================================
+# OPTIONAL Q15 DIAGNOSTICS
+# ============================================================
 
 def inspect_q15(reranked):
 
@@ -330,9 +812,11 @@ def inspect_q15(reranked):
     for candidate in reranked[:20]:
 
         print(
-            f"\nRerank position: {candidate['rerank_rank']} | "
+            f"\nRerank position: "
+            f"{candidate['rerank_rank']} | "
             f"Chunk: {candidate['chunk_index']} | "
-            f"Rerank score: {candidate['rerank_score']:.4f} | "
+            f"Rerank score: "
+            f"{candidate['rerank_score']:.4f} | "
             f"RRF rank: {candidate['rrf_rank']} | "
             f"RRF score: {candidate['rrf_score']:.6f}"
         )
@@ -342,10 +826,6 @@ def inspect_q15(reranked):
 
         print("-" * 80)
 
-
-# ==================================================
-# RERANKING DEPTH EXPERIMENT
-# ==================================================
 
 def run_reranking_depth_experiments(
     question,
@@ -358,12 +838,13 @@ def run_reranking_depth_experiments(
 
     for depth in RERANK_DEPTHS:
 
-        if depth == "all":
-            selected = candidates
-            label = "all"
-        else:
-            selected = candidates[:depth]
-            label = str(depth)
+        selected = (
+            candidates
+            if depth == "all"
+            else candidates[:depth]
+        )
+
+        label = str(depth)
 
         reranked, elapsed = rerank_candidates(
             question,
@@ -381,39 +862,39 @@ def run_reranking_depth_experiments(
             relevant
         )
 
+        relevant_positions = [
+
+            {
+                "chunk_index": candidate["chunk_index"],
+                "rerank_rank": candidate["rerank_rank"],
+                "rerank_score": candidate["rerank_score"]
+            }
+
+            for candidate in reranked
+
+            if candidate["chunk_index"] in relevant
+        ]
+
         experiments[label] = {
             "candidate_count": len(selected),
             "retrieved_chunks": retrieved,
             "metrics": metrics,
-            "latency_seconds": round(elapsed, 4)
+            "latency_seconds": round(elapsed, 4),
+            "relevant_positions": relevant_positions
         }
 
-        print(f"\nRERANKING DEPTH: {label}")
+        print(f"\nReranking depth: {label}")
         print("Candidates:", len(selected))
         print("Retrieved:", retrieved)
         print("Metrics:", metrics)
-        print(f"Latency: {elapsed:.4f}s")
-
-        relevant_positions = []
-
-        for candidate in reranked:
-
-            if candidate["chunk_index"] in relevant:
-
-                relevant_positions.append({
-                    "chunk_index": candidate["chunk_index"],
-                    "rerank_rank": candidate["rerank_rank"],
-                    "rerank_score": candidate["rerank_score"]
-                })
-
-        print("Relevant chunk positions:", relevant_positions)
+        print("Relevant positions:", relevant_positions)
 
     return experiments
 
 
-# ==================================================
+# ============================================================
 # MODEL WARM-UP
-# ==================================================
+# ============================================================
 
 def warmup_models(model, reranker):
 
@@ -434,348 +915,314 @@ def warmup_models(model, reranker):
     print("Warm-up completed.")
 
 
-# ==================================================
-# MAIN EVALUATION
-# ==================================================
+# ============================================================
+# SINGLE QUESTION EVALUATION
+# ============================================================
 
-def main():
+def evaluate_question(
+    question_data,
+    document,
+    model,
+    reranker,
+    cache,
+    args
+):
 
-    # ----------------------------------------------
-    # LOAD DATASET
-    # ----------------------------------------------
+    question_id = question_data["id"]
 
-    print("\n========== LOADING DATASET ==========")
+    question = question_data["question"]
 
-    with open(DATASET_PATH, "r", encoding="utf-8") as file:
-        dataset = json.load(file)
-
-    questions = dataset["questions"]
-
-    print("Document:", dataset["document"])
-    print("Total questions:", len(questions))
-
-    # ----------------------------------------------
-    # LOAD DOCUMENT
-    # ----------------------------------------------
-
-    document = load_document()
+    relevant = set(
+        question_data["relevant_chunks"]
+    )
 
     chunks = document["chunks"]
     embeddings = document["embeddings"]
 
-    # ----------------------------------------------
-    # LOAD MODELS
-    # ----------------------------------------------
+    # --------------------------------------------------------
+    # 1. SINGLE-QUERY RETRIEVAL
+    # --------------------------------------------------------
 
-    print("\n========== LOADING MODELS ==========")
+    single_results, single_time = single_query_retrieval(
+        question,
+        chunks,
+        embeddings,
+        model
+    )
 
-    model = load_embedding_model()
+    single_metrics = calculate_metrics(
+        single_results,
+        relevant
+    )
 
-    reranker = CrossEncoder(RERANKER_NAME)
+    # --------------------------------------------------------
+    # 2. QUERY EXPANSION
+    # --------------------------------------------------------
 
-    print("Models loaded successfully.")
+    expanded_queries, cache_hit, expansion_time = (
+        get_expanded_queries(
+            question,
+            cache,
+            refresh=args.refresh_queries
+        )
+    )
 
-    warmup_models(model, reranker)
+    print(
+        "Query expansion:",
+        "CACHE HIT" if cache_hit else "GENERATED"
+    )
 
-    # ----------------------------------------------
-    # INITIALIZE RESULTS
-    # ----------------------------------------------
+    # --------------------------------------------------------
+    # 3. MULTI-QUERY RRF
+    # --------------------------------------------------------
 
-    configurations = {
-        "Single-query hybrid": [],
-        "Multi-query RRF": [],
-        "Full pipeline": []
+    candidates, multi_time = multi_query_retrieval(
+        expanded_queries,
+        chunks,
+        embeddings,
+        model
+    )
+
+    multi_results = [
+        candidate["chunk_index"]
+        for candidate in candidates[:METRIC_K]
+    ]
+
+    multi_metrics = calculate_metrics(
+        multi_results,
+        relevant
+    )
+
+    # --------------------------------------------------------
+    # 4. CANDIDATE RECALL
+    # --------------------------------------------------------
+
+    candidate_indices = {
+        candidate["chunk_index"]
+        for candidate in candidates
     }
 
-    detailed_results = []
+    candidate_recall = (
+        len(relevant.intersection(candidate_indices))
+        / len(relevant)
+        if relevant else 0.0
+    )
 
-    candidate_recalls = []
+    # --------------------------------------------------------
+    # 5. FULL PIPELINE
+    # --------------------------------------------------------
 
-    single_latencies = []
-    multi_latencies = []
-    full_latencies = []
+    reranked, rerank_time = rerank_candidates(
+        question,
+        candidates,
+        reranker
+    )
 
-    # ----------------------------------------------
-    # QUESTION LOOP
-    # ----------------------------------------------
+    final_results = [
+        candidate["chunk_index"]
+        for candidate in reranked[:METRIC_K]
+    ]
 
-    for question_data in questions:
+    production_results = [
+        candidate["chunk_index"]
+        for candidate in reranked[:FINAL_K]
+    ]
 
-        question_id = question_data["id"]
-        question = question_data["question"]
+    full_metrics = calculate_metrics(
+        final_results,
+        relevant
+    )
 
-        relevant = set(
-            question_data["relevant_chunks"]
-        )
+    # --------------------------------------------------------
+    # 6. RELEVANT CHUNK DIAGNOSTICS
+    # --------------------------------------------------------
 
-        print("\n" + "=" * 65)
-        print(question_id, "|", question)
-        print("Relevant chunks:", sorted(relevant))
-        print("=" * 65)
-
-        # ==========================================
-        # 1. SINGLE-QUERY HYBRID
-        # ==========================================
-
-        single_results, single_time = single_query_retrieval(
-            question,
-            chunks,
-            embeddings,
-            model
-        )
-
-        single_metrics = calculate_metrics(
-            single_results,
-            relevant
-        )
-
-        configurations["Single-query hybrid"].append(
-            single_metrics
-        )
-
-        single_latencies.append(single_time)
-
-        # ==========================================
-        # 2. QUERY EXPANSION
-        # ==========================================
-
-        expansion_start = time.perf_counter()
-
-        expanded_queries = expand_query(question)
-
-        expansion_time = (
-            time.perf_counter() - expansion_start
-        )
-
-        print("\nExpanded queries:")
-
-        for query in expanded_queries:
-            print("-", query)
-
-        # ==========================================
-        # 3. MULTI-QUERY RRF
-        # ==========================================
-
-        candidates, multi_time = multi_query_retrieval(
-            expanded_queries,
-            chunks,
-            embeddings,
-            model
-        )
-
-        multi_results = [
-            candidate["chunk_index"]
-            for candidate in candidates[:METRIC_K]
-        ]
-
-        multi_metrics = calculate_metrics(
-            multi_results,
-            relevant
-        )
-
-        configurations["Multi-query RRF"].append(
-            multi_metrics
-        )
-
-        # ==========================================
-        # 4. CANDIDATE RECALL
-        # ==========================================
-
-        candidate_indices = {
-            candidate["chunk_index"]
-            for candidate in candidates
-        }
-
-        candidate_recall = (
-            len(relevant.intersection(candidate_indices))
-            / len(relevant)
-            if relevant else 0.0
-        )
-
-        candidate_recalls.append(candidate_recall)
-
-        print("\nCandidate pool size:", len(candidates))
-        print(f"Candidate recall: {candidate_recall:.4f}")
-
-        # ==========================================
-        # 5. FULL RERANKING
-        # ==========================================
-
-        reranked, rerank_time = rerank_candidates(
-            question,
-            candidates,
-            reranker
-        )
-
-        final_results = [
-            candidate["chunk_index"]
-            for candidate in reranked[:METRIC_K]
-        ]
-
-        production_results = [
-            candidate["chunk_index"]
-            for candidate in reranked[:FINAL_K]
-        ]
-
-        full_metrics = calculate_metrics(
-            final_results,
-            relevant
-        )
-
-        configurations["Full pipeline"].append(
-            full_metrics
-        )
-
-        # ==========================================
-        # 6. RELEVANT CHUNK DIAGNOSTICS
-        # ==========================================
-
-        relevant_diagnostics = get_relevant_chunk_diagnostics(
+    relevant_diagnostics = (
+        get_relevant_chunk_diagnostics(
             relevant,
             candidates,
             reranked
         )
+    )
 
-        print("\nSingle-query hybrid:", single_results)
-        print("Multi-query RRF:", multi_results)
-        print("Full pipeline:", final_results)
-        print("Production top 5:", production_results)
+    # --------------------------------------------------------
+    # 7. OPTIONAL DEPTH EXPERIMENTS
+    # --------------------------------------------------------
 
-        print("\nRelevant chunk diagnostics:")
+    depth_experiments = {}
 
-        for diagnostic in relevant_diagnostics:
-            print(diagnostic)
+    if args.diagnostics and question_id == "Q15":
 
-        # ==========================================
-        # 7. Q15 TOP-20 INSPECTION
-        # ==========================================
+        inspect_q15(reranked)
 
-        if question_id == "Q15":
-
-            inspect_q15(reranked)
-
-        # ==========================================
-        # 8. RERANKING DEPTH EXPERIMENT
-        # ==========================================
-
-        depth_experiments = {}
-
-        if question_id == "Q15":
-
-            print("\n" + "=" * 80)
-            print("Q15 RERANKING DEPTH EXPERIMENTS")
-            print("=" * 80)
-
-            depth_experiments = run_reranking_depth_experiments(
+        depth_experiments = (
+            run_reranking_depth_experiments(
                 question,
                 candidates,
                 relevant,
                 reranker
             )
-
-        # ==========================================
-        # 9. METRICS
-        # ==========================================
-
-        print("\nMetrics:")
-
-        print("Single-query:", single_metrics)
-        print("Multi-query:", multi_metrics)
-        print("Full pipeline:", full_metrics)
-
-        # ==========================================
-        # 10. LATENCY
-        # ==========================================
-
-        total_multi_time = (
-            expansion_time + multi_time
         )
 
-        total_full_time = (
-            expansion_time + multi_time + rerank_time
-        )
+    # --------------------------------------------------------
+    # 8. LATENCY
+    # --------------------------------------------------------
 
-        multi_latencies.append(total_multi_time)
-        full_latencies.append(total_full_time)
+    full_local_time = multi_time + rerank_time
 
-        print("\nLatency:")
+    total_multi_time = (
+        expansion_time + multi_time
+        if expansion_time is not None
+        else None
+    )
 
-        print(f"Single-query: {single_time:.3f}s")
-        print(f"Multi-query: {total_multi_time:.3f}s")
-        print(f"Full pipeline: {total_full_time:.3f}s")
+    total_full_time = (
+        expansion_time + full_local_time
+        if expansion_time is not None
+        else None
+    )
 
-        # ==========================================
-        # 11. SAVE QUESTION RESULTS
-        # ==========================================
+    # --------------------------------------------------------
+    # 9. DISPLAY RESULTS
+    # --------------------------------------------------------
 
-        detailed_results.append({
+    print("Relevant chunks:", sorted(relevant))
+    print("Candidate pool:", len(candidates))
+    print(f"Candidate recall: {candidate_recall:.4f}")
 
-            "id": question_id,
+    print("Single-query:", single_results)
+    print("Multi-query RRF:", multi_results)
+    print("Full pipeline:", final_results)
+    print("Production top 5:", production_results)
 
-            "question": question,
+    print(
+        f"Full pipeline R@5: "
+        f"{full_metrics['recall@5']:.4f}"
+    )
 
-            "relevant_chunks": sorted(relevant),
+    print(
+        f"Full pipeline MRR@10: "
+        f"{full_metrics['mrr@10']:.4f}"
+    )
 
-            "candidate_pool_size": len(candidates),
+    print(
+        f"Local pipeline latency: "
+        f"{full_local_time:.3f}s"
+    )
 
-            "candidate_recall": candidate_recall,
+    # --------------------------------------------------------
+    # 10. RETURN STRUCTURED RESULTS
+    # --------------------------------------------------------
 
-            "relevant_chunk_diagnostics": relevant_diagnostics,
+    return {
 
-            "single_query": {
-                "retrieved_chunks": single_results,
-                "metrics": single_metrics,
-                "latency_seconds": round(single_time, 4)
-            },
+        "id": question_id,
 
-            "multi_query": {
-                "expanded_queries": expanded_queries,
-                "retrieved_chunks": multi_results,
-                "metrics": multi_metrics,
-                "latency_seconds": round(total_multi_time, 4)
-            },
+        "question": question,
 
-            "full_pipeline": {
-                "retrieved_chunks": final_results,
-                "production_top_5": production_results,
-                "metrics": full_metrics,
-                "latency_seconds": round(total_full_time, 4)
-            },
+        "relevant_chunks": sorted(relevant),
 
-            "reranking_depth_experiments": depth_experiments
-        })
+        "question_group": (
+            "original"
+            if int(question_id[1:]) <= 25
+            else "additional"
+        ),
 
-    # ==================================================
-    # FINAL AVERAGE METRICS
-    # ==================================================
+        "question_type": (
+            "single_chunk"
+            if len(relevant) == 1
+            else "multi_chunk"
+        ),
 
-    print("\n\n" + "=" * 85)
-    print("FINAL RETRIEVAL PERFORMANCE COMPARISON")
-    print("=" * 85)
+        "candidate_pool_size": len(candidates),
 
-    metric_names = [
-        "precision@5",
-        "recall@5",
-        "recall@10",
-        "mrr@10"
+        "candidate_recall": candidate_recall,
+
+        "relevant_chunk_diagnostics": relevant_diagnostics,
+
+        "query_expansion": {
+            "cache_hit": cache_hit,
+            "queries": expanded_queries,
+            "generation_seconds": expansion_time
+        },
+
+        "single_query": {
+            "retrieved_chunks": single_results,
+            "metrics": single_metrics,
+            "latency_seconds": single_time
+        },
+
+        "multi_query": {
+            "expanded_queries": expanded_queries,
+            "retrieved_chunks": multi_results,
+            "metrics": multi_metrics,
+            "local_latency_seconds": multi_time,
+            "latency_seconds": total_multi_time
+        },
+
+        "full_pipeline": {
+            "retrieved_chunks": final_results,
+            "production_top_5": production_results,
+            "metrics": full_metrics,
+            "reranking_seconds": rerank_time,
+            "local_latency_seconds": full_local_time,
+            "latency_seconds": total_full_time
+        },
+
+        "reranking_depth_experiments": depth_experiments
+    }
+
+
+# ============================================================
+# AGGREGATE METRICS
+# ============================================================
+
+def average(values):
+
+    valid_values = [
+        value for value in values
+        if value is not None
     ]
 
-    averages = {}
+    if not valid_values:
+        return None
 
-    for name, results in configurations.items():
+    return float(np.mean(valid_values))
 
-        averages[name] = {}
 
-        for metric in metric_names:
+def calculate_group_metrics(details):
+
+    if not details:
+        return {}
+
+    results = {}
+
+    for name, key in CONFIGURATIONS.items():
+
+        results[name] = {}
+
+        for metric in METRIC_NAMES:
 
             values = [
-                result[metric]
-                for result in results
+                item[key]["metrics"][metric]
+                for item in details
             ]
 
-            averages[name][metric] = float(
-                np.mean(values)
-            )
+            results[name][metric] = average(values)
+
+    return results
+
+
+def print_metric_table(title, details):
+
+    if not details:
+        return
+
+    averages = calculate_group_metrics(details)
+
+    print("\n" + "=" * 85)
+    print(f"{title} ({len(details)} questions)")
+    print("=" * 85)
 
     print(
         f"\n{'Configuration':<25}"
@@ -799,52 +1246,273 @@ def main():
 
     print("=" * 85)
 
-    # ----------------------------------------------
-    # AVERAGE CANDIDATE RECALL
-    # ----------------------------------------------
 
-    average_candidate_recall = float(
-        np.mean(candidate_recalls)
+# ============================================================
+# QUESTION GROUP ANALYSIS
+# ============================================================
+
+def build_question_groups(details):
+
+    return {
+
+        "overall": details,
+
+        "original_questions": [
+            item for item in details
+            if item["question_group"] == "original"
+        ],
+
+        "additional_questions": [
+            item for item in details
+            if item["question_group"] == "additional"
+        ],
+
+        "single_chunk": [
+            item for item in details
+            if item["question_type"] == "single_chunk"
+        ],
+
+        "multi_chunk": [
+            item for item in details
+            if item["question_type"] == "multi_chunk"
+        ]
+    }
+
+
+# ============================================================
+# LATENCY ANALYSIS
+# ============================================================
+
+def calculate_latencies(details):
+
+    return {
+
+        "single_query_seconds": average([
+
+            item["single_query"]["latency_seconds"]
+            for item in details
+        ]),
+
+        "multi_query_local_seconds": average([
+
+            item["multi_query"]["local_latency_seconds"]
+            for item in details
+        ]),
+
+        "reranking_seconds": average([
+
+            item["full_pipeline"]["reranking_seconds"]
+            for item in details
+        ]),
+
+        "full_pipeline_local_seconds": average([
+
+            item["full_pipeline"]["local_latency_seconds"]
+            for item in details
+        ]),
+
+        "query_generation_seconds": average([
+
+            item["query_expansion"]["generation_seconds"]
+            for item in details
+        ]),
+
+        "multi_query_uncached_seconds": average([
+
+            item["multi_query"]["latency_seconds"]
+            for item in details
+        ]),
+
+        "full_pipeline_uncached_seconds": average([
+
+            item["full_pipeline"]["latency_seconds"]
+            for item in details
+        ])
+    }
+
+
+# ============================================================
+# FAILURE ANALYSIS
+# ============================================================
+
+def analyze_failures(details):
+
+    candidate_misses = []
+
+    top5_misses = []
+
+    partial_retrieval = []
+
+    top10_misses = []
+
+    for item in details:
+
+        question_id = item["id"]
+
+        metrics = item["full_pipeline"]["metrics"]
+
+        if item["candidate_recall"] < 1.0:
+            candidate_misses.append(question_id)
+
+        if metrics["recall@5"] == 0.0:
+            top5_misses.append(question_id)
+
+        elif metrics["recall@5"] < 1.0:
+            partial_retrieval.append(question_id)
+
+        if metrics["recall@10"] == 0.0:
+            top10_misses.append(question_id)
+
+    return {
+        "incomplete_candidate_recall": candidate_misses,
+        "complete_top5_misses": top5_misses,
+        "partial_top5_retrieval": partial_retrieval,
+        "complete_top10_misses": top10_misses
+    }
+
+
+# ============================================================
+# FINAL REPORT GENERATION
+# ============================================================
+
+def generate_report(
+    dataset,
+    dataset_name,
+    details,
+    signature
+):
+
+    groups = build_question_groups(details)
+
+    group_results = {}
+
+    group_titles = {
+        "overall": "OVERALL RETRIEVAL PERFORMANCE",
+        "original_questions": "ORIGINAL QUESTIONS",
+        "additional_questions": "ADDITIONAL QUESTIONS",
+        "single_chunk": "SINGLE-CHUNK QUESTIONS",
+        "multi_chunk": "MULTI-CHUNK QUESTIONS"
+    }
+
+    for group_name, group_details in groups.items():
+
+        if not group_details:
+            continue
+
+        print_metric_table(
+            group_titles[group_name],
+            group_details
+        )
+
+        group_results[group_name] = {
+
+            "question_count": len(group_details),
+
+            "metrics": calculate_group_metrics(
+                group_details
+            ),
+
+            "average_candidate_recall": average([
+
+                item["candidate_recall"]
+                for item in group_details
+            ])
+        }
+
+    # --------------------------------------------------------
+    # CANDIDATE RECALL
+    # --------------------------------------------------------
+
+    candidate_recall = average([
+        item["candidate_recall"]
+        for item in details
+    ])
+
+    print("\n========== CANDIDATE RETRIEVAL ==========")
+
+    print(
+        f"Average candidate recall: "
+        f"{candidate_recall:.4f}"
     )
 
     print(
-        f"\nAverage candidate recall: "
-        f"{average_candidate_recall:.4f}"
+        "Average candidate pool size:",
+        round(
+            average([
+                item["candidate_pool_size"]
+                for item in details
+            ]),
+            2
+        )
     )
 
-    # ----------------------------------------------
-    # AVERAGE LATENCY
-    # ----------------------------------------------
+    # --------------------------------------------------------
+    # CACHE STATISTICS
+    # --------------------------------------------------------
 
-    average_latencies = {
+    cache_hits = sum(
+        item["query_expansion"]["cache_hit"]
+        for item in details
+    )
 
-        "Single-query hybrid": float(
-            np.mean(single_latencies)
-        ),
+    generated = len(details) - cache_hits
 
-        "Multi-query RRF": float(
-            np.mean(multi_latencies)
-        ),
+    print("\n========== QUERY CACHE ==========")
+    print("Cache hits:", cache_hits)
+    print("Generated expansions:", generated)
 
-        "Full pipeline": float(
-            np.mean(full_latencies)
-        )
-    }
+    # --------------------------------------------------------
+    # LATENCY
+    # --------------------------------------------------------
 
-    print("\nAverage latency:")
+    latencies = calculate_latencies(details)
 
-    for name, latency in average_latencies.items():
-        print(f"{name}: {latency:.3f}s")
+    print("\n========== AVERAGE LATENCY ==========")
 
-    # ==================================================
-    # SAVE RESULTS
-    # ==================================================
+    for name, value in latencies.items():
 
-    report = {
+        if value is None:
+            print(f"{name}: N/A")
+        else:
+            print(f"{name}: {value:.4f}s")
+
+    # --------------------------------------------------------
+    # FAILURE ANALYSIS
+    # --------------------------------------------------------
+
+    failures = analyze_failures(details)
+
+    print("\n========== FAILURE ANALYSIS ==========")
+
+    print(
+        "Incomplete candidate recall:",
+        failures["incomplete_candidate_recall"]
+    )
+
+    print(
+        "Complete top-5 misses:",
+        failures["complete_top5_misses"]
+    )
+
+    print(
+        "Partial top-5 retrieval:",
+        failures["partial_top5_retrieval"]
+    )
+
+    print(
+        "Complete top-10 misses:",
+        failures["complete_top10_misses"]
+    )
+
+    return {
 
         "document": dataset["document"],
 
-        "total_questions": len(questions),
+        "dataset": dataset_name,
+
+        "total_questions": len(details),
+
+        "configuration": signature,
 
         "candidate_k": CANDIDATE_K,
 
@@ -852,32 +1520,218 @@ def main():
 
         "production_k": FINAL_K,
 
-        "reranking_depths_tested": RERANK_DEPTHS,
+        "averages": group_results["overall"]["metrics"],
 
-        "averages": averages,
+        "group_results": group_results,
 
-        "average_candidate_recall": average_candidate_recall,
+        "average_candidate_recall": candidate_recall,
 
-        "average_latencies": average_latencies,
+        "average_latencies": latencies,
 
-        "details": detailed_results
+        "cache_statistics": {
+            "cache_hits": cache_hits,
+            "generated_expansions": generated
+        },
+
+        "failure_analysis": failures,
+
+        "details": details
     }
 
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
 
-        json.dump(
-            report,
-            file,
-            indent=4
+# ============================================================
+# MAIN EVALUATION
+# ============================================================
+
+def main():
+
+    args = parse_arguments()
+
+    dataset_name = args.dataset
+
+    output_path = (
+        EVALUATION_DIR /
+        f"results_{dataset_name}.json"
+    )
+
+    checkpoint_path = (
+        EVALUATION_DIR /
+        f"checkpoint_{dataset_name}.json"
+    )
+
+    print("\n" + "=" * 85)
+    print("DOCUMIND RETRIEVAL EVALUATION")
+    print("=" * 85)
+
+    # --------------------------------------------------------
+    # 1. LOAD DATASET
+    # --------------------------------------------------------
+
+    dataset = load_dataset(dataset_name)
+
+    questions = dataset["questions"]
+
+    # --------------------------------------------------------
+    # 2. LOAD DOCUMENT
+    # --------------------------------------------------------
+
+    document, document_path = load_document()
+
+    validate_document(
+        document,
+        questions
+    )
+
+    # --------------------------------------------------------
+    # 3. LOAD QUERY CACHE
+    # --------------------------------------------------------
+
+    cache = load_query_cache()
+
+    # --------------------------------------------------------
+    # 4. LOAD CHECKPOINT
+    # --------------------------------------------------------
+
+    signature = build_experiment_signature(
+        dataset_name,
+        document_path,
+        args.diagnostics
+    )
+
+    detailed_results = load_checkpoint(
+        checkpoint_path,
+        signature,
+        fresh=args.fresh or args.refresh_queries
+    )
+
+    completed_ids = {
+        item["id"] for item in detailed_results
+    }
+
+    expected_ids = {
+        item["id"] for item in questions
+    }
+
+    if (
+        len(completed_ids) != len(detailed_results)
+        or not completed_ids.issubset(expected_ids)
+    ):
+
+        raise ValueError(
+            "Invalid checkpoint. Restart with --fresh."
         )
 
-    print("\nEvaluation completed.")
-    print("Results saved to:", OUTPUT_PATH)
+    print(
+        "Remaining questions:",
+        len(questions) - len(completed_ids)
+    )
 
+    # --------------------------------------------------------
+    # 5. LOAD MODELS
+    # --------------------------------------------------------
 
-# ==================================================
-# ENTRY POINT
-# ==================================================
+    if len(completed_ids) < len(questions):
+
+        print("\nLoading models...")
+
+        model = load_embedding_model()
+
+        reranker = CrossEncoder(RERANKER_NAME)
+
+        print("Models loaded successfully.")
+
+        warmup_models(model, reranker)
+
+    # --------------------------------------------------------
+    # 6. EVALUATION LOOP
+    # --------------------------------------------------------
+
+    try:
+
+        for position, question_data in enumerate(
+            questions,
+            start=1
+        ):
+
+            question_id = question_data["id"]
+
+            if question_id in completed_ids:
+                continue
+
+            print("\n" + "=" * 85)
+
+            print(
+                f"{position}/{len(questions)} | "
+                f"{question_id}: "
+                f"{question_data['question']}"
+            )
+
+            print("=" * 85)
+
+            result = evaluate_question(
+                question_data,
+                document,
+                model,
+                reranker,
+                cache,
+                args
+            )
+
+            detailed_results.append(result)
+
+            completed_ids.add(question_id)
+
+            # Save progress after every question
+            save_checkpoint(
+                checkpoint_path,
+                signature,
+                detailed_results
+            )
+
+            print(
+                f"Progress saved: "
+                f"{len(detailed_results)}/{len(questions)}"
+            )
+
+    except KeyboardInterrupt:
+
+        print("\nEvaluation interrupted.")
+        print("Completed questions have been preserved.")
+        print("Run again to resume.")
+
+        return
+
+    # --------------------------------------------------------
+    # 7. GENERATE FINAL REPORT
+    # --------------------------------------------------------
+
+    detailed_results.sort(
+        key=lambda item: int(item["id"][1:])
+    )
+
+    report = generate_report(
+        dataset,
+        dataset_name,
+        detailed_results,
+        signature
+    )
+
+    # --------------------------------------------------------
+    # 8. SAVE RESULTS
+    # --------------------------------------------------------
+
+    save_json(output_path, report)
+
+    # Remove checkpoint only after successful completion
+    if checkpoint_path.exists():
+        checkpoint_path.unlink()
+
+    print("\n" + "=" * 85)
+    print("EVALUATION COMPLETED SUCCESSFULLY")
+    print("=" * 85)
+
+    print("Results saved to:", output_path)
+
 
 if __name__ == "__main__":
     main()
