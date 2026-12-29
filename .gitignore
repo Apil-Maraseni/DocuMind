@@ -1,5 +1,79 @@
-venv/
-.env
-# Python cache
+# ==================================================
+# Python cache and compiled files
+# ==================================================
 __pycache__/
 *.py[cod]
+*$py.class
+*.pyd
+*.egg-info/
+
+# ==================================================
+# Virtual environments
+# ==================================================
+venv/
+.venv/
+env/
+
+# ==================================================
+# Environment variables and credentials
+# ==================================================
+.env
+.env.*
+!.env.example
+
+# ==================================================
+# Uploaded documents and processed data
+# ==================================================
+data/documents/
+data/processed/
+data/uploads/
+
+# ==================================================
+# Evaluation caches and checkpoints
+# ==================================================
+evaluation/*_cache.json
+evaluation/*checkpoint*.json
+evaluation/*.tmp
+
+# ==================================================
+# Temporary debugging outputs
+# ==================================================
+ground_truth_output.txt
+ground_truth_part*.txt
+relevant_chunks.txt
+
+# ==================================================
+# Testing and coverage
+# ==================================================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==================================================
+# Frontend dependencies and builds
+# ==================================================
+node_modules/
+dist/
+build/
+.vite/
+
+# ==================================================
+# IDE and editor files
+# ==================================================
+.vscode/
+.idea/
+
+# ==================================================
+# Operating system files
+# ==================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==================================================
+# Logs and temporary files
+# ==================================================
+*.log
+*.tmp
+*.bak
+*.swp
