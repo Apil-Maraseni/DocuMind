@@ -10,7 +10,7 @@ from src.text_splitter import chunk_pages
 from src.embeddings import load_embedding_model, generate_embeddings
 from src.hybrid_retriever import hybrid_retrieve
 
-from evaluation import (
+from evaluation.legacy_metrics import (
     ground_truth,
     precision_at_k,
     recall_at_k,

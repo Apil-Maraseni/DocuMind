@@ -38,8 +38,7 @@ for q in queries:
 
 candidates = list(candidate_dict.values())
 
-from evaluation import ground_truth
-
+from evaluation.legacy_metrics import ground_truth
 relevant = set(ground_truth[query])
 
 candidate_indices = {
@@ -86,8 +85,7 @@ for result, score in ranked[:10]:
     )
     print(result["text"][:400])
 
-from evaluation import ground_truth
-
+from evaluation.legacy_metrics import ground_truth
 relevant = set(ground_truth[query])
 
 retrieved_top5 = {
