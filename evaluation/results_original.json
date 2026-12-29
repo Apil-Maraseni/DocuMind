@@ -1,0 +1,3008 @@
+{
+    "document": "Sample.pdf",
+    "dataset": "original",
+    "total_questions": 25,
+    "configuration": {
+        "version": 2,
+        "dataset": "original",
+        "dataset_fingerprint": "b60929c3c95ed93a64f74a131aa85acfe0106717503f1765fa7fd40ddd16eb69",
+        "document_fingerprint": "09b1a9814671c8b502233d0a1582c15075052c8e8e0d6749c2f9ae0c45651bb3",
+        "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+        "candidate_k": 75,
+        "metric_k": 10,
+        "final_k": 5,
+        "diagnostics": false,
+        "script_fingerprint": "924002156ef2d5dab8e19dabfc40a919b471a2e1b90a7c4a3ad23bc4013d7660",
+        "retriever_fingerprint": "1f238d7bba559e7eaa6ec1fa3d55fcdde69ff7e394ff08bc91481e48250b5eca",
+        "expansion_fingerprint": "6a952a59c869cb6a3837e4f419323227126874f2d98a0104b81d0b7ae43644ef",
+        "embedding_fingerprint": "7be374bd75704f157ecd3d7294f5f33500537725601aab2c7883b3ade4f56c31"
+    },
+    "candidate_k": 75,
+    "metric_k": 10,
+    "production_k": 5,
+    "averages": {
+        "Single-query hybrid": {
+            "precision@5": 0.21600000000000003,
+            "recall@5": 0.88,
+            "recall@10": 0.92,
+            "mrr@10": 0.718
+        },
+        "Multi-query RRF": {
+            "precision@5": 0.184,
+            "recall@5": 0.74,
+            "recall@10": 0.78,
+            "mrr@10": 0.699047619047619
+        },
+        "Full pipeline": {
+            "precision@5": 0.23200000000000004,
+            "recall@5": 0.92,
+            "recall@10": 0.92,
+            "mrr@10": 0.8866666666666666
+        }
+    },
+    "group_results": {
+        "overall": {
+            "question_count": 25,
+            "metrics": {
+                "Single-query hybrid": {
+                    "precision@5": 0.21600000000000003,
+                    "recall@5": 0.88,
+                    "recall@10": 0.92,
+                    "mrr@10": 0.718
+                },
+                "Multi-query RRF": {
+                    "precision@5": 0.184,
+                    "recall@5": 0.74,
+                    "recall@10": 0.78,
+                    "mrr@10": 0.699047619047619
+                },
+                "Full pipeline": {
+                    "precision@5": 0.23200000000000004,
+                    "recall@5": 0.92,
+                    "recall@10": 0.92,
+                    "mrr@10": 0.8866666666666666
+                }
+            },
+            "average_candidate_recall": 1.0
+        },
+        "original_questions": {
+            "question_count": 25,
+            "metrics": {
+                "Single-query hybrid": {
+                    "precision@5": 0.21600000000000003,
+                    "recall@5": 0.88,
+                    "recall@10": 0.92,
+                    "mrr@10": 0.718
+                },
+                "Multi-query RRF": {
+                    "precision@5": 0.184,
+                    "recall@5": 0.74,
+                    "recall@10": 0.78,
+                    "mrr@10": 0.699047619047619
+                },
+                "Full pipeline": {
+                    "precision@5": 0.23200000000000004,
+                    "recall@5": 0.92,
+                    "recall@10": 0.92,
+                    "mrr@10": 0.8866666666666666
+                }
+            },
+            "average_candidate_recall": 1.0
+        },
+        "single_chunk": {
+            "question_count": 18,
+            "metrics": {
+                "Single-query hybrid": {
+                    "precision@5": 0.1888888888888889,
+                    "recall@5": 0.9444444444444444,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.6916666666666667
+                },
+                "Multi-query RRF": {
+                    "precision@5": 0.15555555555555559,
+                    "recall@5": 0.7777777777777778,
+                    "recall@10": 0.8333333333333334,
+                    "mrr@10": 0.6653439153439153
+                },
+                "Full pipeline": {
+                    "precision@5": 0.1888888888888889,
+                    "recall@5": 0.9444444444444444,
+                    "recall@10": 0.9444444444444444,
+                    "mrr@10": 0.8425925925925926
+                }
+            },
+            "average_candidate_recall": 1.0
+        },
+        "multi_chunk": {
+            "question_count": 7,
+            "metrics": {
+                "Single-query hybrid": {
+                    "precision@5": 0.2857142857142857,
+                    "recall@5": 0.7142857142857143,
+                    "recall@10": 0.7142857142857143,
+                    "mrr@10": 0.7857142857142857
+                },
+                "Multi-query RRF": {
+                    "precision@5": 0.2571428571428572,
+                    "recall@5": 0.6428571428571429,
+                    "recall@10": 0.6428571428571429,
+                    "mrr@10": 0.7857142857142857
+                },
+                "Full pipeline": {
+                    "precision@5": 0.34285714285714286,
+                    "recall@5": 0.8571428571428571,
+                    "recall@10": 0.8571428571428571,
+                    "mrr@10": 1.0
+                }
+            },
+            "average_candidate_recall": 1.0
+        }
+    },
+    "average_candidate_recall": 1.0,
+    "average_latencies": {
+        "single_query_seconds": 0.02217657600012899,
+        "multi_query_local_seconds": 0.0696113439999317,
+        "reranking_seconds": 1.0929962520001573,
+        "full_pipeline_local_seconds": 1.162607596000089,
+        "query_generation_seconds": 4.3491320480001745,
+        "multi_query_uncached_seconds": 4.418743392000106,
+        "full_pipeline_uncached_seconds": 5.511739644000263
+    },
+    "cache_statistics": {
+        "cache_hits": 0,
+        "generated_expansions": 25
+    },
+    "failure_analysis": {
+        "incomplete_candidate_recall": [],
+        "complete_top5_misses": [
+            "Q15"
+        ],
+        "partial_top5_retrieval": [
+            "Q03",
+            "Q04"
+        ],
+        "complete_top10_misses": [
+            "Q15"
+        ]
+    },
+    "details": [
+        {
+            "id": "Q01",
+            "question": "What is the general objective of the project?",
+            "relevant_chunks": [
+                39
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 108,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 39,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 3,
+                    "rrf_score": 0.11274738758273918,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.202104568481445
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What is the general objective of the project?",
+                    "What is the primary objective of the landslide susceptibility project?",
+                    "Could you state the main goal of the landslide susceptibility project?",
+                    "What are the overarching objectives of the landslide susceptibility study?"
+                ],
+                "generation_seconds": 11.523015000000669
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    3,
+                    61,
+                    63,
+                    4,
+                    39,
+                    42,
+                    46,
+                    50,
+                    142,
+                    143
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.2
+                },
+                "latency_seconds": 0.013494300001184456
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What is the general objective of the project?",
+                    "What is the primary objective of the landslide susceptibility project?",
+                    "Could you state the main goal of the landslide susceptibility project?",
+                    "What are the overarching objectives of the landslide susceptibility study?"
+                ],
+                "retrieved_chunks": [
+                    42,
+                    46,
+                    39,
+                    0,
+                    134,
+                    43,
+                    142,
+                    143,
+                    137,
+                    31
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.3333333333333333
+                },
+                "local_latency_seconds": 0.08342539999830478,
+                "latency_seconds": 11.606440399998974
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    39,
+                    63,
+                    61,
+                    142,
+                    62,
+                    46,
+                    8,
+                    109,
+                    51,
+                    50
+                ],
+                "production_top_5": [
+                    39,
+                    63,
+                    61,
+                    142,
+                    62
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1759818000009545,
+                "local_latency_seconds": 1.2594071999992593,
+                "latency_seconds": 12.782422199999928
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q02",
+            "question": "Why was Ilam District selected as the study area?",
+            "relevant_chunks": [
+                65
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 96,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 65,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.130098293503899,
+                    "rerank_rank": 1,
+                    "rerank_score": 7.175098419189453
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "Why was Ilam District selected as the study area?",
+                    "What was the rationale for choosing Ilam District as the study area for landslide susceptibility?",
+                    "For what reasons was Ilam District designated as the study location regarding landslide susceptibility?",
+                    "What justified the selection of Ilam District as the study site for landslide susceptibility?"
+                ],
+                "generation_seconds": 4.909693100000368
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    65,
+                    35,
+                    25,
+                    37,
+                    38,
+                    36,
+                    69,
+                    66,
+                    143,
+                    40
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.018377400001554633
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "Why was Ilam District selected as the study area?",
+                    "What was the rationale for choosing Ilam District as the study area for landslide susceptibility?",
+                    "For what reasons was Ilam District designated as the study location regarding landslide susceptibility?",
+                    "What justified the selection of Ilam District as the study site for landslide susceptibility?"
+                ],
+                "retrieved_chunks": [
+                    65,
+                    37,
+                    143,
+                    40,
+                    35,
+                    46,
+                    42,
+                    39,
+                    140,
+                    38
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.07416399999965506,
+                "latency_seconds": 4.983857100000023
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    65,
+                    37,
+                    38,
+                    40,
+                    25,
+                    140,
+                    42,
+                    46,
+                    6,
+                    45
+                ],
+                "production_top_5": [
+                    65,
+                    37,
+                    38,
+                    40,
+                    25
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1456190999997489,
+                "local_latency_seconds": 1.219783099999404,
+                "latency_seconds": 6.129476199999772
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q03",
+            "question": "What are the major rivers in Ilam District?",
+            "relevant_chunks": [
+                67,
+                68
+            ],
+            "question_group": "original",
+            "question_type": "multi_chunk",
+            "candidate_pool_size": 91,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 67,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 2,
+                    "rrf_score": 0.1277849651230138,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.151834487915039
+                },
+                {
+                    "chunk_index": 68,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 13,
+                    "rrf_score": 0.10719594913400501,
+                    "rerank_rank": 27,
+                    "rerank_score": -7.996959686279297
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What are the major rivers in Ilam District?",
+                    "Which major rivers flow through Ilam District?",
+                    "Name the principal rivers of Ilam District.",
+                    "What are the primary rivers located in Ilam District?"
+                ],
+                "generation_seconds": 0.7136207000003196
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    35,
+                    67,
+                    38,
+                    37,
+                    34,
+                    143,
+                    69,
+                    65,
+                    66,
+                    70
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 0.5,
+                    "recall@10": 0.5,
+                    "mrr@10": 0.5
+                },
+                "latency_seconds": 0.015420800000356394
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What are the major rivers in Ilam District?",
+                    "Which major rivers flow through Ilam District?",
+                    "Name the principal rivers of Ilam District.",
+                    "What are the primary rivers located in Ilam District?"
+                ],
+                "retrieved_chunks": [
+                    35,
+                    67,
+                    37,
+                    38,
+                    65,
+                    70,
+                    66,
+                    143,
+                    34,
+                    69
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 0.5,
+                    "recall@10": 0.5,
+                    "mrr@10": 0.5
+                },
+                "local_latency_seconds": 0.06074080000144022,
+                "latency_seconds": 0.7743615000017599
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    67,
+                    35,
+                    37,
+                    70,
+                    69,
+                    38,
+                    6,
+                    34,
+                    36,
+                    65
+                ],
+                "production_top_5": [
+                    67,
+                    35,
+                    37,
+                    70,
+                    69
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 0.5,
+                    "recall@10": 0.5,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9352359000004071,
+                "local_latency_seconds": 0.9959767000018473,
+                "latency_seconds": 1.709597400002167
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q04",
+            "question": "What datasets were collected for landslide susceptibility mapping?",
+            "relevant_chunks": [
+                71,
+                72
+            ],
+            "question_group": "original",
+            "question_type": "multi_chunk",
+            "candidate_pool_size": 89,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 71,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.12739740665342691,
+                    "rerank_rank": 1,
+                    "rerank_score": 9.119146347045898
+                },
+                {
+                    "chunk_index": 72,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 41,
+                    "rrf_score": 0.08142071341697082,
+                    "rerank_rank": 43,
+                    "rerank_score": 1.0390452146530151
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What datasets were collected for landslide susceptibility mapping?",
+                    "What data sources were utilized for landslide susceptibility mapping?",
+                    "Which datasets were gathered to create landslide susceptibility maps?",
+                    "What information and data layers were compiled for landslide susceptibility mapping?"
+                ],
+                "generation_seconds": 4.293396699998993
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    71,
+                    64,
+                    105,
+                    95,
+                    119,
+                    113,
+                    6,
+                    41,
+                    44,
+                    33
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 0.5,
+                    "recall@10": 0.5,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.019516800000928924
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What datasets were collected for landslide susceptibility mapping?",
+                    "What data sources were utilized for landslide susceptibility mapping?",
+                    "Which datasets were gathered to create landslide susceptibility maps?",
+                    "What information and data layers were compiled for landslide susceptibility mapping?"
+                ],
+                "retrieved_chunks": [
+                    71,
+                    95,
+                    64,
+                    41,
+                    6,
+                    105,
+                    33,
+                    129,
+                    39,
+                    31
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 0.5,
+                    "recall@10": 0.5,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.052675400000225636,
+                "latency_seconds": 4.346072099999219
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    71,
+                    64,
+                    95,
+                    6,
+                    113,
+                    139,
+                    45,
+                    105,
+                    118,
+                    119
+                ],
+                "production_top_5": [
+                    71,
+                    64,
+                    95,
+                    6,
+                    113
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 0.5,
+                    "recall@10": 0.5,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9986513999992894,
+                "local_latency_seconds": 1.051326799999515,
+                "latency_seconds": 5.3447234999985085
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q05",
+            "question": "Which coordinate reference system was used in the study?",
+            "relevant_chunks": [
+                91
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 97,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 91,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13037909836065575,
+                    "rerank_rank": 1,
+                    "rerank_score": 7.387584686279297
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "Which coordinate reference system was used in the study?",
+                    "What coordinate reference system was utilized in the research?",
+                    "Which spatial reference system was applied in the study?",
+                    "What coordinate reference system was adopted for the study?"
+                ],
+                "generation_seconds": 3.730569400000604
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    91,
+                    15,
+                    74,
+                    76,
+                    83,
+                    87,
+                    81,
+                    73,
+                    84,
+                    79
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.01803229999859468
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "Which coordinate reference system was used in the study?",
+                    "What coordinate reference system was utilized in the research?",
+                    "Which spatial reference system was applied in the study?",
+                    "What coordinate reference system was adopted for the study?"
+                ],
+                "retrieved_chunks": [
+                    91,
+                    15,
+                    73,
+                    74,
+                    76,
+                    87,
+                    81,
+                    83,
+                    84,
+                    31
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.06169409999893105,
+                "latency_seconds": 3.7922634999995353
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    91,
+                    6,
+                    15,
+                    84,
+                    82,
+                    89,
+                    73,
+                    95,
+                    81,
+                    77
+                ],
+                "production_top_5": [
+                    91,
+                    6,
+                    15,
+                    84,
+                    82
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.0029794999991282,
+                "local_latency_seconds": 1.0646735999980592,
+                "latency_seconds": 4.795242999998663
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q06",
+            "question": "Which resampling methods were used for categorical and continuous raster data?",
+            "relevant_chunks": [
+                92
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 92,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 92,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13114754098360656,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.909080505371094
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "Which resampling methods were used for categorical and continuous raster data?",
+                    "What resampling methods were utilized for continuous and categorical raster data?",
+                    "For categorical and continuous raster data, which resampling techniques were applied?",
+                    "Which approaches for resampling were employed on continuous and categorical raster datasets?"
+                ],
+                "generation_seconds": 1.5415152999994461
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    92,
+                    89,
+                    73,
+                    94,
+                    15,
+                    97,
+                    105,
+                    113,
+                    46,
+                    141
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.01615709999896353
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "Which resampling methods were used for categorical and continuous raster data?",
+                    "What resampling methods were utilized for continuous and categorical raster data?",
+                    "For categorical and continuous raster data, which resampling techniques were applied?",
+                    "Which approaches for resampling were employed on continuous and categorical raster datasets?"
+                ],
+                "retrieved_chunks": [
+                    92,
+                    89,
+                    15,
+                    94,
+                    73,
+                    97,
+                    105,
+                    113,
+                    91,
+                    46
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.06260740000107035,
+                "latency_seconds": 1.6041227000005165
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    92,
+                    89,
+                    91,
+                    46,
+                    94,
+                    105,
+                    113,
+                    15,
+                    73,
+                    64
+                ],
+                "production_top_5": [
+                    92,
+                    89,
+                    91,
+                    46,
+                    94
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1477154000003793,
+                "local_latency_seconds": 1.2103228000014497,
+                "latency_seconds": 2.751838100000896
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q07",
+            "question": "What does the Topographic Wetness Index measure?",
+            "relevant_chunks": [
+                78,
+                79
+            ],
+            "question_group": "original",
+            "question_type": "multi_chunk",
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 78,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 2,
+                    "rrf_score": 0.1295694727741264,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.408407211303711
+                },
+                {
+                    "chunk_index": 79,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13035430988894764,
+                    "rerank_rank": 2,
+                    "rerank_score": 6.665831089019775
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What does the Topographic Wetness Index measure?",
+                    "What is the measurement purpose of the Topographic Wetness Index?",
+                    "How does the Topographic Wetness Index quantify hydrological conditions?",
+                    "What parameters are evaluated by the Topographic Wetness Index?"
+                ],
+                "generation_seconds": 3.0496070999997755
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    79,
+                    78,
+                    14,
+                    25,
+                    81,
+                    80,
+                    115,
+                    86,
+                    71,
+                    73
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.01942330000019865
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What does the Topographic Wetness Index measure?",
+                    "What is the measurement purpose of the Topographic Wetness Index?",
+                    "How does the Topographic Wetness Index quantify hydrological conditions?",
+                    "What parameters are evaluated by the Topographic Wetness Index?"
+                ],
+                "retrieved_chunks": [
+                    79,
+                    78,
+                    14,
+                    81,
+                    80,
+                    25,
+                    71,
+                    115,
+                    86,
+                    74
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.059169399999518646,
+                "latency_seconds": 3.108776499999294
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    78,
+                    79,
+                    80,
+                    115,
+                    81,
+                    14,
+                    6,
+                    71,
+                    25,
+                    74
+                ],
+                "production_top_5": [
+                    78,
+                    79,
+                    80,
+                    115,
+                    81
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9413907999987714,
+                "local_latency_seconds": 1.00056019999829,
+                "latency_seconds": 4.050167299998066
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q08",
+            "question": "What does the Topographic Ruggedness Index measure?",
+            "relevant_chunks": [
+                80
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 93,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 80,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 2,
+                    "rrf_score": 0.1280241935483871,
+                    "rerank_rank": 1,
+                    "rerank_score": 9.373266220092773
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What does the Topographic Ruggedness Index measure?",
+                    "How is the Topographic Ruggedness Index defined and measured?",
+                    "What does the Topographic Ruggedness Index quantify?",
+                    "Can you explain the measurement of the Topographic Ruggedness Index?"
+                ],
+                "generation_seconds": 0.9800888000008854
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    81,
+                    14,
+                    80,
+                    25,
+                    79,
+                    115,
+                    78,
+                    71,
+                    73,
+                    74
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.3333333333333333
+                },
+                "latency_seconds": 0.018024499999228283
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What does the Topographic Ruggedness Index measure?",
+                    "How is the Topographic Ruggedness Index defined and measured?",
+                    "What does the Topographic Ruggedness Index quantify?",
+                    "Can you explain the measurement of the Topographic Ruggedness Index?"
+                ],
+                "retrieved_chunks": [
+                    81,
+                    80,
+                    14,
+                    25,
+                    79,
+                    115,
+                    78,
+                    71,
+                    74,
+                    73
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.5
+                },
+                "local_latency_seconds": 0.0613575999996101,
+                "latency_seconds": 1.0414464000004955
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    80,
+                    81,
+                    78,
+                    79,
+                    115,
+                    14,
+                    71,
+                    25,
+                    6,
+                    74
+                ],
+                "production_top_5": [
+                    80,
+                    81,
+                    78,
+                    79,
+                    115
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9579699999994773,
+                "local_latency_seconds": 1.0193275999990874,
+                "latency_seconds": 1.9994163999999728
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q09",
+            "question": "Why are areas closer to roads more susceptible to landslides?",
+            "relevant_chunks": [
+                82
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 95,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 82,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 11,
+                    "rrf_score": 0.10049254698092691,
+                    "rerank_rank": 1,
+                    "rerank_score": 7.264390468597412
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "Why are areas closer to roads more susceptible to landslides?",
+                    "What causes areas adjacent to roads to exhibit higher landslide susceptibility?",
+                    "Why does proximity to roads increase landslide susceptibility in a given region?",
+                    "What are the reasons behind increased landslide susceptibility near roadways?"
+                ],
+                "generation_seconds": 2.254303900001105
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    34,
+                    83,
+                    37,
+                    82,
+                    43,
+                    136,
+                    133,
+                    116,
+                    41,
+                    39
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.25
+                },
+                "latency_seconds": 0.016304400000080932
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "Why are areas closer to roads more susceptible to landslides?",
+                    "What causes areas adjacent to roads to exhibit higher landslide susceptibility?",
+                    "Why does proximity to roads increase landslide susceptibility in a given region?",
+                    "What are the reasons behind increased landslide susceptibility near roadways?"
+                ],
+                "retrieved_chunks": [
+                    133,
+                    43,
+                    136,
+                    34,
+                    41,
+                    116,
+                    42,
+                    134,
+                    84,
+                    83
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 0.0,
+                    "mrr@10": 0.0
+                },
+                "local_latency_seconds": 0.06758909999916796,
+                "latency_seconds": 2.321893000000273
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    82,
+                    133,
+                    37,
+                    83,
+                    43,
+                    34,
+                    116,
+                    115,
+                    41,
+                    84
+                ],
+                "production_top_5": [
+                    82,
+                    133,
+                    37,
+                    83,
+                    43
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1662969999997586,
+                "local_latency_seconds": 1.2338860999989265,
+                "latency_seconds": 3.4881900000000314
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q10",
+            "question": "How can proximity to rivers influence landslide occurrence?",
+            "relevant_chunks": [
+                84
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 85,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 84,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.12985027763088314,
+                    "rerank_rank": 1,
+                    "rerank_score": 6.691009998321533
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "How can proximity to rivers influence landslide occurrence?",
+                    "What role does proximity to rivers play in landslide susceptibility?",
+                    "How does the distance to rivers affect landslide susceptibility?",
+                    "In what ways does proximity to rivers impact landslide susceptibility?"
+                ],
+                "generation_seconds": 5.35871380000026
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    84,
+                    43,
+                    71,
+                    116,
+                    140,
+                    83,
+                    133,
+                    40,
+                    65,
+                    46
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.1187543000014557
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "How can proximity to rivers influence landslide occurrence?",
+                    "What role does proximity to rivers play in landslide susceptibility?",
+                    "How does the distance to rivers affect landslide susceptibility?",
+                    "In what ways does proximity to rivers impact landslide susceptibility?"
+                ],
+                "retrieved_chunks": [
+                    84,
+                    43,
+                    71,
+                    133,
+                    116,
+                    42,
+                    138,
+                    136,
+                    68,
+                    6
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.16238280000106897,
+                "latency_seconds": 5.521096600001329
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    84,
+                    43,
+                    116,
+                    127,
+                    71,
+                    83,
+                    140,
+                    138,
+                    73,
+                    6
+                ],
+                "production_top_5": [
+                    84,
+                    43,
+                    116,
+                    127,
+                    71
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.8216124000009586,
+                "local_latency_seconds": 1.9839952000020276,
+                "latency_seconds": 7.342709000002287
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q11",
+            "question": "What is flow accumulation?",
+            "relevant_chunks": [
+                86
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 92,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 86,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 2,
+                    "rrf_score": 0.12983388313901273,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.073122024536133
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What is flow accumulation?",
+                    "How is flow accumulation defined",
+                    "What does flow accumulation mean",
+                    "Can you explain flow accumulation"
+                ],
+                "generation_seconds": 1.4276057999995828
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    87,
+                    86,
+                    90,
+                    78,
+                    116,
+                    26,
+                    68,
+                    133,
+                    15,
+                    71
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.5
+                },
+                "latency_seconds": 0.015950900000461843
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What is flow accumulation?",
+                    "How is flow accumulation defined",
+                    "What does flow accumulation mean",
+                    "Can you explain flow accumulation"
+                ],
+                "retrieved_chunks": [
+                    87,
+                    86,
+                    78,
+                    90,
+                    26,
+                    116,
+                    68,
+                    133,
+                    15,
+                    37
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.5
+                },
+                "local_latency_seconds": 0.05297190000055707,
+                "latency_seconds": 1.4805777000001399
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    86,
+                    87,
+                    116,
+                    15,
+                    90,
+                    26,
+                    78,
+                    127,
+                    6,
+                    138
+                ],
+                "production_top_5": [
+                    86,
+                    87,
+                    116,
+                    15,
+                    90
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.054084999999759,
+                "local_latency_seconds": 1.107056900000316,
+                "latency_seconds": 2.534662699999899
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q12",
+            "question": "What is the purpose of a landslide inventory map?",
+            "relevant_chunks": [
+                95,
+                96
+            ],
+            "question_group": "original",
+            "question_type": "multi_chunk",
+            "candidate_pool_size": 89,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 95,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 2,
+                    "rrf_score": 0.1287762416794675,
+                    "rerank_rank": 1,
+                    "rerank_score": 7.793730735778809
+                },
+                {
+                    "chunk_index": 96,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13114754098360656,
+                    "rerank_rank": 2,
+                    "rerank_score": 3.5874109268188477
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What is the purpose of a landslide inventory map?",
+                    "What is the objective of a landslide inventory map?",
+                    "Why do we create a landslide inventory map?",
+                    "What function does a landslide inventory map serve?"
+                ],
+                "generation_seconds": 4.601726000000781
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    96,
+                    95,
+                    73,
+                    72,
+                    84,
+                    64,
+                    31,
+                    26,
+                    30,
+                    43
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.02100620000055642
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What is the purpose of a landslide inventory map?",
+                    "What is the objective of a landslide inventory map?",
+                    "Why do we create a landslide inventory map?",
+                    "What function does a landslide inventory map serve?"
+                ],
+                "retrieved_chunks": [
+                    96,
+                    95,
+                    72,
+                    73,
+                    26,
+                    129,
+                    64,
+                    31,
+                    40,
+                    41
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.05790069999966363,
+                "latency_seconds": 4.6596267000004445
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    95,
+                    96,
+                    64,
+                    72,
+                    40,
+                    142,
+                    39,
+                    16,
+                    73,
+                    45
+                ],
+                "production_top_5": [
+                    95,
+                    96,
+                    64,
+                    72,
+                    40
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9620195999996213,
+                "local_latency_seconds": 1.019920299999285,
+                "latency_seconds": 5.621646300000066
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q13",
+            "question": "How does bootstrap aggregation work in Random Forest?",
+            "relevant_chunks": [
+                101
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 95,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 101,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13114754098360656,
+                    "rerank_rank": 1,
+                    "rerank_score": 5.4500250816345215
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "How does bootstrap aggregation work in Random Forest?",
+                    "What is the mechanism of bootstrap aggregation in Random Forest?",
+                    "How does bootstrap aggregation function within Random Forest?",
+                    "Explain the process of bootstrap aggregation in Random Forest."
+                ],
+                "generation_seconds": 7.613666200000807
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    101,
+                    98,
+                    17,
+                    27,
+                    123,
+                    125,
+                    124,
+                    138,
+                    45,
+                    28
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.016359100000045146
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "How does bootstrap aggregation work in Random Forest?",
+                    "What is the mechanism of bootstrap aggregation in Random Forest?",
+                    "How does bootstrap aggregation function within Random Forest?",
+                    "Explain the process of bootstrap aggregation in Random Forest."
+                ],
+                "retrieved_chunks": [
+                    101,
+                    98,
+                    17,
+                    123,
+                    27,
+                    125,
+                    107,
+                    102,
+                    138,
+                    126
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.05779400000028545,
+                "latency_seconds": 7.671460200001093
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    101,
+                    98,
+                    17,
+                    107,
+                    121,
+                    102,
+                    138,
+                    122,
+                    45,
+                    123
+                ],
+                "production_top_5": [
+                    101,
+                    98,
+                    17,
+                    107,
+                    121
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.0437873000009859,
+                "local_latency_seconds": 1.1015813000012713,
+                "latency_seconds": 8.715247500002079
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q14",
+            "question": "Why does Random Forest use random feature selection?",
+            "relevant_chunks": [
+                102
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 98,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 102,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 2,
+                    "rrf_score": 0.12582299838809002,
+                    "rerank_rank": 2,
+                    "rerank_score": 5.13103723526001
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "Why does Random Forest use random feature selection?",
+                    "What is the purpose of random feature selection in Random Forest?",
+                    "How does the Random Forest algorithm benefit from using random feature selection?",
+                    "Why does the Random Forest method employ random feature selection?"
+                ],
+                "generation_seconds": 7.5109589000003325
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    98,
+                    127,
+                    102,
+                    123,
+                    124,
+                    138,
+                    125,
+                    120,
+                    121,
+                    126
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.3333333333333333
+                },
+                "latency_seconds": 0.030232799999794224
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "Why does Random Forest use random feature selection?",
+                    "What is the purpose of random feature selection in Random Forest?",
+                    "How does the Random Forest algorithm benefit from using random feature selection?",
+                    "Why does the Random Forest method employ random feature selection?"
+                ],
+                "retrieved_chunks": [
+                    98,
+                    102,
+                    127,
+                    123,
+                    138,
+                    124,
+                    120,
+                    125,
+                    107,
+                    28
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.5
+                },
+                "local_latency_seconds": 0.07063250000101107,
+                "latency_seconds": 7.581591400001344
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    98,
+                    102,
+                    127,
+                    138,
+                    28,
+                    121,
+                    124,
+                    126,
+                    141,
+                    122
+                ],
+                "production_top_5": [
+                    98,
+                    102,
+                    127,
+                    138,
+                    28
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.5
+                },
+                "reranking_seconds": 1.1230905000011262,
+                "local_latency_seconds": 1.1937230000021373,
+                "latency_seconds": 8.70468190000247
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q15",
+            "question": "How does Random Forest generate its final prediction?",
+            "relevant_chunks": [
+                103
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 104,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 103,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 7,
+                    "rrf_score": 0.11378584369164736,
+                    "rerank_rank": 15,
+                    "rerank_score": -2.8530468940734863
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "How does Random Forest generate its final prediction?",
+                    "What is the mechanism behind Random Forest final prediction generation?",
+                    "How does the Random Forest algorithm compute its final output?",
+                    "In what way does Random Forest produce its ultimate prediction?"
+                ],
+                "generation_seconds": 5.15050169999995
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    98,
+                    111,
+                    103,
+                    126,
+                    107,
+                    123,
+                    124,
+                    27,
+                    120,
+                    125
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.3333333333333333
+                },
+                "latency_seconds": 0.02111250000052678
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "How does Random Forest generate its final prediction?",
+                    "What is the mechanism behind Random Forest final prediction generation?",
+                    "How does the Random Forest algorithm compute its final output?",
+                    "In what way does Random Forest produce its ultimate prediction?"
+                ],
+                "retrieved_chunks": [
+                    98,
+                    111,
+                    123,
+                    107,
+                    125,
+                    120,
+                    103,
+                    124,
+                    27,
+                    28
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.14285714285714285
+                },
+                "local_latency_seconds": 0.05662360000133049,
+                "latency_seconds": 5.20712530000128
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    98,
+                    111,
+                    126,
+                    122,
+                    28,
+                    120,
+                    107,
+                    125,
+                    123,
+                    124
+                ],
+                "production_top_5": [
+                    98,
+                    111,
+                    126,
+                    122,
+                    28
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 0.0,
+                    "mrr@10": 0.0
+                },
+                "reranking_seconds": 1.075675099998989,
+                "local_latency_seconds": 1.1322987000003195,
+                "latency_seconds": 6.282800400000269
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q16",
+            "question": "How was the dataset divided for Random Forest training and testing?",
+            "relevant_chunks": [
+                104
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 101,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 104,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 19,
+                    "rrf_score": 0.09136643208999223,
+                    "rerank_rank": 3,
+                    "rerank_score": 2.5893125534057617
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "How was the dataset divided for Random Forest training and testing?",
+                    "What data split ratios were used for training and testing the Random Forest model for landslide susceptibility?",
+                    "How did the researchers partition the dataset for the Random Forest training and testing phases of landslide susceptibility?",
+                    "In what proportion was the data divided to train and test the Random Forest algorithm in landslide susceptibility modeling?"
+                ],
+                "generation_seconds": 0.9362263999992138
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    123,
+                    124,
+                    104,
+                    112,
+                    16,
+                    28,
+                    101,
+                    97,
+                    98,
+                    27
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.3333333333333333
+                },
+                "latency_seconds": 0.018060399999740184
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "How was the dataset divided for Random Forest training and testing?",
+                    "What data split ratios were used for training and testing the Random Forest model for landslide susceptibility?",
+                    "How did the researchers partition the dataset for the Random Forest training and testing phases of landslide susceptibility?",
+                    "In what proportion was the data divided to train and test the Random Forest algorithm in landslide susceptibility modeling?"
+                ],
+                "retrieved_chunks": [
+                    98,
+                    138,
+                    128,
+                    129,
+                    6,
+                    119,
+                    120,
+                    97,
+                    126,
+                    45
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 0.0,
+                    "mrr@10": 0.0
+                },
+                "local_latency_seconds": 0.06598499999927299,
+                "latency_seconds": 1.0022113999984867
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    101,
+                    124,
+                    104,
+                    97,
+                    98,
+                    123,
+                    128,
+                    28,
+                    16,
+                    102
+                ],
+                "production_top_5": [
+                    101,
+                    124,
+                    104,
+                    97,
+                    98
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.3333333333333333
+                },
+                "reranking_seconds": 1.167676200000642,
+                "local_latency_seconds": 1.233661199999915,
+                "latency_seconds": 2.1698875999991287
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q17",
+            "question": "How does the gradient boosting mechanism work in XGBoost?",
+            "relevant_chunks": [
+                109
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 109,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13114754098360656,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.31248664855957
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "How does the gradient boosting mechanism work in XGBoost?",
+                    "What is the gradient boosting mechanism process in XGBoost?",
+                    "Explain how the gradient boosting mechanism operates within XGBoost.",
+                    "How does the gradient boosting mechanism function in XGBoost?"
+                ],
+                "generation_seconds": 2.6907678000006854
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    109,
+                    107,
+                    123,
+                    19,
+                    141,
+                    108,
+                    32,
+                    27,
+                    125,
+                    139
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.01591730000109237
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "How does the gradient boosting mechanism work in XGBoost?",
+                    "What is the gradient boosting mechanism process in XGBoost?",
+                    "Explain how the gradient boosting mechanism operates within XGBoost.",
+                    "How does the gradient boosting mechanism function in XGBoost?"
+                ],
+                "retrieved_chunks": [
+                    109,
+                    107,
+                    123,
+                    108,
+                    19,
+                    32,
+                    27,
+                    139,
+                    74,
+                    125
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.06216300000050978,
+                "latency_seconds": 2.752930800001195
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    109,
+                    107,
+                    32,
+                    19,
+                    123,
+                    108,
+                    110,
+                    139,
+                    113,
+                    114
+                ],
+                "production_top_5": [
+                    109,
+                    107,
+                    32,
+                    19,
+                    123
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9400698999997985,
+                "local_latency_seconds": 1.0022329000003083,
+                "latency_seconds": 3.6930007000009937
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q18",
+            "question": "How does regularization help XGBoost?",
+            "relevant_chunks": [
+                110
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 104,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 110,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13035430988894767,
+                    "rerank_rank": 1,
+                    "rerank_score": 7.50175142288208
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "How does regularization help XGBoost?",
+                    "What is the role of regularization in XGBoost",
+                    "In what ways does regularization improve XGBoost performance",
+                    "How does applying regularization affect XGBoost"
+                ],
+                "generation_seconds": 1.0735650999995414
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    110,
+                    109,
+                    107,
+                    19,
+                    108,
+                    124,
+                    125,
+                    123,
+                    122,
+                    28
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.019516399999702116
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "How does regularization help XGBoost?",
+                    "What is the role of regularization in XGBoost",
+                    "In what ways does regularization improve XGBoost performance",
+                    "How does applying regularization affect XGBoost"
+                ],
+                "retrieved_chunks": [
+                    110,
+                    109,
+                    107,
+                    108,
+                    123,
+                    19,
+                    139,
+                    124,
+                    125,
+                    112
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.05518549999942479,
+                "latency_seconds": 1.1287505999989662
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    110,
+                    109,
+                    107,
+                    128,
+                    124,
+                    108,
+                    112,
+                    123,
+                    138,
+                    139
+                ],
+                "production_top_5": [
+                    110,
+                    109,
+                    107,
+                    128,
+                    124
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1452299000011408,
+                "local_latency_seconds": 1.2004154000005656,
+                "latency_seconds": 2.273980500000107
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q19",
+            "question": "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+            "relevant_chunks": [
+                123,
+                128
+            ],
+            "question_group": "original",
+            "question_type": "multi_chunk",
+            "candidate_pool_size": 97,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 123,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 4,
+                    "rrf_score": 0.12198125312879413,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.494738578796387
+                },
+                {
+                    "chunk_index": 128,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.1285534077459646,
+                    "rerank_rank": 2,
+                    "rerank_score": 8.003625869750977
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+                    "What ROC-AUC validation scores were achieved by Random Forest and XGBoost for landslide susceptibility?",
+                    "How did Random Forest and XGBoost perform in validation using ROC-AUC scores for landslide susceptibility?",
+                    "What were the validation AUC-ROC metrics for XGBoost and Random Forest in landslide susceptibility?"
+                ],
+                "generation_seconds": 4.1685046999991755
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    123,
+                    120,
+                    128,
+                    27,
+                    124,
+                    7,
+                    121,
+                    28,
+                    112,
+                    138
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.013362499999857391
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+                    "What ROC-AUC validation scores were achieved by Random Forest and XGBoost for landslide susceptibility?",
+                    "How did Random Forest and XGBoost perform in validation using ROC-AUC scores for landslide susceptibility?",
+                    "What were the validation AUC-ROC metrics for XGBoost and Random Forest in landslide susceptibility?"
+                ],
+                "retrieved_chunks": [
+                    128,
+                    120,
+                    27,
+                    123,
+                    7,
+                    138,
+                    121,
+                    6,
+                    28,
+                    129
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.06962859999839566,
+                "latency_seconds": 4.238133299997571
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    123,
+                    128,
+                    120,
+                    7,
+                    124,
+                    121,
+                    138,
+                    112,
+                    27,
+                    122
+                ],
+                "production_top_5": [
+                    123,
+                    128,
+                    120,
+                    7,
+                    124
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1860859999997047,
+                "local_latency_seconds": 1.2557145999981003,
+                "latency_seconds": 5.424219299997276
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q20",
+            "question": "Which factors were most influential according to the SHAP analysis?",
+            "relevant_chunks": [
+                126
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 100,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 126,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.13036270386878532,
+                    "rerank_rank": 1,
+                    "rerank_score": 8.424989700317383
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "Which factors were most influential according to the SHAP analysis?",
+                    "What factors had the highest importance according to the SHAP analysis?",
+                    "Which variables were identified as most impactful by the SHAP analysis?",
+                    "According to the SHAP analysis, which features were the most influential?"
+                ],
+                "generation_seconds": 0.8978626999996777
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    126,
+                    114,
+                    106,
+                    22,
+                    138,
+                    99,
+                    46,
+                    41,
+                    44,
+                    83
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.01336780000019644
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "Which factors were most influential according to the SHAP analysis?",
+                    "What factors had the highest importance according to the SHAP analysis?",
+                    "Which variables were identified as most impactful by the SHAP analysis?",
+                    "According to the SHAP analysis, which features were the most influential?"
+                ],
+                "retrieved_chunks": [
+                    126,
+                    114,
+                    106,
+                    22,
+                    138,
+                    46,
+                    99,
+                    76,
+                    41,
+                    44
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.06819650000034017,
+                "latency_seconds": 0.9660592000000179
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    126,
+                    138,
+                    114,
+                    106,
+                    43,
+                    127,
+                    22,
+                    116,
+                    115,
+                    44
+                ],
+                "production_top_5": [
+                    126,
+                    138,
+                    114,
+                    106,
+                    43
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1478589000016655,
+                "local_latency_seconds": 1.2160554000020056,
+                "latency_seconds": 2.1139181000016833
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q21",
+            "question": "Which landslide conditioning factors were identified as dominant by both models?",
+            "relevant_chunks": [
+                127
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 83,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 127,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 11,
+                    "rrf_score": 0.10905673585771025,
+                    "rerank_rank": 1,
+                    "rerank_score": 6.779506206512451
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "Which landslide conditioning factors were identified as dominant by both models?",
+                    "What landslide conditioning factors were determined to be dominant by both models?",
+                    "Which variables for landslide conditioning were identified as primary by the two models?",
+                    "What key landslide conditioning factors were found to be dominant across both models?"
+                ],
+                "generation_seconds": 10.376022500000545
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    116,
+                    138,
+                    114,
+                    71,
+                    46,
+                    127,
+                    43,
+                    129,
+                    106,
+                    140
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.16666666666666666
+                },
+                "latency_seconds": 0.017014799999742536
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "Which landslide conditioning factors were identified as dominant by both models?",
+                    "What landslide conditioning factors were determined to be dominant by both models?",
+                    "Which variables for landslide conditioning were identified as primary by the two models?",
+                    "What key landslide conditioning factors were found to be dominant across both models?"
+                ],
+                "retrieved_chunks": [
+                    116,
+                    138,
+                    46,
+                    71,
+                    140,
+                    114,
+                    106,
+                    129,
+                    113,
+                    115
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 0.0,
+                    "mrr@10": 0.0
+                },
+                "local_latency_seconds": 0.07085349999942991,
+                "latency_seconds": 10.446875999999975
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    127,
+                    138,
+                    116,
+                    43,
+                    113,
+                    105,
+                    126,
+                    47,
+                    114,
+                    97
+                ],
+                "production_top_5": [
+                    127,
+                    138,
+                    116,
+                    43,
+                    113
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9589978000003612,
+                "local_latency_seconds": 1.029851299999791,
+                "latency_seconds": 11.405873800000336
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q22",
+            "question": "What are the five landslide susceptibility zones?",
+            "relevant_chunks": [
+                130
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 90,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 130,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.12905744000402913,
+                    "rerank_rank": 3,
+                    "rerank_score": 7.2998881340026855
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What are the five landslide susceptibility zones?",
+                    "What are the five zones of landslide susceptibility?",
+                    "Identify the five landslide susceptibility zones.",
+                    "Which five categories comprise landslide susceptibility zones?"
+                ],
+                "generation_seconds": 9.968794000000344
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    130,
+                    133,
+                    105,
+                    30,
+                    113,
+                    134,
+                    136,
+                    135,
+                    117,
+                    139
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.02073949999976321
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What are the five landslide susceptibility zones?",
+                    "What are the five zones of landslide susceptibility?",
+                    "Identify the five landslide susceptibility zones.",
+                    "Which five categories comprise landslide susceptibility zones?"
+                ],
+                "retrieved_chunks": [
+                    130,
+                    105,
+                    133,
+                    113,
+                    30,
+                    134,
+                    117,
+                    135,
+                    136,
+                    139
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.08652880000045116,
+                "latency_seconds": 10.055322800000795
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    105,
+                    113,
+                    130,
+                    41,
+                    117,
+                    133,
+                    7,
+                    135,
+                    30,
+                    139
+                ],
+                "production_top_5": [
+                    105,
+                    113,
+                    130,
+                    41,
+                    117
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 0.3333333333333333
+                },
+                "reranking_seconds": 1.0357058999998117,
+                "local_latency_seconds": 1.1222347000002628,
+                "latency_seconds": 11.091028700000606
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q23",
+            "question": "What are the main limitations of the developed models?",
+            "relevant_chunks": [
+                140,
+                141
+            ],
+            "question_group": "original",
+            "question_type": "multi_chunk",
+            "candidate_pool_size": 108,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 140,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.1258860483880364,
+                    "rerank_rank": 1,
+                    "rerank_score": 6.304974555969238
+                },
+                {
+                    "chunk_index": 141,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 18,
+                    "rrf_score": 0.09290244299746482,
+                    "rerank_rank": 2,
+                    "rerank_score": 3.4870870113372803
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What are the main limitations of the developed models?",
+                    "What primary limitations affect the developed landslide susceptibility models?",
+                    "What are the principal constraints of the developed landslide susceptibility models?",
+                    "Which shortcomings are associated with the developed landslide susceptibility models?"
+                ],
+                "generation_seconds": 1.1597196999991866
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    141,
+                    24,
+                    140,
+                    50,
+                    43,
+                    48,
+                    142,
+                    62,
+                    54,
+                    53
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.02116279999972903
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What are the main limitations of the developed models?",
+                    "What primary limitations affect the developed landslide susceptibility models?",
+                    "What are the principal constraints of the developed landslide susceptibility models?",
+                    "Which shortcomings are associated with the developed landslide susceptibility models?"
+                ],
+                "retrieved_chunks": [
+                    140,
+                    129,
+                    43,
+                    48,
+                    134,
+                    40,
+                    130,
+                    117,
+                    39,
+                    133
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 0.5,
+                    "recall@10": 0.5,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.048995700000887155,
+                "latency_seconds": 1.2087154000000737
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    140,
+                    141,
+                    33,
+                    137,
+                    24,
+                    118,
+                    55,
+                    46,
+                    61,
+                    39
+                ],
+                "production_top_5": [
+                    140,
+                    141,
+                    33,
+                    137,
+                    24
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.1332952000011574,
+                "local_latency_seconds": 1.1822909000020445,
+                "latency_seconds": 2.342010600001231
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q24",
+            "question": "What future enhancements were suggested for the project?",
+            "relevant_chunks": [
+                142
+            ],
+            "question_group": "original",
+            "question_type": "single_chunk",
+            "candidate_pool_size": 96,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 142,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 1,
+                    "rrf_score": 0.11916003568147873,
+                    "rerank_rank": 1,
+                    "rerank_score": 5.978498458862305
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What future enhancements were suggested for the project?",
+                    "What upcoming improvements were recommended for the project?",
+                    "Which future enhancements were proposed for the project?",
+                    "What future upgrades were suggested for the project?"
+                ],
+                "generation_seconds": 5.423918600001343
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    142,
+                    143,
+                    24,
+                    63,
+                    62,
+                    137,
+                    50,
+                    61,
+                    4,
+                    3
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "latency_seconds": 0.019301899999845773
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What future enhancements were suggested for the project?",
+                    "What upcoming improvements were recommended for the project?",
+                    "Which future enhancements were proposed for the project?",
+                    "What future upgrades were suggested for the project?"
+                ],
+                "retrieved_chunks": [
+                    142,
+                    143,
+                    63,
+                    50,
+                    62,
+                    137,
+                    24,
+                    61,
+                    52,
+                    51
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "local_latency_seconds": 0.08371429999897373,
+                "latency_seconds": 5.507632900000317
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    142,
+                    146,
+                    143,
+                    24,
+                    145,
+                    137,
+                    141,
+                    69,
+                    63,
+                    62
+                ],
+                "production_top_5": [
+                    142,
+                    146,
+                    143,
+                    24,
+                    145
+                ],
+                "metrics": {
+                    "precision@5": 0.2,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 1.075177700000495,
+                "local_latency_seconds": 1.1588919999994687,
+                "latency_seconds": 6.582810600000812
+            },
+            "reranking_depth_experiments": {}
+        },
+        {
+            "id": "Q25",
+            "question": "What are the main conclusions of the landslide susceptibility study?",
+            "relevant_chunks": [
+                138,
+                139
+            ],
+            "question_group": "original",
+            "question_type": "multi_chunk",
+            "candidate_pool_size": 87,
+            "candidate_recall": 1.0,
+            "relevant_chunk_diagnostics": [
+                {
+                    "chunk_index": 138,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 25,
+                    "rrf_score": 0.09000769362647865,
+                    "rerank_rank": 1,
+                    "rerank_score": 5.829740524291992
+                },
+                {
+                    "chunk_index": 139,
+                    "in_candidate_pool": true,
+                    "rrf_rank": 29,
+                    "rrf_score": 0.08838714151663182,
+                    "rerank_rank": 2,
+                    "rerank_score": 4.605227470397949
+                }
+            ],
+            "query_expansion": {
+                "cache_hit": false,
+                "queries": [
+                    "What are the main conclusions of the landslide susceptibility study?",
+                    "What are the primary findings of the landslide susceptibility study?",
+                    "Could you summarize the main conclusions from the landslide susceptibility research?",
+                    "What are the key results reported in the landslide susceptibility investigation?"
+                ],
+                "generation_seconds": 7.373937300000762
+            },
+            "single_query": {
+                "retrieved_chunks": [
+                    134,
+                    43,
+                    130,
+                    140,
+                    136,
+                    133,
+                    105,
+                    44,
+                    41,
+                    46
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 0.0,
+                    "mrr@10": 0.0
+                },
+                "latency_seconds": 0.017804299999625073
+            },
+            "multi_query": {
+                "expanded_queries": [
+                    "What are the main conclusions of the landslide susceptibility study?",
+                    "What are the primary findings of the landslide susceptibility study?",
+                    "Could you summarize the main conclusions from the landslide susceptibility research?",
+                    "What are the key results reported in the landslide susceptibility investigation?"
+                ],
+                "retrieved_chunks": [
+                    134,
+                    140,
+                    43,
+                    133,
+                    136,
+                    44,
+                    41,
+                    57,
+                    46,
+                    42
+                ],
+                "metrics": {
+                    "precision@5": 0.0,
+                    "recall@5": 0.0,
+                    "recall@10": 0.0,
+                    "mrr@10": 0.0
+                },
+                "local_latency_seconds": 0.08730399999876681,
+                "latency_seconds": 7.461241299999529
+            },
+            "full_pipeline": {
+                "retrieved_chunks": [
+                    138,
+                    139,
+                    57,
+                    105,
+                    113,
+                    6,
+                    136,
+                    133,
+                    45,
+                    42
+                ],
+                "production_top_5": [
+                    138,
+                    139,
+                    57,
+                    105,
+                    113
+                ],
+                "metrics": {
+                    "precision@5": 0.4,
+                    "recall@5": 1.0,
+                    "recall@10": 1.0,
+                    "mrr@10": 1.0
+                },
+                "reranking_seconds": 0.9826979999998002,
+                "local_latency_seconds": 1.070001999998567,
+                "latency_seconds": 8.443939299999329
+            },
+            "reranking_depth_experiments": {}
+        }
+    ]
+}
