@@ -77,3 +77,6 @@ desktop.ini
 *.tmp
 *.bak
 *.swp
+
+# Extracted document contents
+evaluation/sample_chunks.json
