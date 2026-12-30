@@ -18,12 +18,21 @@ from sentence_transformers import CrossEncoder
 
 from src.pdf_loader import extract_text_from_pdf
 from src.text_splitter import chunk_pages
+
 from src.embeddings import (
     load_embedding_model,
     generate_embeddings
 )
+
 from src.hybrid_retriever import hybrid_retrieve
+
 from src.answer_generator import generate_answer
+
+from src.context_enricher import (
+    build_context_index,
+    enrich_candidates,
+    get_context_statistics
+)
 
 
 # ============================================================
@@ -32,13 +41,16 @@ from src.answer_generator import generate_answer
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-APP_VERSION = "2.2.0"
+APP_VERSION = "2.3.0"
 
 RERANKER_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 # Optimized retrieval configuration
 CANDIDATE_K = 40
 FINAL_K = 5
+
+# Hierarchical contextual enrichment
+ENABLE_CONTEXT_ENRICHMENT = True
 
 # Document chunking configuration
 CHUNK_SIZE = 200
@@ -65,11 +77,63 @@ PDF_STORAGE_DIR = BASE_DIR / "data" / "documents"
 # Previous single-document storage
 LEGACY_FILE = STORAGE_DIR / "document.pkl"
 
+# In-memory document storage
 documents = {}
 
-DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
+# Independent contextual metadata for each document
+context_indexes = {}
 
-PDF_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
+DOCUMENTS_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+PDF_STORAGE_DIR.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+
+# ============================================================
+# DOCUMENT REGISTRATION
+# ============================================================
+
+def register_document(document):
+    """
+    Register a document and precompute its contextual metadata.
+
+    The original document chunks and stored embeddings remain
+    unchanged.
+
+    Context indexes are maintained independently in memory.
+    """
+
+    document_id = document["document_id"]
+
+    # Build contextual metadata once per document.
+
+    context_index = build_context_index(
+        document["chunks"]
+    )
+
+    statistics = get_context_statistics(
+        context_index
+    )
+
+    # Register contextual metadata and original document.
+
+    context_indexes[document_id] = context_index
+
+    documents[document_id] = document
+
+    logger.info(
+        "Context index ready for %s: "
+        "%d/%d chunks enriched (%.2f%%)",
+        document["filename"],
+        statistics["enriched_chunks"],
+        statistics["total_chunks"],
+        statistics["enrichment_coverage_percent"]
+    )
 
 
 # ============================================================
@@ -79,6 +143,9 @@ PDF_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 def save_document(document):
     """
     Save a processed document using atomic file replacement.
+
+    Contextual metadata is reconstructed during registration
+    and does not need to be persisted.
     """
 
     DOCUMENTS_DIR.mkdir(
@@ -105,7 +172,10 @@ def save_document(document):
 
             pickle.dump(document, temp_file)
 
-        os.replace(temp_path, storage_file)
+        os.replace(
+            temp_path,
+            storage_file
+        )
 
     finally:
 
@@ -119,10 +189,11 @@ def save_document(document):
 
 def load_saved_documents():
     """
-    Restore previously processed documents from local storage.
+    Restore previously processed documents and rebuild their
+    contextual indexes.
 
-    Only trusted application-generated pickle files should be
-    stored in the processed documents directory.
+    Only trusted application-generated pickle files should
+    be stored in the processed documents directory.
     """
 
     DOCUMENTS_DIR.mkdir(
@@ -131,6 +202,8 @@ def load_saved_documents():
     )
 
     documents.clear()
+
+    context_indexes.clear()
 
     loaded_count = 0
 
@@ -142,9 +215,9 @@ def load_saved_documents():
 
                 document = pickle.load(file)
 
-            document_id = document["document_id"]
+            # Restore the document and its contextual metadata.
 
-            documents[document_id] = document
+            register_document(document)
 
             loaded_count += 1
 
@@ -198,10 +271,10 @@ def load_saved_documents():
 
             save_document(document)
 
-            documents[document_id] = document
+            register_document(document)
 
-            # Prevent the same legacy file from being
-            # migrated again after all documents are deleted.
+            # Archive the legacy file after successful migration.
+
             migrated_path = LEGACY_FILE.with_suffix(
                 ".pkl.migrated"
             )
@@ -225,6 +298,11 @@ def load_saved_documents():
         len(documents)
     )
 
+    logger.info(
+        "Total context indexes loaded: %d",
+        len(context_indexes)
+    )
+
 
 # ============================================================
 # APPLICATION LIFESPAN
@@ -233,10 +311,16 @@ def load_saved_documents():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
-    Load machine learning models once during application startup.
+    Load machine learning models and restore saved documents
+    during application startup.
     """
 
     logger.info("Starting DocuMind API...")
+
+    logger.info(
+        "Application version: %s",
+        APP_VERSION
+    )
 
     # --------------------------------------------------------
     # LOAD EMBEDDING MODEL
@@ -306,6 +390,11 @@ async def lifespan(app: FastAPI):
 
     logger.info("Query expansion: Disabled")
 
+    logger.info(
+        "Contextual enrichment: %s",
+        "Enabled" if ENABLE_CONTEXT_ENRICHMENT else "Disabled"
+    )
+
     logger.info("DocuMind API is ready.")
 
     try:
@@ -317,6 +406,8 @@ async def lifespan(app: FastAPI):
         logger.info("Shutting down DocuMind API...")
 
         documents.clear()
+
+        context_indexes.clear()
 
         app.state.embedding_model = None
 
@@ -334,8 +425,9 @@ app = FastAPI(
     title="DocuMind API",
 
     description=(
-        "AI-powered PDF question-answering system "
-        "using hybrid retrieval and cross-encoder reranking."
+        "AI-powered PDF question-answering system using "
+        "hybrid retrieval, hierarchical contextual enrichment "
+        "and cross-encoder reranking."
     ),
 
     version=APP_VERSION,
@@ -382,6 +474,8 @@ def health_check():
 
         "documents_loaded": len(documents) > 0,
 
+        "context_indexes_loaded": len(context_indexes),
+
         "retrieval": {
 
             "strategy": "single_query_hybrid_reranking",
@@ -391,6 +485,10 @@ def health_check():
             "final_k": FINAL_K,
 
             "query_expansion": False,
+
+            "contextual_enrichment": (
+                ENABLE_CONTEXT_ENRICHMENT
+            ),
 
             "reranker": RERANKER_NAME
         }
@@ -543,16 +641,24 @@ def delete_document(document_id: str):
 
     try:
 
+        # Remove original PDF.
+
         if pdf_path.exists():
             pdf_path.unlink()
+
+        # Remove processed document.
 
         if storage_file.exists():
             storage_file.unlink()
 
+        # Remove in-memory document and contextual metadata.
+
         documents.pop(document_id, None)
 
+        context_indexes.pop(document_id, None)
+
         logger.info(
-            "Deleted document: %s",
+            "Deleted document and context index: %s",
             document_id
         )
 
@@ -584,8 +690,8 @@ def delete_document(document_id: str):
 @app.post("/upload")
 def upload_pdf(file: UploadFile = File(...)):
     """
-    Save the uploaded PDF, extract its text, generate chunks,
-    and compute document embeddings.
+    Save the uploaded PDF, extract text, generate chunks,
+    compute embeddings and construct contextual metadata.
     """
 
     if not (file.filename or "").lower().endswith(".pdf"):
@@ -598,6 +704,8 @@ def upload_pdf(file: UploadFile = File(...)):
     document_id = str(uuid.uuid4())
 
     pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
+
+    storage_file = DOCUMENTS_DIR / f"{document_id}.pkl"
 
     try:
 
@@ -666,7 +774,7 @@ def upload_pdf(file: UploadFile = File(...)):
         )
 
         # ----------------------------------------------------
-        # 4. GENERATE EMBEDDINGS
+        # 4. GENERATE ORIGINAL EMBEDDINGS
         # ----------------------------------------------------
 
         logger.info("Generating embeddings...")
@@ -698,12 +806,20 @@ def upload_pdf(file: UploadFile = File(...)):
         }
 
         # ----------------------------------------------------
-        # 6. SAVE PROCESSED DOCUMENT
+        # 6. SAVE ORIGINAL PROCESSED DOCUMENT
         # ----------------------------------------------------
 
         save_document(document)
 
-        documents[document_id] = document
+        # ----------------------------------------------------
+        # 7. BUILD CONTEXT INDEX AND REGISTER DOCUMENT
+        # ----------------------------------------------------
+
+        logger.info(
+            "Building hierarchical context index..."
+        )
+
+        register_document(document)
 
         logger.info(
             "Document saved successfully: %s",
@@ -727,15 +843,25 @@ def upload_pdf(file: UploadFile = File(...)):
 
     except HTTPException:
 
-        if pdf_path.exists():
-            pdf_path.unlink()
+        pdf_path.unlink(missing_ok=True)
+
+        storage_file.unlink(missing_ok=True)
+
+        documents.pop(document_id, None)
+
+        context_indexes.pop(document_id, None)
 
         raise
 
     except Exception as error:
 
-        if pdf_path.exists():
-            pdf_path.unlink()
+        pdf_path.unlink(missing_ok=True)
+
+        storage_file.unlink(missing_ok=True)
+
+        documents.pop(document_id, None)
+
+        context_indexes.pop(document_id, None)
 
         logger.exception("PDF processing failed.")
 
@@ -826,8 +952,10 @@ def retrieve_candidates(
     """
     Retrieve up to 40 candidates per selected document.
 
-    Uses the original question directly with the existing
-    BM25 and dense hybrid retrieval implementation.
+    Hybrid retrieval operates on original chunk text and
+    original embeddings.
+
+    Contextual enrichment is applied after retrieval.
     """
 
     candidates = []
@@ -906,10 +1034,12 @@ def rerank_candidates(
     reranker
 ):
     """
-    Rerank candidate chunks using the original question
-    and MiniLM-L6 cross-encoder.
+    Rerank candidate chunks using MiniLM-L6.
 
-    Apply global ranking across all selected documents.
+    When contextual enrichment is enabled, candidate text
+    includes the available parent-section headings.
+
+    Ranking is performed globally across selected documents.
     """
 
     if not candidates:
@@ -952,7 +1082,7 @@ def rerank_candidates(
         reverse=True
     )
 
-    # Use the five highest-ranked chunks for generation.
+    # Select the five highest-ranked chunks.
 
     return ranked_candidates[:FINAL_K]
 
@@ -963,8 +1093,10 @@ def rerank_candidates(
 
 def build_sources(retrieved_chunks):
     """
-    Construct source references for the frontend,
-    including page numbers and PDF highlighting coordinates.
+    Construct source references for the frontend.
+
+    Preserve original document identifiers, page numbers
+    and highlighting coordinates.
     """
 
     return [
@@ -1066,10 +1198,42 @@ def ask_question(request: QuestionRequest):
         )
 
         # ----------------------------------------------------
-        # 2. CROSS-ENCODER RERANKING
+        # 2. HIERARCHICAL CONTEXTUAL ENRICHMENT
         # ----------------------------------------------------
 
-        logger.info("Reranking candidate chunks...")
+        enrichment_time = 0.0
+
+        if ENABLE_CONTEXT_ENRICHMENT:
+
+            logger.info(
+                "Applying hierarchical contextual enrichment..."
+            )
+
+            enrichment_start = time.perf_counter()
+
+            candidates = enrich_candidates(
+
+                candidates,
+
+                context_indexes
+            )
+
+            enrichment_time = (
+                time.perf_counter() - enrichment_start
+            )
+
+            logger.info(
+                "Contextual enrichment time: %.6fs",
+                enrichment_time
+            )
+
+        # ----------------------------------------------------
+        # 3. CROSS-ENCODER RERANKING
+        # ----------------------------------------------------
+
+        logger.info(
+            "Reranking candidate chunks..."
+        )
 
         reranking_start = time.perf_counter()
 
@@ -1086,8 +1250,20 @@ def ask_question(request: QuestionRequest):
             time.perf_counter() - reranking_start
         )
 
+        if not retrieved_chunks:
+
+            raise HTTPException(
+                status_code=404,
+                detail="No relevant chunks remained after reranking."
+            )
+
         pipeline_time = (
-            retrieval_time + reranking_time
+
+            retrieval_time
+
+            + enrichment_time
+
+            + reranking_time
         )
 
         logger.info(
@@ -1112,15 +1288,53 @@ def ask_question(request: QuestionRequest):
         )
 
         # ----------------------------------------------------
-        # 3. GEMINI ANSWER GENERATION
+        # 4. FINAL CONTEXT DIAGNOSTICS
         # ----------------------------------------------------
 
-        logger.info("Generating answer...")
+        if ENABLE_CONTEXT_ENRICHMENT:
+
+            enriched_final_count = sum(
+
+                bool(chunk.get("context_enriched"))
+
+                for chunk in retrieved_chunks
+            )
+
+            logger.info(
+                "Enriched final chunks: %d/%d",
+                enriched_final_count,
+                len(retrieved_chunks)
+            )
+
+            for rank, chunk in enumerate(
+                retrieved_chunks,
+                start=1
+            ):
+
+                logger.info(
+                    "Rank %d | Chunk %d | Parents: %s",
+                    rank,
+                    chunk["chunk_index"],
+                    chunk.get("parent_headings", [])
+                )
+
+        # ----------------------------------------------------
+        # 5. EVIDENCE-GROUNDED ANSWER GENERATION
+        # ----------------------------------------------------
+
+        logger.info(
+            "Generating answer using retrieved context..."
+        )
 
         generation_start = time.perf_counter()
 
+        # The enriched candidate text is passed directly
+        # to Gemini through the existing answer generator.
+
         answer = generate_answer(
+
             question,
+
             retrieved_chunks
         )
 
@@ -1144,7 +1358,7 @@ def ask_question(request: QuestionRequest):
         )
 
         # ----------------------------------------------------
-        # 4. BUILD SOURCE CITATIONS
+        # 6. BUILD SOURCE CITATIONS
         # ----------------------------------------------------
 
         sources = build_sources(
@@ -1152,7 +1366,7 @@ def ask_question(request: QuestionRequest):
         )
 
         # ----------------------------------------------------
-        # 5. TOTAL REQUEST LATENCY
+        # 7. TOTAL REQUEST LATENCY
         # ----------------------------------------------------
 
         total_time = (
@@ -1169,7 +1383,7 @@ def ask_question(request: QuestionRequest):
         )
 
         # ----------------------------------------------------
-        # 6. RETURN FRONTEND RESPONSE
+        # 8. RETURN FRONTEND RESPONSE
         # ----------------------------------------------------
 
         return {
