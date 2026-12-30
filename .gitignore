@@ -80,3 +80,6 @@ desktop.ini
 
 # Extracted document contents
 evaluation/sample_chunks.json
+
+# Individual contextual generation diagnostics
+evaluation/contextual_generation_Q*.json
