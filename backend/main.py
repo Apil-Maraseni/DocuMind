@@ -1,12 +1,14 @@
-
 import os
 import shutil
 import tempfile
 import pickle
 import uuid
+import time
+import logging
 
 from pathlib import Path
 from datetime import datetime, timezone
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -16,66 +18,82 @@ from sentence_transformers import CrossEncoder
 
 from src.pdf_loader import extract_text_from_pdf
 from src.text_splitter import chunk_pages
-from src.embeddings import load_embedding_model, generate_embeddings
+from src.embeddings import (
+    load_embedding_model,
+    generate_embeddings
+)
 from src.hybrid_retriever import hybrid_retrieve
-from src.query_expansion import expand_query
 from src.answer_generator import generate_answer
 
 
-# --------------------------------------------------
+# ============================================================
 # APPLICATION CONFIGURATION
-# --------------------------------------------------
-
-app = FastAPI(
-    title="DocuMind API",
-    description="AI-powered PDF question-answering system",
-    version="2.1.0"
-)
-
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173"
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
-# --------------------------------------------------
-# DOCUMENT STORAGE
-# --------------------------------------------------
+# ============================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+APP_VERSION = "2.2.0"
+
+RERANKER_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+# Optimized retrieval configuration
+CANDIDATE_K = 40
+FINAL_K = 5
+
+# Document chunking configuration
+CHUNK_SIZE = 200
+CHUNK_OVERLAP = 40
+
+
+# ============================================================
+# LOGGING
+# ============================================================
+
+logger = logging.getLogger("uvicorn.error")
+
+
+# ============================================================
+# DOCUMENT STORAGE
+# ============================================================
+
 STORAGE_DIR = BASE_DIR / "data" / "processed"
+
 DOCUMENTS_DIR = STORAGE_DIR / "documents"
 
-# Original uploaded PDFs are stored separately.
 PDF_STORAGE_DIR = BASE_DIR / "data" / "documents"
 
-# Legacy storage from the previous version.
+# Previous single-document storage
 LEGACY_FILE = STORAGE_DIR / "document.pkl"
 
 documents = {}
 
 DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
+
 PDF_STORAGE_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def save_document(document):
-    """Save one document independently using atomic replacement."""
+# ============================================================
+# SAVE DOCUMENT
+# ============================================================
 
-    DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
+def save_document(document):
+    """
+    Save a processed document using atomic file replacement.
+    """
+
+    DOCUMENTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     document_id = document["document_id"]
+
     storage_file = DOCUMENTS_DIR / f"{document_id}.pkl"
 
     temp_path = None
 
     try:
+
         with tempfile.NamedTemporaryFile(
             mode="wb",
             dir=DOCUMENTS_DIR,
@@ -84,146 +102,387 @@ def save_document(document):
         ) as temp_file:
 
             temp_path = temp_file.name
+
             pickle.dump(document, temp_file)
 
         os.replace(temp_path, storage_file)
 
     finally:
+
         if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
 
 
-def load_saved_documents():
-    """Restore all previously uploaded documents."""
+# ============================================================
+# RESTORE SAVED DOCUMENTS
+# ============================================================
 
-    DOCUMENTS_DIR.mkdir(parents=True, exist_ok=True)
+def load_saved_documents():
+    """
+    Restore previously processed documents from local storage.
+
+    Only trusted application-generated pickle files should be
+    stored in the processed documents directory.
+    """
+
+    DOCUMENTS_DIR.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    documents.clear()
 
     loaded_count = 0
 
     for storage_file in DOCUMENTS_DIR.glob("*.pkl"):
 
         try:
+
             with open(storage_file, "rb") as file:
+
                 document = pickle.load(file)
 
             document_id = document["document_id"]
 
             documents[document_id] = document
+
             loaded_count += 1
 
-            print(
-                f"Restored: {document['filename']} "
-                f"({len(document['chunks'])} chunks)"
+            logger.info(
+                "Restored document: %s (%d chunks)",
+                document["filename"],
+                len(document["chunks"])
             )
 
-        except Exception as e:
-            print(f"Could not restore {storage_file.name}: {e}")
+        except Exception:
 
-    # Migrate the previous single-document storage.
+            logger.exception(
+                "Could not restore document: %s",
+                storage_file.name
+            )
+
+    # --------------------------------------------------------
+    # LEGACY SINGLE-DOCUMENT MIGRATION
+    # --------------------------------------------------------
+
     if loaded_count == 0 and LEGACY_FILE.exists():
 
-        print("Migrating previous single-document storage...")
+        logger.info(
+            "Migrating previous single-document storage..."
+        )
 
         try:
+
             with open(LEGACY_FILE, "rb") as file:
+
                 old_data = pickle.load(file)
 
             document_id = str(uuid.uuid4())
 
             document = {
+
                 "document_id": document_id,
+
                 "filename": old_data["filename"],
+
                 "pages": old_data["pages"],
+
                 "chunks": old_data["chunks"],
+
                 "embeddings": old_data["embeddings"],
-                "uploaded_at": datetime.now(timezone.utc).isoformat()
+
+                "uploaded_at": datetime.now(
+                    timezone.utc
+                ).isoformat()
             }
 
             save_document(document)
+
             documents[document_id] = document
 
-            print("Previous document migrated successfully.")
+            # Prevent the same legacy file from being
+            # migrated again after all documents are deleted.
+            migrated_path = LEGACY_FILE.with_suffix(
+                ".pkl.migrated"
+            )
 
-        except Exception as e:
-            print(f"Document migration failed: {e}")
+            if not migrated_path.exists():
 
-    print(f"Total documents restored: {len(documents)}")
+                LEGACY_FILE.rename(migrated_path)
+
+            logger.info(
+                "Previous document migrated successfully."
+            )
+
+        except Exception:
+
+            logger.exception(
+                "Legacy document migration failed."
+            )
+
+    logger.info(
+        "Total documents restored: %d",
+        len(documents)
+    )
 
 
-# --------------------------------------------------
+# ============================================================
+# APPLICATION LIFESPAN
+# ============================================================
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Load machine learning models once during application startup.
+    """
+
+    logger.info("Starting DocuMind API...")
+
+    # --------------------------------------------------------
+    # LOAD EMBEDDING MODEL
+    # --------------------------------------------------------
+
+    logger.info("Loading embedding model...")
+
+    app.state.embedding_model = load_embedding_model()
+
+    # --------------------------------------------------------
+    # LOAD CROSS-ENCODER
+    # --------------------------------------------------------
+
+    logger.info("Loading cross-encoder reranker...")
+
+    app.state.reranker = CrossEncoder(
+        RERANKER_NAME
+    )
+
+    logger.info("Models loaded successfully.")
+
+    # --------------------------------------------------------
+    # MODEL WARM-UP
+    # --------------------------------------------------------
+
+    logger.info("Warming up models...")
+
+    app.state.embedding_model.encode(
+        ["This is a warm-up query."],
+        convert_to_numpy=True
+    )
+
+    app.state.reranker.predict([
+        [
+            "This is a warm-up question.",
+            "This is a warm-up document."
+        ]
+    ])
+
+    logger.info("Model warm-up completed.")
+
+    # --------------------------------------------------------
+    # RESTORE DOCUMENTS
+    # --------------------------------------------------------
+
+    logger.info("Restoring saved documents...")
+
+    load_saved_documents()
+
+    # --------------------------------------------------------
+    # DISPLAY RETRIEVAL CONFIGURATION
+    # --------------------------------------------------------
+
+    logger.info(
+        "Retrieval strategy: Single-query hybrid + reranking"
+    )
+
+    logger.info(
+        "Candidate depth per document: %d",
+        CANDIDATE_K
+    )
+
+    logger.info(
+        "Final retrieval depth: %d",
+        FINAL_K
+    )
+
+    logger.info("Query expansion: Disabled")
+
+    logger.info("DocuMind API is ready.")
+
+    try:
+
+        yield
+
+    finally:
+
+        logger.info("Shutting down DocuMind API...")
+
+        documents.clear()
+
+        app.state.embedding_model = None
+
+        app.state.reranker = None
+
+        logger.info("Shutdown completed.")
+
+
+# ============================================================
+# FASTAPI APPLICATION
+# ============================================================
+
+app = FastAPI(
+
+    title="DocuMind API",
+
+    description=(
+        "AI-powered PDF question-answering system "
+        "using hybrid retrieval and cross-encoder reranking."
+    ),
+
+    version=APP_VERSION,
+
+    lifespan=lifespan
+)
+
+
+# ============================================================
+# CORS CONFIGURATION
+# ============================================================
+
+app.add_middleware(
+
+    CORSMiddleware,
+
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+
+    allow_credentials=True,
+
+    allow_methods=["*"],
+
+    allow_headers=["*"]
+)
+
+
+# ============================================================
 # HEALTH CHECK
-# --------------------------------------------------
+# ============================================================
 
 @app.get("/health")
 def health_check():
 
     return {
+
         "status": "healthy",
+
+        "version": APP_VERSION,
+
         "document_count": len(documents),
-        "documents_loaded": len(documents) > 0
+
+        "documents_loaded": len(documents) > 0,
+
+        "retrieval": {
+
+            "strategy": "single_query_hybrid_reranking",
+
+            "candidate_k_per_document": CANDIDATE_K,
+
+            "final_k": FINAL_K,
+
+            "query_expansion": False,
+
+            "reranker": RERANKER_NAME
+        }
     }
 
 
-# --------------------------------------------------
-# DOCUMENT INFORMATION
-# --------------------------------------------------
+# ============================================================
+# GET ALL DOCUMENTS
+# ============================================================
 
 @app.get("/documents")
 def get_documents():
 
     document_list = []
 
-    for document in documents.values():
+    for document in list(documents.values()):
 
-        pdf_path = PDF_STORAGE_DIR / f"{document['document_id']}.pdf"
+        document_id = document["document_id"]
+
+        pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
 
         document_list.append({
-            "document_id": document["document_id"],
+
+            "document_id": document_id,
+
             "filename": document["filename"],
+
             "pages": document["pages"],
+
             "chunks": len(document["chunks"]),
+
             "uploaded_at": document["uploaded_at"],
+
             "preview_available": pdf_path.exists()
         })
 
     document_list.sort(
-        key=lambda x: x["uploaded_at"],
+        key=lambda item: item["uploaded_at"],
         reverse=True
     )
 
     return {
+
         "total_documents": len(document_list),
+
         "documents": document_list
     }
 
 
-# Keep the old endpoint working for compatibility.
+# ============================================================
+# LEGACY DOCUMENT INFORMATION ENDPOINT
+# ============================================================
+
 @app.get("/document")
 def get_document_info():
+    """
+    Preserve compatibility with the previous single-document API.
+    """
 
-    if not documents:
+    available_documents = list(documents.values())
+
+    if not available_documents:
+
         return {
+
             "document_loaded": False,
+
             "message": "No document uploaded."
         }
 
     document = max(
-        documents.values(),
-        key=lambda x: x["uploaded_at"]
+        available_documents,
+        key=lambda item: item["uploaded_at"]
     )
 
     return {
+
         "document_loaded": True,
+
         "document_id": document["document_id"],
+
         "filename": document["filename"],
+
         "pages": document["pages"],
+
         "chunks": len(document["chunks"])
     }
 
 
-# --------------------------------------------------
+# ============================================================
 # PDF PREVIEW
-# --------------------------------------------------
+# ============================================================
 
 @app.get("/documents/{document_id}/pdf")
 def preview_document(document_id: str):
@@ -231,6 +490,7 @@ def preview_document(document_id: str):
     document = documents.get(document_id)
 
     if document is None:
+
         raise HTTPException(
             status_code=404,
             detail="Document not found."
@@ -239,25 +499,31 @@ def preview_document(document_id: str):
     pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
 
     if not pdf_path.exists():
+
         raise HTTPException(
             status_code=404,
             detail=(
                 "Original PDF is unavailable. "
-                "Please upload this document again to enable preview."
+                "Please upload this document again "
+                "to enable preview."
             )
         )
 
     return FileResponse(
+
         path=str(pdf_path),
+
         media_type="application/pdf",
+
         filename=Path(document["filename"]).name,
+
         content_disposition_type="inline"
     )
 
 
-# --------------------------------------------------
+# ============================================================
 # DOCUMENT DELETION
-# --------------------------------------------------
+# ============================================================
 
 @app.delete("/documents/{document_id}")
 def delete_document(document_id: str):
@@ -265,189 +531,272 @@ def delete_document(document_id: str):
     document = documents.get(document_id)
 
     if document is None:
+
         raise HTTPException(
             status_code=404,
             detail="Document not found."
         )
 
     storage_file = DOCUMENTS_DIR / f"{document_id}.pkl"
+
     pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
 
     try:
+
         if pdf_path.exists():
             pdf_path.unlink()
 
         if storage_file.exists():
             storage_file.unlink()
 
-        documents.pop(document_id)
+        documents.pop(document_id, None)
+
+        logger.info(
+            "Deleted document: %s",
+            document_id
+        )
 
         return {
+
             "message": "Document deleted successfully.",
+
             "document_id": document_id,
+
             "filename": document["filename"]
         }
 
-    except Exception as e:
-        raise HTTPException(
-            status_code=500,
-            detail=str(e)
+    except Exception as error:
+
+        logger.exception(
+            "Document deletion failed."
         )
 
-
-# --------------------------------------------------
-# MODEL INITIALIZATION
-# --------------------------------------------------
-
-@app.on_event("startup")
-def load_models():
-
-    print("Loading embedding model...")
-    app.state.embedding_model = load_embedding_model()
-
-    print("Loading cross-encoder...")
-    app.state.reranker = CrossEncoder(
-        "cross-encoder/ms-marco-MiniLM-L-6-v2"
-    )
-
-    print("Models loaded successfully.")
-
-    print("Restoring saved documents...")
-    load_saved_documents()
+        raise HTTPException(
+            status_code=500,
+            detail="Failed to delete document."
+        ) from error
 
 
-# --------------------------------------------------
-# PDF UPLOAD
-# --------------------------------------------------
+# ============================================================
+# PDF UPLOAD AND PROCESSING
+# ============================================================
 
 @app.post("/upload")
-async def upload_pdf(file: UploadFile = File(...)):
+def upload_pdf(file: UploadFile = File(...)):
+    """
+    Save the uploaded PDF, extract its text, generate chunks,
+    and compute document embeddings.
+    """
 
     if not (file.filename or "").lower().endswith(".pdf"):
+
         raise HTTPException(
             status_code=400,
             detail="Only PDF files are supported."
         )
 
     document_id = str(uuid.uuid4())
+
     pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
 
     try:
-        # Permanently save the original PDF.
+
+        # ----------------------------------------------------
+        # 1. SAVE ORIGINAL PDF
+        # ----------------------------------------------------
+
         with open(pdf_path, "wb") as destination:
-            shutil.copyfileobj(file.file, destination)
 
-        print(f"Processing PDF: {file.filename}")
+            shutil.copyfileobj(
+                file.file,
+                destination
+            )
 
-        print("Extracting PDF text...")
-        pages = extract_text_from_pdf(str(pdf_path))
+        logger.info(
+            "Processing uploaded PDF: %s",
+            file.filename
+        )
+
+        # ----------------------------------------------------
+        # 2. EXTRACT PDF TEXT
+        # ----------------------------------------------------
+
+        logger.info("Extracting PDF text...")
+
+        pages = extract_text_from_pdf(
+            str(pdf_path)
+        )
 
         if not pages:
+
             raise HTTPException(
                 status_code=400,
                 detail="No readable text found in the PDF."
             )
 
-        print("Generating chunks...")
+        # ----------------------------------------------------
+        # 3. GENERATE DOCUMENT CHUNKS
+        # ----------------------------------------------------
+
+        logger.info("Generating document chunks...")
+
         model = app.state.embedding_model
 
         chunks = chunk_pages(
+
             pages,
+
             tokenizer=model.tokenizer,
-            chunk_size=200,
-            overlap=40
+
+            chunk_size=CHUNK_SIZE,
+
+            overlap=CHUNK_OVERLAP
         )
 
         if not chunks:
+
             raise HTTPException(
                 status_code=400,
                 detail="Could not generate document chunks."
             )
 
-        print("Generating embeddings...")
-        embeddings = generate_embeddings(chunks, model)
+        logger.info(
+            "Generated %d document chunks.",
+            len(chunks)
+        )
+
+        # ----------------------------------------------------
+        # 4. GENERATE EMBEDDINGS
+        # ----------------------------------------------------
+
+        logger.info("Generating embeddings...")
+
+        embeddings = generate_embeddings(
+            chunks,
+            model
+        )
+
+        # ----------------------------------------------------
+        # 5. PREPARE DOCUMENT
+        # ----------------------------------------------------
 
         document = {
+
             "document_id": document_id,
+
             "filename": file.filename,
+
             "pages": len(pages),
+
             "chunks": chunks,
+
             "embeddings": embeddings,
-            "uploaded_at": datetime.now(timezone.utc).isoformat()
+
+            "uploaded_at": datetime.now(
+                timezone.utc
+            ).isoformat()
         }
 
-        # Save processed data before adding it to active memory.
+        # ----------------------------------------------------
+        # 6. SAVE PROCESSED DOCUMENT
+        # ----------------------------------------------------
+
         save_document(document)
+
         documents[document_id] = document
 
-        print(f"Document saved: {document_id}")
+        logger.info(
+            "Document saved successfully: %s",
+            document_id
+        )
 
         return {
-            "message": "PDF uploaded and processed successfully.",
+
+            "message": (
+                "PDF uploaded and processed successfully."
+            ),
+
             "document_id": document_id,
+
             "filename": file.filename,
+
             "pages": len(pages),
+
             "chunks": len(chunks)
         }
 
     except HTTPException:
+
         if pdf_path.exists():
             pdf_path.unlink()
+
         raise
 
-    except Exception as e:
+    except Exception as error:
+
         if pdf_path.exists():
             pdf_path.unlink()
+
+        logger.exception("PDF processing failed.")
 
         raise HTTPException(
             status_code=500,
-            detail=str(e)
-        )
+            detail="Failed to process the uploaded PDF."
+        ) from error
 
     finally:
-        await file.close()
+
+        file.file.close()
 
 
-# --------------------------------------------------
-# QUESTION REQUEST
-# --------------------------------------------------
+# ============================================================
+# QUESTION REQUEST SCHEMA
+# ============================================================
 
 class QuestionRequest(BaseModel):
+
     question: str
+
     document_ids: list[str] | None = None
 
 
-# --------------------------------------------------
-# QUESTION ANSWERING
-# --------------------------------------------------
+# ============================================================
+# DOCUMENT SELECTION
+# ============================================================
 
-@app.post("/ask")
-def ask_question(request: QuestionRequest):
+def get_selected_documents(document_ids):
+    """
+    Return selected documents.
 
-    question = request.question.strip()
-
-    if not question:
-        raise HTTPException(
-            status_code=400,
-            detail="Question cannot be empty."
-        )
+    If document IDs are omitted, search all uploaded documents.
+    Duplicate document IDs are ignored.
+    """
 
     if not documents:
+
         raise HTTPException(
             status_code=400,
             detail="Please upload a PDF first."
         )
 
-    # Search selected documents, or all documents if IDs are omitted.
-    if request.document_ids is not None:
+    if document_ids is None:
+
+        selected_documents = list(
+            documents.values()
+        )
+
+    else:
 
         selected_documents = []
 
-        for document_id in request.document_ids:
+        unique_ids = dict.fromkeys(document_ids)
+
+        for document_id in unique_ids:
 
             document = documents.get(document_id)
 
             if document is None:
+
                 raise HTTPException(
                     status_code=404,
                     detail=f"Document not found: {document_id}"
@@ -455,146 +804,394 @@ def ask_question(request: QuestionRequest):
 
             selected_documents.append(document)
 
-    else:
-        selected_documents = list(documents.values())
-
     if not selected_documents:
+
         raise HTTPException(
             status_code=400,
             detail="No documents selected."
         )
 
+    return selected_documents
+
+
+# ============================================================
+# OPTIMIZED SINGLE-QUERY HYBRID RETRIEVAL
+# ============================================================
+
+def retrieve_candidates(
+    question,
+    selected_documents,
+    model
+):
+    """
+    Retrieve up to 40 candidates per selected document.
+
+    Uses the original question directly with the existing
+    BM25 and dense hybrid retrieval implementation.
+    """
+
+    candidates = []
+
+    for document in selected_documents:
+
+        chunks = document["chunks"]
+
+        if not chunks:
+            continue
+
+        # Handle documents containing fewer than 40 chunks.
+
+        candidate_depth = min(
+            CANDIDATE_K,
+            len(chunks)
+        )
+
+        results = hybrid_retrieve(
+
+            query=question,
+
+            chunks=chunks,
+
+            embeddings=document["embeddings"],
+
+            model=model,
+
+            top_k=candidate_depth
+        )
+
+        for result in results:
+
+            chunk_index = int(
+                result["chunk_index"]
+            )
+
+            original_chunk = chunks[chunk_index]
+
+            candidates.append({
+
+                "document_id": document["document_id"],
+
+                "filename": document["filename"],
+
+                "chunk_index": chunk_index,
+
+                "text": result["text"],
+
+                "pages": result["pages"],
+
+                "locations": original_chunk.get(
+                    "locations",
+                    []
+                ),
+
+                "rrf_score": float(
+                    result["rrf_score"]
+                ),
+
+                "cosine_similarity": float(
+                    result["cosine_similarity"]
+                )
+            })
+
+    return candidates
+
+
+# ============================================================
+# CROSS-ENCODER RERANKING
+# ============================================================
+
+def rerank_candidates(
+    question,
+    candidates,
+    reranker
+):
+    """
+    Rerank candidate chunks using the original question
+    and MiniLM-L6 cross-encoder.
+
+    Apply global ranking across all selected documents.
+    """
+
+    if not candidates:
+        return []
+
+    pairs = [
+
+        [question, candidate["text"]]
+
+        for candidate in candidates
+    ]
+
+    scores = reranker.predict(pairs)
+
+    if len(scores) != len(candidates):
+
+        raise ValueError(
+            "Reranker returned an unexpected number of scores."
+        )
+
+    ranked_candidates = []
+
+    for candidate, score in zip(
+        candidates,
+        scores
+    ):
+
+        updated_candidate = candidate.copy()
+
+        updated_candidate["rerank_score"] = float(score)
+
+        ranked_candidates.append(
+            updated_candidate
+        )
+
+    ranked_candidates.sort(
+
+        key=lambda item: item["rerank_score"],
+
+        reverse=True
+    )
+
+    # Use the five highest-ranked chunks for generation.
+
+    return ranked_candidates[:FINAL_K]
+
+
+# ============================================================
+# SOURCE CITATION GENERATION
+# ============================================================
+
+def build_sources(retrieved_chunks):
+    """
+    Construct source references for the frontend,
+    including page numbers and PDF highlighting coordinates.
+    """
+
+    return [
+
+        {
+
+            "document_id": chunk["document_id"],
+
+            "filename": chunk["filename"],
+
+            "chunk_index": chunk["chunk_index"],
+
+            "pages": chunk["pages"],
+
+            "locations": chunk["locations"],
+
+            "rerank_score": chunk["rerank_score"]
+        }
+
+        for chunk in retrieved_chunks
+    ]
+
+
+# ============================================================
+# QUESTION ANSWERING
+# ============================================================
+
+@app.post("/ask")
+def ask_question(request: QuestionRequest):
+
+    request_start = time.perf_counter()
+
+    question = request.question.strip()
+
+    if not question:
+
+        raise HTTPException(
+            status_code=400,
+            detail="Question cannot be empty."
+        )
+
+    selected_documents = get_selected_documents(
+        request.document_ids
+    )
+
     model = app.state.embedding_model
+
     reranker = app.state.reranker
 
     try:
-        print("Expanding query...")
-        expanded_queries = expand_query(question)
 
-        print("Retrieving relevant chunks...")
-        
-        print("Retrieving relevant chunks...")
-        candidates = {}
+        logger.info(
+            "========== QUESTION PROCESSING =========="
+        )
 
-        for document in selected_documents:
+        logger.info(
+            "Selected documents: %d",
+            len(selected_documents)
+        )
 
-            for expanded_query in expanded_queries:
+        # ----------------------------------------------------
+        # 1. SINGLE-QUERY HYBRID RETRIEVAL
+        # ----------------------------------------------------
 
-                results = hybrid_retrieve(
-                    query=expanded_query,
-                    chunks=document["chunks"],
-                    embeddings=document["embeddings"],
-                    model=model,
-                    top_k=75
-                )
+        logger.info(
+            "Retrieving candidates using single-query hybrid..."
+        )
 
-                for result in results:
+        retrieval_start = time.perf_counter()
 
-                    chunk_index = result["chunk_index"]
+        candidates = retrieve_candidates(
 
-                    candidate_id = (
-                        document["document_id"],
-                        chunk_index
-                    )
+            question,
 
-                    if candidate_id not in candidates:
+            selected_documents,
 
-                        enriched_result = result.copy()
+            model
+        )
 
-                        enriched_result["document_id"] = (
-                            document["document_id"]
-                        )
-
-                        enriched_result["filename"] = (
-                            document["filename"]
-                        )
-
-                        enriched_result["retrieval_evidence"] = []
-
-                        candidates[candidate_id] = enriched_result
-
-                    candidates[candidate_id]["retrieval_evidence"].append({
-                        "query": expanded_query,
-                        "rrf_score": result["rrf_score"],
-                        "cosine_similarity": result["cosine_similarity"]
-                    })
-
-        candidates = list(candidates.values())
-
-        # Aggregate retrieval evidence across query variants.
-        for chunk in candidates:
-
-            evidence = chunk["retrieval_evidence"]
-
-            chunk["aggregated_rrf_score"] = sum(
-                item["rrf_score"]
-                for item in evidence
-            )
-
-            chunk["query_match_count"] = len(evidence)
-
+        retrieval_time = (
+            time.perf_counter() - retrieval_start
+        )
 
         if not candidates:
+
             raise HTTPException(
                 status_code=404,
                 detail="No relevant document content found."
             )
 
-        print("Reranking candidates...")
-
-        pairs = [
-            [question, chunk["text"]]
-            for chunk in candidates
-        ]
-
-        scores = reranker.predict(pairs)
-
-        for chunk, score in zip(candidates, scores):
-            chunk["rerank_score"] = float(score)
-
-        ranked_chunks = sorted(
-            candidates,
-            key=lambda x: x["rerank_score"],
-            reverse=True
+        logger.info(
+            "Retrieved candidates: %d",
+            len(candidates)
         )
 
-        retrieved_chunks = ranked_chunks[:5]
+        logger.info(
+            "Hybrid retrieval time: %.4fs",
+            retrieval_time
+        )
 
-        print("Generating answer...")
+        # ----------------------------------------------------
+        # 2. CROSS-ENCODER RERANKING
+        # ----------------------------------------------------
+
+        logger.info("Reranking candidate chunks...")
+
+        reranking_start = time.perf_counter()
+
+        retrieved_chunks = rerank_candidates(
+
+            question,
+
+            candidates,
+
+            reranker
+        )
+
+        reranking_time = (
+            time.perf_counter() - reranking_start
+        )
+
+        pipeline_time = (
+            retrieval_time + reranking_time
+        )
+
+        logger.info(
+            "Reranking time: %.4fs",
+            reranking_time
+        )
+
+        logger.info(
+            "Total retrieval pipeline time: %.4fs",
+            pipeline_time
+        )
+
+        logger.info(
+            "Final retrieved chunks: %s",
+            [
+                (
+                    chunk["document_id"],
+                    chunk["chunk_index"]
+                )
+                for chunk in retrieved_chunks
+            ]
+        )
+
+        # ----------------------------------------------------
+        # 3. GEMINI ANSWER GENERATION
+        # ----------------------------------------------------
+
+        logger.info("Generating answer...")
+
+        generation_start = time.perf_counter()
 
         answer = generate_answer(
             question,
             retrieved_chunks
         )
 
-        sources = [
-            {
-                "document_id": chunk["document_id"],
-                "filename": chunk["filename"],
-                "chunk_index": chunk["chunk_index"],
-                "pages": chunk["pages"],
-                "locations": selected_documents[
-                    next(
-                        i for i, doc in enumerate(selected_documents)
-                        if doc["document_id"] == chunk["document_id"]
-                    )
-                ]["chunks"][chunk["chunk_index"]].get("locations", []),
-                "rerank_score": chunk["rerank_score"]
-            }
-            for chunk in retrieved_chunks
-        ]
+        generation_time = (
+            time.perf_counter() - generation_start
+        )
+
+        if not isinstance(answer, str) or not answer.strip():
+
+            raise HTTPException(
+                status_code=502,
+                detail=(
+                    "The answer generation service returned "
+                    "an empty response. Please try again."
+                )
+            )
+
+        logger.info(
+            "Answer generation time: %.4fs",
+            generation_time
+        )
+
+        # ----------------------------------------------------
+        # 4. BUILD SOURCE CITATIONS
+        # ----------------------------------------------------
+
+        sources = build_sources(
+            retrieved_chunks
+        )
+
+        # ----------------------------------------------------
+        # 5. TOTAL REQUEST LATENCY
+        # ----------------------------------------------------
+
+        total_time = (
+            time.perf_counter() - request_start
+        )
+
+        logger.info(
+            "Total question processing time: %.4fs",
+            total_time
+        )
+
+        logger.info(
+            "========================================="
+        )
+
+        # ----------------------------------------------------
+        # 6. RETURN FRONTEND RESPONSE
+        # ----------------------------------------------------
 
         return {
+
             "question": question,
-            "answer": answer,
+
+            "answer": answer.strip(),
+
             "sources": sources
         }
 
     except HTTPException:
+
         raise
 
-    except Exception as e:
+    except Exception as error:
+
+        logger.exception(
+            "Question processing failed."
+        )
+
         raise HTTPException(
             status_code=500,
-            detail=str(e)
-        )
+            detail="Failed to process the question."
+        ) from error
