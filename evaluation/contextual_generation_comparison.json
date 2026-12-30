@@ -1,0 +1,1802 @@
+{
+    "configuration": {
+        "document": "Sample.pdf",
+        "selected_questions": [
+            "Q14",
+            "Q15",
+            "Q16",
+            "Q17",
+            "Q18",
+            "Q34",
+            "Q36",
+            "Q43",
+            "Q72"
+        ],
+        "completed_questions": 9,
+        "generator_fingerprint": "380356e5d6354f3b933557134cdd9be35e87686674de3742ea990298576072ac",
+        "candidate_depth": 40,
+        "final_k": 5
+    },
+    "generation_statistics": {
+        "api_attempts": 23,
+        "generated_answers": 22,
+        "cache_hits": 5
+    },
+    "latency_summary": {
+        "A - Baseline": {
+            "measured_requests": 8,
+            "mean_generation_seconds": 1.9035667375003413
+        },
+        "B - Reranker enrichment": {
+            "measured_requests": 6,
+            "mean_generation_seconds": 3.42269373333329
+        },
+        "C - Generation enrichment": {
+            "measured_requests": 8,
+            "mean_generation_seconds": 2.770274587499671
+        }
+    },
+    "details": [
+        {
+            "id": "Q14",
+            "question": "Why does Random Forest use random feature selection?",
+            "relevant_chunks": [
+                102
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        98,
+                        102,
+                        127,
+                        138,
+                        28
+                    ],
+                    "relevant_chunks_retrieved": [
+                        102
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 98,
+                            "pages": [
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 102,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 127,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 138,
+                            "pages": [
+                                63
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 28,
+                            "pages": [
+                                10
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "Random Forest uses random feature selection to further decorrelate the trees, ensuring that individual trees learn diverse decision boundaries (Source 2, p. 40). Additionally, by combining random feature selection with bootstrap sampling, Random Forest significantly reduces overfitting compared to a single decision tree while maintaining high predictive performance (Source 1, p. 39).",
+                    "generation_seconds": 1.128971600001023,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        102,
+                        98,
+                        106,
+                        104,
+                        127
+                    ],
+                    "relevant_chunks_retrieved": [
+                        102
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 102,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 98,
+                            "pages": [
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 106,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 104,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 127,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "Random Forest uses random feature selection to further decorrelate the trees, ensuring that individual trees learn diverse decision boundaries (Source 1, p. 40). Additionally, by combining random feature selection with bootstrap sampling, Random Forest significantly reduces overfitting compared to a single decision tree while maintaining high predictive performance (Source 2, p. 39).",
+                    "generation_seconds": 1.8969456000013452,
+                    "cache_hit": false
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        102,
+                        98,
+                        106,
+                        104,
+                        127
+                    ],
+                    "relevant_chunks_retrieved": [
+                        102
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 102,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 98,
+                            "pages": [
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 106,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 104,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 127,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "Random Forest uses random feature selection to further decorrelate the trees (Source 1, p. 40). By randomly choosing a subset of features at each node during the splitting process, this mechanism ensures that individual trees learn diverse decision boundaries (Source 1, p. 40).",
+                    "generation_seconds": 1.1236473000008118,
+                    "cache_hit": false
+                }
+            }
+        },
+        {
+            "id": "Q15",
+            "question": "How does Random Forest generate its final prediction?",
+            "relevant_chunks": [
+                103
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        98,
+                        111,
+                        126,
+                        122,
+                        28
+                    ],
+                    "relevant_chunks_retrieved": [],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 98,
+                            "pages": [
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 111,
+                            "pages": [
+                                42,
+                                43
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 126,
+                            "pages": [
+                                53
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 122,
+                            "pages": [
+                                49,
+                                50
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 28,
+                            "pages": [
+                                10
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "Random Forest constructs multiple decision trees during the training phase and aggregates their outputs (Source 1, p. 39). For a feature vector $x$, the final prediction $\\hat{y}$ is obtained by summing the outputs of all trees:\n\n$$\\hat{y} = \\sum_{t=1}^{T} f_t(x)$$\n\n(Source 2, pp. 42–43). In binary classification, this output can be transformed into a probability for landslide occurrence using a logistic transformation (Source 2, pp. 42–43).",
+                    "generation_seconds": null,
+                    "cache_hit": true
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        98,
+                        103,
+                        111,
+                        126,
+                        122
+                    ],
+                    "relevant_chunks_retrieved": [
+                        103
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 98,
+                            "pages": [
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 103,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 111,
+                            "pages": [
+                                42,
+                                43
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 126,
+                            "pages": [
+                                53
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 122,
+                            "pages": [
+                                49,
+                                50
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "Random Forest generates its final prediction by aggregating the outputs of the multiple decision trees constructed during the training phase (Source 1, p. 39). \n\nSpecifically:\n* **Classification Output:** The final classification output $\\hat{y}$ for an input feature vector $x$ is obtained through majority voting (Source 2, p. 41):\n  $$\\hat{y} = \\text{mode}\\{h_1(x), h_2(x), \\dots, h_T(x)\\}$$\n  where $\\{h_1(x), h_2(x), \\dots, h_T(x)\\}$ denote the predictions of $T$ individual decision trees (Source 2, p. 41).\n* **Probabilistic Output:** For susceptibility mapping, Random Forest also provides a probabilistic output representing the likelihood of landslide occurrence, defined as (Source 2, p. 41):\n  $$P(y = 1 \\mid x) = \\frac{1}{T} \\sum_{t=1}^{T} I(h_t(x) = 1)$$\n  where $I()$ is the indicator function (Source 2, p. 41).",
+                    "generation_seconds": null,
+                    "cache_hit": true
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        98,
+                        103,
+                        111,
+                        126,
+                        122
+                    ],
+                    "relevant_chunks_retrieved": [
+                        103
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 98,
+                            "pages": [
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 103,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 111,
+                            "pages": [
+                                42,
+                                43
+                            ],
+                            "parent_headings": [
+                                "4.6 XGBoost"
+                            ]
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 126,
+                            "pages": [
+                                53
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 122,
+                            "pages": [
+                                49,
+                                50
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "Random Forest generates its final prediction by aggregating the outputs of the multiple decision trees constructed during the training phase (Source 1, p. 39). \n\nSpecifically, given the predictions of $T$ individual decision trees $\\{h_1(x), h_2(x), \\dots, h_T(x)\\}$ for an input feature vector $x$:\n- The final classification output $\\hat{y}$ is obtained through majority voting (Source 2, p. 41):\n  $$\\hat{y} = \\text{mode}\\{h_1(x), h_2(x), \\dots, h_T(x)\\}$$\n- For susceptibility mapping, it also provides a probabilistic output representing the likelihood of landslide occurrence, defined as (Source 2, p. 41):\n  $$P(y = 1 \\mid x) = \\frac{1}{T} \\sum_{t=1}^{T} I(h_t(x) = 1)$$\n  where $I()$ is the indicator function (Source 2, p. 41).",
+                    "generation_seconds": null,
+                    "cache_hit": true
+                }
+            }
+        },
+        {
+            "id": "Q16",
+            "question": "How was the dataset divided for Random Forest training and testing?",
+            "relevant_chunks": [
+                104
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        101,
+                        124,
+                        104,
+                        97,
+                        98
+                    ],
+                    "relevant_chunks_retrieved": [
+                        104
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 101,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 124,
+                            "pages": [
+                                51,
+                                52
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 104,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 97,
+                            "pages": [
+                                38,
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 98,
+                            "pages": [
+                                39
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The extracted feature dataset was divided into training and testing subsets in an 0.8 to 0.2 ratio to evaluate model generalization (Source 3, p. 41). Additionally, during Random Forest training via bootstrap aggregation (bagging), each decision tree was trained on a bootstrap sample drawn with replacement, using approximately 63% of the original samples, while the remaining out-of-bag (OOB) samples were used for error estimation (Source 1, p. 40).",
+                    "generation_seconds": 1.4173812999997608,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        104,
+                        101,
+                        99,
+                        124,
+                        97
+                    ],
+                    "relevant_chunks_retrieved": [
+                        104
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 104,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 101,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 99,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 124,
+                            "pages": [
+                                51,
+                                52
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 97,
+                            "pages": [
+                                38,
+                                39
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The extracted feature dataset was divided into training and testing subsets using an 80/20 split (0.8 for training and 0.2 for testing) to evaluate model generalization (Source 1, p. 41). Additionally, within the Random Forest algorithm's bootstrap aggregation (bagging) process, each decision tree was trained on a bootstrap sample drawn with replacement, using approximately 63% of the original samples, while the remaining out-of-bag samples were used for error estimation (Source 2, p. 40).",
+                    "generation_seconds": 9.403533499998957,
+                    "cache_hit": false
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        104,
+                        101,
+                        99,
+                        124,
+                        97
+                    ],
+                    "relevant_chunks_retrieved": [
+                        104
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 104,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 101,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 99,
+                            "pages": [
+                                40
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 124,
+                            "pages": [
+                                51,
+                                52
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 97,
+                            "pages": [
+                                38,
+                                39
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The extracted feature dataset for Random Forest was divided into training and testing subsets in a 0.8 to 0.2 ratio to evaluate model generalization (Source 1, p. 41). Additionally, during bootstrap aggregation (bagging) for the individual decision trees, each tree was trained on a bootstrap sample drawn with replacement, using approximately 63% of the original samples, while the remaining samples were left out for out-of-bag (OOB) error estimation (Source 2, p. 40).",
+                    "generation_seconds": 2.19173580000097,
+                    "cache_hit": false
+                }
+            }
+        },
+        {
+            "id": "Q17",
+            "question": "How does the gradient boosting mechanism work in XGBoost?",
+            "relevant_chunks": [
+                109
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123
+                    ],
+                    "relevant_chunks_retrieved": [
+                        109
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 109,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 107,
+                            "pages": [
+                                41,
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 32,
+                            "pages": [
+                                13,
+                                14
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 19,
+                            "pages": [
+                                8
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 123,
+                            "pages": [
+                                50,
+                                51
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "XGBoost employs a gradient boosting framework that sequentially improves prediction performance by adding trees one at a time to minimize a differentiable loss function (Source 1, p. 42; Source 2, pp. 41–42). \n\nThe mechanism works through the following principles:\n- **Additive Learning:** It combines multiple weak learners (decision trees) additively, where each subsequent tree is trained to correct the residual errors of the previous ensemble (Source 2, pp. 41–42).\n- **Objective Function Optimization:** For a dataset with $n$ samples, true labels $y_i$, and a model prediction $\\hat{y}_i^{(t-1)}$ at iteration $t$, the algorithm adds a new tree $f_t$ to minimize the regularized loss (Source 1, p. 42):\n  $$L^{(t)} = \\sum_{i=1}^{n} l\\left(y_i, \\hat{y}_i^{(t-1)} + f_t(x_i)\\right) + \\Omega(f_t)$$\n  where $l$ is a loss function (such as logistic loss for classification) and $\\Omega(f_t)$ is a regularization term that penalizes model complexity (Source 1, p. 42).",
+                    "generation_seconds": 2.0536833999994997,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123
+                    ],
+                    "relevant_chunks_retrieved": [
+                        109
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 109,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 107,
+                            "pages": [
+                                41,
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 32,
+                            "pages": [
+                                13,
+                                14
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 19,
+                            "pages": [
+                                8
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 123,
+                            "pages": [
+                                50,
+                                51
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "XGBoost employs a gradient boosting framework that sequentially improves prediction performance by adding trees one at a time to minimize a differentiable loss function (Source 1, p. 42; Source 2, pp. 41–42). \n\nThe mechanism works through the following principles:\n- **Additive Learning:** It combines multiple weak learners (decision trees) additively, where each subsequent tree is trained to correct the residual errors of the previous ensemble (Source 2, pp. 41–42).\n- **Objective Function Optimization:** For a dataset with $n$ samples, true labels $y_i$, and a model prediction $\\hat{y}_i^{(t-1)}$ at iteration $t$, the algorithm adds a new tree $f_t$ to minimize the regularized loss (Source 1, p. 42):\n  $$L^{(t)} = \\sum_{i=1}^{n} l\\left(y_i, \\hat{y}_i^{(t-1)} + f_t(x_i)\\right) + \\Omega(f_t)$$\n  where $l$ is a loss function (such as logistic loss for classification) and $\\Omega(f_t)$ is a regularization term that penalizes model complexity (Source 1, p. 42).",
+                    "generation_seconds": null,
+                    "cache_hit": true
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        109,
+                        107,
+                        32,
+                        19,
+                        123
+                    ],
+                    "relevant_chunks_retrieved": [
+                        109
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 109,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": [
+                                "4.6 XGBoost"
+                            ]
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 107,
+                            "pages": [
+                                41,
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 32,
+                            "pages": [
+                                13,
+                                14
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 19,
+                            "pages": [
+                                8
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 123,
+                            "pages": [
+                                50,
+                                51
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "XGBoost uses a gradient boosting framework where decision trees are added one at a time sequentially to improve prediction performance and correct the residual errors of the previous ensemble (Source 1, p. 42; Source 2, pp. 41–42). \n\nAt each iteration $t$, the objective is to minimize a regularized loss function defined as:\n\n$$L^{(t)} = \\sum_{i=1}^{n} l(y_i, \\hat{y}_i^{(t-1)} + f_t(x_i)) + \\Omega(f_t)$$\n\nwhere:\n- $n$ is the number of samples (Source 1, p. 42).\n- $y_i$ represents the true labels (Source 1, p. 42).\n- $\\hat{y}_i^{(t-1)}$ is the model prediction at iteration $t-1$ (Source 1, p. 42).\n- $f_t$ represents the new tree added at iteration $t$ (Source 1, p. 42).\n- $l$ is the loss function, such as logistic loss for classification (Source 1, p. 42).\n- $\\Omega(f_t)$ is a regularization term that penalizes model complexity (Source 1, p. 42).",
+                    "generation_seconds": 9.111079599999357,
+                    "cache_hit": false
+                }
+            }
+        },
+        {
+            "id": "Q18",
+            "question": "How does regularization help XGBoost?",
+            "relevant_chunks": [
+                110
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        110,
+                        109,
+                        107,
+                        128,
+                        124
+                    ],
+                    "relevant_chunks_retrieved": [
+                        110
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 110,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 109,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 107,
+                            "pages": [
+                                41,
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 128,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 124,
+                            "pages": [
+                                51,
+                                52
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "XGBoost applies L1 and L2 regularization on leaf weights to control overfitting and improve generalization (Source 1, p. 42). Additionally, it includes a regularization term, $\\Omega(f_t)$, in its objective function to penalize model complexity (Source 2, p. 42).",
+                    "generation_seconds": 1.7314946000005875,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        110,
+                        109,
+                        107,
+                        128,
+                        124
+                    ],
+                    "relevant_chunks_retrieved": [
+                        110
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 110,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 109,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 107,
+                            "pages": [
+                                41,
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 128,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 124,
+                            "pages": [
+                                51,
+                                52
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "XGBoost applies L1 and L2 regularization on leaf weights to control overfitting and improve generalization (Source 1, p. 42). Additionally, it includes a regularization term, $\\Omega(f_t)$, in its objective function to penalize model complexity (Source 2, p. 42).",
+                    "generation_seconds": null,
+                    "cache_hit": true
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        110,
+                        109,
+                        107,
+                        128,
+                        124
+                    ],
+                    "relevant_chunks_retrieved": [
+                        110
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 110,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": [
+                                "4.6 XGBoost"
+                            ]
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 109,
+                            "pages": [
+                                42
+                            ],
+                            "parent_headings": [
+                                "4.6 XGBoost"
+                            ]
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 107,
+                            "pages": [
+                                41,
+                                42
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 128,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 124,
+                            "pages": [
+                                51,
+                                52
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "XGBoost helps control overfitting and improve generalization by applying L1 and L2 regularization on leaf weights (Source 1, p. 42). Additionally, it includes a regularization term, $\\Omega(f_t)$, in its objective function that penalizes model complexity (Source 2, p. 42).",
+                    "generation_seconds": 1.260171399999308,
+                    "cache_hit": false
+                }
+            }
+        },
+        {
+            "id": "Q34",
+            "question": "Which organization provided the land-cover data used in the study?",
+            "relevant_chunks": [
+                71
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        89,
+                        138,
+                        90,
+                        6,
+                        88
+                    ],
+                    "relevant_chunks_retrieved": [],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 89,
+                            "pages": [
+                                35
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 138,
+                            "pages": [
+                                63
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 90,
+                            "pages": [
+                                35,
+                                36
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 6,
+                            "pages": [
+                                5
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 88,
+                            "pages": [
+                                34,
+                                35
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "ICIMOD provided the land-cover data used in the study (Source 1, p. 35).",
+                    "generation_seconds": 2.091643400000976,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        89,
+                        90,
+                        138,
+                        88,
+                        6
+                    ],
+                    "relevant_chunks_retrieved": [],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 89,
+                            "pages": [
+                                35
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 90,
+                            "pages": [
+                                35,
+                                36
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 138,
+                            "pages": [
+                                63
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 88,
+                            "pages": [
+                                34,
+                                35
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 6,
+                            "pages": [
+                                5
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The land-cover data used in the study were obtained from ICIMOD (Source 1, p. 35).",
+                    "generation_seconds": 1.33100640000157,
+                    "cache_hit": false
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        89,
+                        90,
+                        138,
+                        88,
+                        6
+                    ],
+                    "relevant_chunks_retrieved": [],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 89,
+                            "pages": [
+                                35
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 90,
+                            "pages": [
+                                35,
+                                36
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 138,
+                            "pages": [
+                                63
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 88,
+                            "pages": [
+                                34,
+                                35
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 6,
+                            "pages": [
+                                5
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "ICIMOD provided the land-cover data used in the study (Source 1, p. 35).",
+                    "generation_seconds": 2.441085899999962,
+                    "cache_hit": false
+                }
+            }
+        },
+        {
+            "id": "Q36",
+            "question": "Which data source was used to obtain the road and river network information?",
+            "relevant_chunks": [
+                71,
+                72
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        53,
+                        83,
+                        71,
+                        97,
+                        15
+                    ],
+                    "relevant_chunks_retrieved": [
+                        71
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 53,
+                            "pages": [
+                                21
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 83,
+                            "pages": [
+                                32
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 71,
+                            "pages": [
+                                25,
+                                26
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 97,
+                            "pages": [
+                                38,
+                                39
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 15,
+                            "pages": [
+                                7
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The retrieved document excerpts do not provide information on the data source used to obtain the road network information. However, the river and stream network information (hydrological parameters such as distance to rivers and streams) was obtained from OpenStreetMap (OSM) (Source 3, pp. 25–26).",
+                    "generation_seconds": 1.3087046000000555,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        83,
+                        53,
+                        82,
+                        85,
+                        84
+                    ],
+                    "relevant_chunks_retrieved": [],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 83,
+                            "pages": [
+                                32
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 53,
+                            "pages": [
+                                21
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 82,
+                            "pages": [
+                                31,
+                                32
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 85,
+                            "pages": [
+                                33
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 84,
+                            "pages": [
+                                32,
+                                33
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The retrieved document excerpts do not provide enough information to answer this question.",
+                    "generation_seconds": 2.895145099999354,
+                    "cache_hit": false
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        83,
+                        53,
+                        82,
+                        85,
+                        84
+                    ],
+                    "relevant_chunks_retrieved": [],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 83,
+                            "pages": [
+                                32
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 53,
+                            "pages": [
+                                21
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 82,
+                            "pages": [
+                                31,
+                                32
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 85,
+                            "pages": [
+                                33
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 84,
+                            "pages": [
+                                32,
+                                33
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        }
+                    ],
+                    "answer": "The retrieved document excerpts do not provide enough information to answer this question.",
+                    "generation_seconds": 2.7531494999984716,
+                    "cache_hit": false
+                }
+            }
+        },
+        {
+            "id": "Q43",
+            "question": "What two physical processes explain the influence of river proximity on landslide susceptibility?",
+            "relevant_chunks": [
+                84
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        43,
+                        127,
+                        84,
+                        116,
+                        68
+                    ],
+                    "relevant_chunks_retrieved": [
+                        84
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 43,
+                            "pages": [
+                                17
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 127,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 84,
+                            "pages": [
+                                32,
+                                33
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 116,
+                            "pages": [
+                                44,
+                                45
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 68,
+                            "pages": [
+                                24
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The two physical processes that explain the influence of river proximity on landslide susceptibility are bank erosion and increased soil saturation (Source 3, pp. 32–33).",
+                    "generation_seconds": 1.111606300000858,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        43,
+                        127,
+                        116,
+                        84,
+                        133
+                    ],
+                    "relevant_chunks_retrieved": [
+                        84
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 43,
+                            "pages": [
+                                17
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 127,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 116,
+                            "pages": [
+                                44,
+                                45
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 84,
+                            "pages": [
+                                32,
+                                33
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 133,
+                            "pages": [
+                                57
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The two physical processes that explain the influence of river proximity on landslide susceptibility are:\n\n* **Bank erosion** (Source 4, pp. 32–33)\n* **Increased soil saturation** (Source 4, pp. 32–33)",
+                    "generation_seconds": 1.142030999999406,
+                    "cache_hit": false
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        43,
+                        127,
+                        116,
+                        84,
+                        133
+                    ],
+                    "relevant_chunks_retrieved": [
+                        84
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 43,
+                            "pages": [
+                                17
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 127,
+                            "pages": [
+                                54
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 116,
+                            "pages": [
+                                44,
+                                45
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 84,
+                            "pages": [
+                                32,
+                                33
+                            ],
+                            "parent_headings": [
+                                "4.2 Data Collection and Preparation"
+                            ]
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 133,
+                            "pages": [
+                                57
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The two physical processes that explain the influence of river proximity on landslide susceptibility are bank erosion and increased soil saturation (Source 4, pp. 32–33).",
+                    "generation_seconds": 1.471603399999367,
+                    "cache_hit": false
+                }
+            }
+        },
+        {
+            "id": "Q72",
+            "question": "Which local administrative area had the highest reported percentage of very-high-susceptibility zones?",
+            "relevant_chunks": [
+                130,
+                131
+            ],
+            "configurations": {
+                "A - Baseline": {
+                    "retrieval_configuration": "A - Baseline",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        130,
+                        139,
+                        136,
+                        105,
+                        134
+                    ],
+                    "relevant_chunks_retrieved": [
+                        130
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 130,
+                            "pages": [
+                                55,
+                                56
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 139,
+                            "pages": [
+                                63
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 136,
+                            "pages": [
+                                59,
+                                60,
+                                61
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 105,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 134,
+                            "pages": [
+                                57,
+                                58
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The retrieved document excerpts do not provide enough information to answer this question.",
+                    "generation_seconds": 4.38504869999997,
+                    "cache_hit": false
+                },
+                "B - Reranker enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": false,
+                    "retrieved_chunks": [
+                        130,
+                        139,
+                        136,
+                        134,
+                        105
+                    ],
+                    "relevant_chunks_retrieved": [
+                        130
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 130,
+                            "pages": [
+                                55,
+                                56
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 139,
+                            "pages": [
+                                63
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 136,
+                            "pages": [
+                                59,
+                                60,
+                                61
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 134,
+                            "pages": [
+                                57,
+                                58
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 105,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": []
+                        }
+                    ],
+                    "answer": "The retrieved document excerpts do not provide enough information to answer this question.",
+                    "generation_seconds": 3.8675007999991067,
+                    "cache_hit": false
+                },
+                "C - Generation enrichment": {
+                    "retrieval_configuration": "B - Reranker enrichment",
+                    "enriched_generation_context": true,
+                    "retrieved_chunks": [
+                        130,
+                        139,
+                        136,
+                        134,
+                        105
+                    ],
+                    "relevant_chunks_retrieved": [
+                        130
+                    ],
+                    "sources": [
+                        {
+                            "source_number": 1,
+                            "chunk_index": 130,
+                            "pages": [
+                                55,
+                                56
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 2,
+                            "chunk_index": 139,
+                            "pages": [
+                                63
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 3,
+                            "chunk_index": 136,
+                            "pages": [
+                                59,
+                                60,
+                                61
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 4,
+                            "chunk_index": 134,
+                            "pages": [
+                                57,
+                                58
+                            ],
+                            "parent_headings": []
+                        },
+                        {
+                            "source_number": 5,
+                            "chunk_index": 105,
+                            "pages": [
+                                41
+                            ],
+                            "parent_headings": [
+                                "4.5 Random Forest"
+                            ]
+                        }
+                    ],
+                    "answer": "The retrieved document excerpts do not provide enough information to answer this question.",
+                    "generation_seconds": 1.8097237999991194,
+                    "cache_hit": false
+                }
+            }
+        }
+    ]
+}
