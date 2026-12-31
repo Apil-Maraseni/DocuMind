@@ -6,6 +6,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 # Each group is sufficient. All members of that group are required.
 RULES = {
+    "Q62": ([[118,119]], [], "Figure 5.1 spans two excerpts. Its four group labels identify the stages."),
+    "Q63": ([[119]], [], "119 locates the activity. The original diagram establishes its group."),
     "Q02": ([[37],[65,70]], [], "Infer the rationale from terrain and heavy rainfall."),
     "Q03": ([[67]], [], "The river names are all in 67."),
     "Q07": ([[78]], [], "The question asks for meaning, not the formula."),
@@ -78,29 +80,51 @@ def build():
         if key=="Q33":
             q.update(reference_answer="Steep hilly terrain and intense monsoon rainfall increase landslide susceptibility.",
                      key_points=["Steep or hilly terrain","Intense monsoon rainfall"])
+        if key in ("Q62","Q63"):
+            q["reference_source"] = "Figure 5.1, printed page 35"
+            q["requires_layout_review"] = True
+        if key == "Q62":
+            stages = ["Exploratory Data Analysis", "Building Machine Learning Model",
+                      "Tuning Model Parameters", "Model Optimization and Selection"]
+            q.update(reference_answer="Figure 5.1 shows four stages in order. They are "
+                     + ", ".join(stages[:3]) + ", and " + stages[3] + ".",
+                     key_points=stages,
+                     grading_note="Accept equivalent names for the four groups. Activities are optional. "
+                     "Landslide Class Distribution is a preceding section heading outside the flowchart.")
+        if key == "Q63":
+            q.update(question="According to Figure 5.1, during which stage is hyperparameter tuning performed?",
+                     reference_answer="Hyperparameter tuning is performed during the Tuning Model Parameters "
+                     "stage, after evaluating the model on test data and computing performance metrics.",
+                     key_points=["Hyperparameter tuning belongs to the Tuning Model Parameters stage."],
+                     grading_note="Accept the third stage or its unambiguous name. The sequence is optional. "
+                     "Stage four covers retraining, re-evaluation and final selection. Check the original "
+                     "diagram for correctness and assess text-only support separately.")
         if not q.get("reference_answer") or not q.get("key_points"):
             raise ValueError(f"{key} missing reference material")
         result.append(q)
     return dict(document=base["document"],version=2,status="draft_for_review",
                 source_files=["dataset_expanded.json","ground_truth_answers.json"],
                 scoring="Complete if any evidence set is contained in the top five. Partial if only some evidence or supporting chunks appear. Otherwise missing.",
-                rerun_groups=["Q20"],archived_conflict_case=answers["Q20"],questions=result)
+                rerun_groups=["Q20","Q63"],revision="2.1",regrade_ids=["Q62","Q63"],archived_conflict_case=answers["Q20"],questions=result)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true",help="Validate without writing")
+    parser.add_argument("--apply", action="store_true",help="Back up and update existing v2")
     args = parser.parse_args()
     data = build()
     q = index(data)
     tests = [("Q34",[89],"complete"),("Q36",[71],"partial"),
              ("Q72",[130,131],"partial"),("Q09",[133],"partial"),
-             ("Q20",[138],"missing"),("Q20",[126],"complete")]
+             ("Q20",[138],"missing"),("Q20",[126],"complete"),
+             ("Q62",[118],"partial"),("Q62",[118,119],"complete"),
+             ("Q63",[118],"missing"),("Q63",[119],"complete")]
     for key, ids, expected in tests:
         if coverage(q[key],ids)!=expected:
             raise ValueError(f"Scoring check failed for {key}")
-    print("Validated 75 questions, 16 reviewed rules and 6 scoring checks.")
-    print("Refresh Q20 and rewrite its paraphrases before evaluating v2.")
+    print("Validated 75 questions, 18 reviewed rules and 10 scoring checks.")
+    print("Regrade Q62 and Q63. Regenerate Q63. Chunk coverage cannot verify diagram layout.")
     if args.check:
         return
     path = ROOT/"dataset_v2.json"
@@ -108,10 +132,40 @@ def main():
     if path.exists() and read(path.name)==data:
         print("Already up to date",path)
         return
-    with path.open("x",encoding="utf-8") as f:
-        f.write(text)
+    if path.exists():
+        if not args.apply:
+            raise SystemExit("Existing dataset unchanged. Use --apply to back up and update.")
+        from hashlib import sha256
+        from tempfile import NamedTemporaryFile
+        original = path.read_bytes()
+        previous = index(json.loads(original.decode("utf-8-sig")))
+        changed = {k for k in q if previous[k] != q[k]}
+        if changed - {"Q62","Q63"}:
+            raise SystemExit(f"Unexpected question changes {changed}. Stopping.")
+        folder = ROOT / ".local_answers" / "dataset_backups"
+        folder.mkdir(parents=True,exist_ok=True)
+        backup = folder / ("dataset_v2_" + sha256(original).hexdigest()[:16] + ".json")
+        if not backup.exists():
+            with backup.open("xb") as f:
+                f.write(original)
+        if backup.read_bytes() != original:
+            raise SystemExit("Backup verification failed")
+        print("Backup",backup)
+        with NamedTemporaryFile(dir=ROOT,delete=False) as tmp:
+            tmp.write(text.encode("utf-8"))
+        temp = Path(tmp.name)
+        try:
+            if path.read_bytes() != original:
+                raise SystemExit("Dataset changed during update")
+            temp.replace(path)
+        finally:
+            temp.unlink(missing_ok=True)
+    else:
+        with path.open("x",encoding="utf-8") as f:
+            f.write(text)
     print("Saved",path)
 
 
 if __name__=="__main__":
     main()
+

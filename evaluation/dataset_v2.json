@@ -8,7 +8,13 @@
   ],
   "scoring": "Complete if any evidence set is contained in the top five. Partial if only some evidence or supporting chunks appear. Otherwise missing.",
   "rerun_groups": [
-    "Q20"
+    "Q20",
+    "Q63"
+  ],
+  "revision": "2.1",
+  "regrade_ids": [
+    "Q62",
+    "Q63"
   ],
   "archived_conflict_case": {
     "id": "Q20",
@@ -1296,11 +1302,12 @@
     {
       "id": "Q62",
       "question": "Which major stages are included in the machine-learning model development lifecycle described in the report?",
-      "reference_answer": "The team identified and collected data, preprocessed them, engineered features and explored the dataset. They split the data, selected and trained models, and evaluated performance. They tuned parameters, retrained and re-evaluated models, then selected the best performer for susceptibility mapping.",
+      "reference_answer": "Figure 5.1 shows four stages in order. They are Exploratory Data Analysis, Building Machine Learning Model, Tuning Model Parameters, and Model Optimization and Selection.",
       "key_points": [
-        "The team identified and collected data, preprocessed them, engineered features and explored the dataset.",
-        "They split the data, selected and trained models, and evaluated performance.",
-        "They tuned parameters, retrained and re-evaluated models, then selected the best performer for susceptibility mapping."
+        "Exploratory Data Analysis",
+        "Building Machine Learning Model",
+        "Tuning Model Parameters",
+        "Model Optimization and Selection"
       ],
       "evidence_sets": [
         [
@@ -1313,28 +1320,33 @@
         119
       ],
       "supporting_chunks": [],
-      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
-      "reviewed_rule": false
+      "annotation_rationale": "Figure 5.1 spans two excerpts. Its four group labels identify the stages.",
+      "reviewed_rule": true,
+      "reference_source": "Figure 5.1, printed page 35",
+      "requires_layout_review": true,
+      "grading_note": "Accept equivalent names for the four groups. Activities are optional. Landslide Class Distribution is a preceding section heading outside the flowchart."
     },
     {
       "id": "Q63",
-      "question": "At what stage of the model development lifecycle are model parameters tuned and optimized?",
-      "reference_answer": "Hyperparameters are tuned during model optimization and selection.",
+      "question": "According to Figure 5.1, during which stage is hyperparameter tuning performed?",
+      "reference_answer": "Hyperparameter tuning is performed during the Tuning Model Parameters stage, after evaluating the model on test data and computing performance metrics.",
       "key_points": [
-        "Hyperparameters are tuned during model optimization and selection."
+        "Hyperparameter tuning belongs to the Tuning Model Parameters stage."
       ],
       "evidence_sets": [
         [
           119
         ]
       ],
-      "grading_note": "The extracted flowchart identifies the stage but does not reliably preserve arrow order.",
+      "grading_note": "Accept the third stage or its unambiguous name. The sequence is optional. Stage four covers retraining, re-evaluation and final selection. Check the original diagram for correctness and assess text-only support separately.",
       "legacy_relevant_chunks": [
         119
       ],
       "supporting_chunks": [],
-      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
-      "reviewed_rule": false
+      "annotation_rationale": "119 locates the activity. The original diagram establishes its group.",
+      "reviewed_rule": true,
+      "reference_source": "Figure 5.1, printed page 35",
+      "requires_layout_review": true
     },
     {
       "id": "Q64",
