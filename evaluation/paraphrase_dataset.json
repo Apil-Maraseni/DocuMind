@@ -1,0 +1,188 @@
+{
+  "document": "Sample.pdf",
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What is the general objective of the project?",
+      "relevant_chunks": [
+        39
+      ],
+      "paraphrases": [
+        "What was the main goal of this project?",
+        "What did the team set out to accomplish overall?",
+        "What is the project trying to achieve?"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "What datasets were collected for landslide susceptibility mapping?",
+      "relevant_chunks": [
+        71,
+        72
+      ],
+      "paraphrases": [
+        "Which datasets went into the landslide susceptibility mapping work?",
+        "What data did the researchers gather to map landslide susceptibility?",
+        "What information was collected to build the susceptibility maps?"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Which resampling methods were used for categorical and continuous raster data?",
+      "relevant_chunks": [
+        92
+      ],
+      "paraphrases": [
+        "How were categorical and continuous rasters resampled?",
+        "Which interpolation technique was used for each of the two raster data types, categorical and continuous?",
+        "How did the team resample class labels versus continuous raster values?"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "Why are areas closer to roads more susceptible to landslides?",
+      "relevant_chunks": [
+        82
+      ],
+      "paraphrases": [
+        "Why is landslide susceptibility higher near roads?",
+        "What makes ground beside a road more likely to slide?",
+        "How does being close to a road increase the chance of a landslide?"
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "How does Random Forest generate its final prediction?",
+      "relevant_chunks": [
+        103
+      ],
+      "paraphrases": [
+        "How are individual tree outputs combined into a Random Forest prediction?",
+        "How does RF arrive at its final decision?",
+        "In a random forest, how do all the trees produce one prediction?"
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "How was the dataset divided for Random Forest training and testing?",
+      "relevant_chunks": [
+        104
+      ],
+      "paraphrases": [
+        "What train/test split did the Random Forest use?",
+        "How much data went into training RF and how much was held out for testing?",
+        "What proportions of the dataset were used to fit and test the random forest?"
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "Which factors were most influential according to the SHAP analysis?",
+      "relevant_chunks": [
+        126
+      ],
+      "paraphrases": [
+        "Which variables mattered most in the SHAP results?",
+        "What were the leading predictors according to the SHAP summary plots?",
+        "Which inputs did SHAP identify as having the strongest influence?"
+      ]
+    },
+    {
+      "id": "Q26",
+      "question": "What is the approximate geographical area of Ilam District, and what is its elevation range?",
+      "relevant_chunks": [
+        65
+      ],
+      "paraphrases": [
+        "How large is Ilam District and what elevations does it span?",
+        "Roughly how much land does Ilam District cover and how low and high does it get?",
+        "What are the district of Ilam's approximate area and minimum and maximum elevations?"
+      ]
+    },
+    {
+      "id": "Q35",
+      "question": "What was the spatial resolution of the Copernicus DEM used in the study?",
+      "relevant_chunks": [
+        71
+      ],
+      "paraphrases": [
+        "What resolution was the Copernicus elevation model used here?",
+        "How large was each grid cell in the study's Copernicus DEM?",
+        "What pixel size did the Copernicus terrain data have in this project?"
+      ]
+    },
+    {
+      "id": "Q36",
+      "question": "Which data source was used to obtain the road and river network information?",
+      "relevant_chunks": [
+        71,
+        72
+      ],
+      "paraphrases": [
+        "Where did the road and river network data come from?",
+        "Which source supplied the river and road layers?",
+        "Where did the team get its data on roads and waterways?"
+      ]
+    },
+    {
+      "id": "Q46",
+      "question": "What integer codes represent forest, riverbed, and built-up area in the study's land-cover classification?",
+      "relevant_chunks": [
+        89
+      ],
+      "paraphrases": [
+        "Which numeric land cover labels mean forest, riverbed and built-up area?",
+        "How were forest, riverbed and built-up land coded in the raster?",
+        "What numbers did the study assign to wooded forest, riverbeds and built-up areas respectively?"
+      ]
+    },
+    {
+      "id": "Q53",
+      "question": "How many landslide points and non-landslide points were used to prepare the final inventory map?",
+      "relevant_chunks": [
+        95
+      ],
+      "paraphrases": [
+        "How many landslide and non-landslide points made up the inventory?",
+        "What were the counts of positive and negative landslide samples in the final inventory map?",
+        "How many locations with and without landslides were used for the inventory?"
+      ]
+    },
+    {
+      "id": "Q67",
+      "question": "At approximately how many trees did Random Forest performance stabilize, and how many trees were used for its optimal reported performance?",
+      "relevant_chunks": [
+        123
+      ],
+      "paraphrases": [
+        "When did Random Forest performance level off, and at what tree count was it best?",
+        "Roughly how many trees did RF need to stabilize and how many gave the best result?",
+        "At what forest sizes did Random Forest performance plateau and peak respectively?"
+      ]
+    },
+    {
+      "id": "Q72",
+      "question": "Which local administrative area had the highest reported percentage of very-high-susceptibility zones?",
+      "relevant_chunks": [
+        130,
+        131
+      ],
+      "paraphrases": [
+        "Which local level had the largest share in the Very High susceptibility class?",
+        "Where was the percentage of land in the highest susceptibility category greatest among local governments?",
+        "Which municipality or rural municipality had the highest proportion classified as very highly susceptible?"
+      ]
+    },
+    {
+      "id": "Q75",
+      "question": "What relationship between slope contours and susceptibility classes was observed in the Sandakpur area?",
+      "relevant_chunks": [
+        136
+      ],
+      "paraphrases": [
+        "How did contour spacing relate to susceptibility levels in Sandakpur?",
+        "What did comparing slope contours with landslide susceptibility in Sandakpur reveal?",
+        "In Sandakpur, how did the pattern of slope contours line up with the mapped susceptibility zones?"
+      ]
+    }
+  ]
+}
