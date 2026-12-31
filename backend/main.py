@@ -28,6 +28,11 @@ from src.hybrid_retriever import hybrid_retrieve
 
 from src.answer_generator import generate_answer
 
+from src.table_enricher import (
+    build_table_index,
+    enrich_table_candidates,
+    expand_table_evidence,
+)
 from src.context_enricher import (
     build_context_index,
     enrich_candidates,
@@ -41,7 +46,7 @@ from src.context_enricher import (
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-APP_VERSION = "2.3.0"
+APP_VERSION = "2.4.0"
 
 RERANKER_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
@@ -51,6 +56,7 @@ FINAL_K = 5
 
 # Hierarchical contextual enrichment
 ENABLE_CONTEXT_ENRICHMENT = True
+ENABLE_TABLE_ENRICHMENT = True
 
 # Document chunking configuration
 CHUNK_SIZE = 200
@@ -82,6 +88,8 @@ documents = {}
 
 # Independent contextual metadata for each document
 context_indexes = {}
+# Each document owns a separate (tables, chunk_to_table) tuple.
+table_indexes = {}
 
 DOCUMENTS_DIR.mkdir(
     parents=True,
@@ -120,7 +128,13 @@ def register_document(document):
         context_index
     )
 
-    # Register contextual metadata and original document.
+    # Use original chunks so the numbered heading stays on the first line.
+    table_index = build_table_index(document["chunks"])
+    logger.info(
+        "Table index ready for %s: %d tables, %d fragments",
+        document["filename"], len(table_index[0]), len(table_index[1])
+    )
+    table_indexes[document_id] = table_index
 
     context_indexes[document_id] = context_index
 
@@ -204,6 +218,7 @@ def load_saved_documents():
     documents.clear()
 
     context_indexes.clear()
+    table_indexes.clear()
 
     loaded_count = 0
 
@@ -408,6 +423,7 @@ async def lifespan(app: FastAPI):
         documents.clear()
 
         context_indexes.clear()
+        table_indexes.clear()
 
         app.state.embedding_model = None
 
@@ -475,6 +491,7 @@ def health_check():
         "documents_loaded": len(documents) > 0,
 
         "context_indexes_loaded": len(context_indexes),
+        "table_indexes_loaded": len(table_indexes),
 
         "retrieval": {
 
@@ -485,6 +502,8 @@ def health_check():
             "final_k": FINAL_K,
 
             "query_expansion": False,
+            "table_header_enrichment": ENABLE_TABLE_ENRICHMENT,
+            "table_evidence_expansion": ENABLE_TABLE_ENRICHMENT,
 
             "contextual_enrichment": (
                 ENABLE_CONTEXT_ENRICHMENT
@@ -656,6 +675,7 @@ def delete_document(document_id: str):
         documents.pop(document_id, None)
 
         context_indexes.pop(document_id, None)
+        table_indexes.pop(document_id, None)
 
         logger.info(
             "Deleted document and context index: %s",
@@ -850,6 +870,7 @@ def upload_pdf(file: UploadFile = File(...)):
         documents.pop(document_id, None)
 
         context_indexes.pop(document_id, None)
+        table_indexes.pop(document_id, None)
 
         raise
 
@@ -862,6 +883,7 @@ def upload_pdf(file: UploadFile = File(...)):
         documents.pop(document_id, None)
 
         context_indexes.pop(document_id, None)
+        table_indexes.pop(document_id, None)
 
         logger.exception("PDF processing failed.")
 
@@ -1082,9 +1104,9 @@ def rerank_candidates(
         reverse=True
     )
 
-    # Select the five highest-ranked chunks.
-
-    return ranked_candidates[:FINAL_K]
+    # Keep the entire ranking until after expansion. Lower-ranked siblings
+    # must retain their own model scores when they enter the final five.
+    return ranked_candidates
 
 
 # ============================================================
@@ -1113,7 +1135,11 @@ def build_sources(retrieved_chunks):
 
             "locations": chunk["locations"],
 
-            "rerank_score": chunk["rerank_score"]
+            # Null for a fragment added from outside the original candidate pool.
+            "rerank_score": chunk["rerank_score"],
+            "table_number": chunk.get("table_number"),
+            "table_anchor_index": chunk.get("table_anchor_index"),
+            "outside_candidate_pool": chunk.get("outside_candidate_pool", False)
         }
 
         for chunk in retrieved_chunks
@@ -1228,6 +1254,18 @@ def ask_question(request: QuestionRequest):
             )
 
         # ----------------------------------------------------
+        # 2b. STRATEGY E: TABLE HEADERS BEFORE RERANKING
+        header_time = 0.0
+        if ENABLE_TABLE_ENRICHMENT:
+            header_start = time.perf_counter()
+            candidates = enrich_table_candidates(candidates, table_indexes)
+            header_time = time.perf_counter() - header_start
+            logger.info(
+                "Strategy E | Header-enriched candidates: %d/%d | %.3f ms",
+                sum(bool(c.get("table_header_enriched")) for c in candidates),
+                len(candidates), header_time * 1000
+            )
+
         # 3. CROSS-ENCODER RERANKING
         # ----------------------------------------------------
 
@@ -1237,7 +1275,7 @@ def ask_question(request: QuestionRequest):
 
         reranking_start = time.perf_counter()
 
-        retrieved_chunks = rerank_candidates(
+        ranked_candidates = rerank_candidates(
 
             question,
 
@@ -1249,6 +1287,28 @@ def ask_question(request: QuestionRequest):
         reranking_time = (
             time.perf_counter() - reranking_start
         )
+
+        # 3b. Expand document-local table evidence in source order. Every
+        # fragment consumes one slot, including siblings outside the pool.
+        expansion_time = 0.0
+        if ENABLE_TABLE_ENRICHMENT:
+            expansion_start = time.perf_counter()
+            retrieved_chunks = expand_table_evidence(
+                ranked_candidates=ranked_candidates,
+                selected_documents=selected_documents,
+                table_indexes=table_indexes,
+                context_indexes=context_indexes if ENABLE_CONTEXT_ENRICHMENT else None,
+                final_k=FINAL_K,
+            )
+            expansion_time = time.perf_counter() - expansion_start
+            logger.info(
+                "Strategy E | Table siblings: %d | Outside pool: %d | %.3f ms",
+                sum(bool(c.get("table_expanded")) for c in retrieved_chunks),
+                sum(bool(c.get("outside_candidate_pool")) for c in retrieved_chunks),
+                expansion_time * 1000
+            )
+        else:
+            retrieved_chunks = ranked_candidates[:FINAL_K]
 
         if not retrieved_chunks:
 
@@ -1263,7 +1323,9 @@ def ask_question(request: QuestionRequest):
 
             + enrichment_time
 
+            + header_time
             + reranking_time
+            + expansion_time
         )
 
         logger.info(
