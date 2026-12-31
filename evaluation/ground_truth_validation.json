@@ -1,0 +1,107 @@
+{
+  "document": "Sample.pdf",
+  "structural_validation": "PASSED",
+  "factual_review": "Manual review required",
+  "question_count": 75,
+  "usable_chunk_count": 147,
+  "errors": [],
+  "questions_with_notes": [
+    "Q02",
+    "Q03",
+    "Q13",
+    "Q15",
+    "Q19",
+    "Q20",
+    "Q22",
+    "Q25",
+    "Q33",
+    "Q34",
+    "Q36",
+    "Q39",
+    "Q51",
+    "Q63",
+    "Q66",
+    "Q70",
+    "Q72"
+  ],
+  "questions_with_alternatives": [
+    "Q02",
+    "Q17",
+    "Q19",
+    "Q20",
+    "Q22",
+    "Q33",
+    "Q34",
+    "Q51",
+    "Q54",
+    "Q66",
+    "Q70"
+  ],
+  "review_flags": {
+    "Q16": [
+      {
+        "alternative": 1,
+        "chunks": [
+          104
+        ],
+        "checks": [
+          "Check numeric values: 20, 80"
+        ]
+      }
+    ],
+    "Q19": [
+      {
+        "alternative": 2,
+        "chunks": [
+          123
+        ],
+        "checks": [
+          "Check numeric values: 0.937"
+        ]
+      }
+    ],
+    "Q20": [
+      {
+        "alternative": 1,
+        "chunks": [
+          126
+        ],
+        "checks": [
+          "Check numeric values: 4"
+        ]
+      }
+    ],
+    "Q26": [
+      {
+        "alternative": 1,
+        "chunks": [
+          65
+        ],
+        "checks": [
+          "Check numeric values: 3636"
+        ]
+      }
+    ]
+  },
+  "review_queue": [
+    "Q02",
+    "Q03",
+    "Q13",
+    "Q15",
+    "Q16",
+    "Q19",
+    "Q20",
+    "Q22",
+    "Q25",
+    "Q26",
+    "Q33",
+    "Q34",
+    "Q36",
+    "Q39",
+    "Q51",
+    "Q63",
+    "Q66",
+    "Q70",
+    "Q72"
+  ]
+}
