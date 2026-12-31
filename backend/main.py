@@ -51,7 +51,7 @@ APP_VERSION = "2.4.0"
 RERANKER_NAME = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 
 # Optimized retrieval configuration
-CANDIDATE_K = 40
+CANDIDATE_K = 50
 FINAL_K = 5
 
 # Hierarchical contextual enrichment

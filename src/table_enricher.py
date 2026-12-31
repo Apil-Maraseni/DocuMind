@@ -1,4 +1,4 @@
-"""DocuMind Strategy E: table headers for ranking, then original table evidence.
+"""DocuMind Strategy G: table headers for ranking, then original table evidence.
 
 Build one index per document from its original chunks. Apply header enrichment
 after hierarchical enrichment and before the cross-encoder. Pass the entire
@@ -9,7 +9,8 @@ import re
 
 from src.context_enricher import enrich_candidate
 
-MAX_TABLE_CHUNKS = 6
+MAX_TABLE_CHUNKS = 6  # Detection limit
+MAX_EXPANDED_CHUNKS_PER_TABLE = 3  # Set to None for Strategy E
 TABLE_PATTERN = re.compile(
     r"^Table\s+(\d+(?:\.\d+)*)\s*[:.-]\s*(.+)$", re.IGNORECASE
 )
@@ -145,14 +146,21 @@ def expand_table_evidence(
     table_indexes,
     context_indexes=None,
     final_k=5,
+    *,
+    max_per_table=MAX_EXPANDED_CHUNKS_PER_TABLE,
 ):
-    """Apply Strategy E to globally reranked candidates, preserving document order
+    """Apply a per-table budget to globally reranked candidates, preserving document order
     within each table. Every unique fragment consumes one position.
 
     Pass the full ranking so even low-ranked siblings keep their own scores.
     For an out-of-pool sibling, rerank_score is None. The anchor's index is
     recorded separately. Pass context_indexes when heading enrichment is on.
     """
+    # None restores the original unrestricted Strategy E.
+    if max_per_table is not None and (
+        type(max_per_table) is not int or max_per_table < 1
+    ):
+        raise ValueError("max_per_table must be a positive integer or None")
     if final_k < 0:
         raise ValueError("final_k must be nonnegative")
     if not final_k:
@@ -171,6 +179,9 @@ def expand_table_evidence(
     for doc_id, anchor in ranked:
         table = _table_for(doc_id, anchor, table_indexes)
         members = table["chunk_indices"] if table else [anchor]
+        # Always use the same source-order prefix, even for later anchors.
+        if table and max_per_table is not None:
+            members = members[:max_per_table]
         for index in members:
             key = (doc_id, index)
             if key in seen:
@@ -187,4 +198,5 @@ def expand_table_evidence(
             if len(output) == final_k:
                 return output
     return output
+
 
