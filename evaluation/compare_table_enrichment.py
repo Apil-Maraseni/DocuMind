@@ -65,11 +65,14 @@ METRIC_NAMES = [
     "mrr@10"
 ]
 
+STRATEGY_E = "E - Header + table expansion"
+
 CONFIGURATIONS = [
     "A - Baseline",
     "B - Adjacent enrichment",
     "C - Table header enrichment",
-    "D - Table reconstruction"
+    "D - Table reconstruction",
+    STRATEGY_E
 ]
 
 DIAGNOSTIC_QUESTIONS = {
@@ -669,6 +672,8 @@ def prepare_configuration_texts(
             )
         )
 
+    # Identical inputs to C. Time a separate prediction pass for E.
+    prepared[STRATEGY_E] = prepared["C - Table header enrichment"]
     return prepared
 
 
@@ -963,7 +968,10 @@ def evaluate_question(
 
         original_ranking = reranking["ranking"]
 
-        if name == "D - Table reconstruction":
+        expansion_seconds = 0.0
+        if name in {"D - Table reconstruction", STRATEGY_E}:
+            # Expand only after scoring. Each fragment uses one top-k slot.
+            expansion_start = time.perf_counter()
 
             final_ranking = expand_table_evidence(
 
@@ -974,8 +982,8 @@ def evaluate_question(
                 chunk_to_table
             )
 
+            expansion_seconds = time.perf_counter() - expansion_start
         else:
-
             final_ranking = original_ranking
 
         metrics = calculate_metrics(
@@ -1033,6 +1041,10 @@ def evaluate_question(
 
             "table_evidence": table_coverage,
 
+            "expansion_seconds": expansion_seconds,
+            "predict_plus_expansion_seconds": (
+                reranking["reranking_seconds"] + expansion_seconds
+            ),
             "reranking_seconds": (
                 reranking["reranking_seconds"]
             ),
@@ -1104,6 +1116,12 @@ def aggregate_results(details):
 
             "metrics": metrics,
 
+            "mean_expansion_seconds": average([
+                result["expansion_seconds"] for result in results
+            ]),
+            "mean_predict_plus_expansion_seconds": average([
+                result["predict_plus_expansion_seconds"] for result in results
+            ]),
             "mean_reranking_seconds": average([
 
                 result["reranking_seconds"]
@@ -1145,10 +1163,12 @@ def print_metric_table(title, details, aggregate):
         f"{'R@5':<12}"
         f"{'R@10':<12}"
         f"{'MRR@10':<12}"
-        f"{'Rerank(s)':<12}"
+        f"{'Predict(s)':<12}"
+        f"{'Expand(ms)':<12}"
+        f"{'Sum(s)':<12}"
     )
 
-    print("-" * 93)
+    print("-" * 117)
 
     for name, result in aggregate.items():
 
@@ -1161,6 +1181,8 @@ def print_metric_table(title, details, aggregate):
             f"{metrics['recall@10']:<12.4f}"
             f"{metrics['mrr@10']:<12.4f}"
             f"{result['mean_reranking_seconds']:<12.4f}"
+            f"{1000 * result['mean_expansion_seconds']:<12.4f}"
+            f"{result['mean_predict_plus_expansion_seconds']:<12.4f}"
         )
 
 
@@ -1566,6 +1588,13 @@ def main():
     impact = analyze_impact(detailed_results)
 
     print_impact(impact)
+    # Repeated model predictions can occasionally break close ties differently.
+    mismatches = [
+        row["id"] for row in detailed_results
+        if row["configurations"]["C - Table header enrichment"]["raw_reranked_top_10"]
+        != row["configurations"][STRATEGY_E]["raw_reranked_top_10"]
+    ]
+    print("C/E raw top-10 mismatches before expansion:", mismatches)
 
     print_diagnostics(detailed_results)
 
@@ -1634,6 +1663,7 @@ def main():
         "group_results": group_results,
 
         "question_impact": impact,
+        "c_e_raw_top10_mismatches": mismatches,
 
         "baseline_verification": baseline_check,
 
