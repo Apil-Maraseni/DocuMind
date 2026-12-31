@@ -1,0 +1,1587 @@
+{
+  "document": "Sample.pdf",
+  "version": 2,
+  "status": "draft_for_review",
+  "source_files": [
+    "dataset_expanded.json",
+    "ground_truth_answers.json"
+  ],
+  "scoring": "Complete if any evidence set is contained in the top five. Partial if only some evidence or supporting chunks appear. Otherwise missing.",
+  "rerun_groups": [
+    "Q20"
+  ],
+  "archived_conflict_case": {
+    "id": "Q20",
+    "question": "Which factors were most influential according to the SHAP analysis?",
+    "relevant_chunks": [
+      126
+    ],
+    "reference_answer": "The SHAP results section identifies slope, TRI and distance to roads as the leading factors for XGBoost, with similar trends for Random Forest. The conclusion instead lists slope, aspect and forest cover (LC-4).",
+    "key_points": [
+      "The SHAP results section identifies slope, TRI and distance to roads as the leading factors for XGBoost, with similar trends for Random Forest.",
+      "The conclusion instead lists slope, aspect and forest cover (LC-4)."
+    ],
+    "evidence_sets": [
+      [
+        126
+      ],
+      [
+        138
+      ]
+    ],
+    "grading_note": "Prefer section 6.1.7 for the SHAP question. Accept a clearly attributed conclusion-only answer with a conflict flag for review. Do not require both accounts or merge them into a single ranking."
+  },
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What is the general objective of the project?",
+      "reference_answer": "The project aims to develop a machine learning model to map landslide susceptibility in Ilam District. The model uses geospatial and environmental parameters.",
+      "key_points": [
+        "The project aims to develop a machine learning model to map landslide susceptibility in Ilam District.",
+        "The model uses geospatial and environmental parameters."
+      ],
+      "evidence_sets": [
+        [
+          39
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        39
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q02",
+      "question": "Why was Ilam District selected as the study area?",
+      "reference_answer": "Ilam has steep, hilly terrain prone to landslides. The report also describes recurring damage during heavy monsoon rains, which helps explain the choice of study area.",
+      "key_points": [
+        "Ilam has steep, hilly terrain prone to landslides.",
+        "The report also describes recurring damage during heavy monsoon rains, which helps explain the choice of study area."
+      ],
+      "evidence_sets": [
+        [
+          37
+        ],
+        [
+          65,
+          70
+        ]
+      ],
+      "grading_note": "The rationale is inferred from terrain and hazard descriptions. Do not require an explicit selection criterion or claim the report ranked other districts.",
+      "legacy_relevant_chunks": [
+        65
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Infer the rationale from terrain and heavy rainfall.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q03",
+      "question": "What are the major rivers in Ilam District?",
+      "reference_answer": "The major rivers are Mai Khola, Puwa Khola, Jogmai Khola and Deumai Khola.",
+      "key_points": [
+        "The major rivers are Mai Khola, Puwa Khola, Jogmai Khola and Deumai Khola."
+      ],
+      "evidence_sets": [
+        [
+          67
+        ]
+      ],
+      "grading_note": "Chunk 67 names all four rivers. Chunk 68 adds flood context.",
+      "legacy_relevant_chunks": [
+        67,
+        68
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "The river names are all in 67.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q04",
+      "question": "What datasets were collected for landslide susceptibility mapping?",
+      "reference_answer": "The terrain inputs were elevation, slope, aspect, TWI, TRI and flow accumulation. The team also collected land cover and distances to roads and to rivers or streams. Historical landslide locations supplied the inventory map.",
+      "key_points": [
+        "The terrain inputs were elevation, slope, aspect, TWI, TRI and flow accumulation.",
+        "The team also collected land cover and distances to roads and to rivers or streams.",
+        "Historical landslide locations supplied the inventory map."
+      ],
+      "evidence_sets": [
+        [
+          71,
+          72
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        71,
+        72
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q05",
+      "question": "Which coordinate reference system was used in the study?",
+      "reference_answer": "The study used UTM Zone 45N (EPSG:32645).",
+      "key_points": [
+        "The study used UTM Zone 45N (EPSG:32645)."
+      ],
+      "evidence_sets": [
+        [
+          91
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        91
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q06",
+      "question": "Which resampling methods were used for categorical and continuous raster data?",
+      "reference_answer": "Categorical rasters used nearest-neighbour interpolation. Continuous rasters used bilinear interpolation.",
+      "key_points": [
+        "Categorical rasters used nearest-neighbour interpolation.",
+        "Continuous rasters used bilinear interpolation."
+      ],
+      "evidence_sets": [
+        [
+          92
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        92
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q07",
+      "question": "What does the Topographic Wetness Index measure?",
+      "reference_answer": "TWI estimates a location’s tendency to accumulate water based on its upslope contributing area and local slope.",
+      "key_points": [
+        "TWI estimates a location’s tendency to accumulate water based on its upslope contributing area and local slope."
+      ],
+      "evidence_sets": [
+        [
+          78
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        78,
+        79
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "The question asks for meaning, not the formula.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q08",
+      "question": "What does the Topographic Ruggedness Index measure?",
+      "reference_answer": "TRI measures terrain roughness through elevation differences between a cell and its neighbours.",
+      "key_points": [
+        "TRI measures terrain roughness through elevation differences between a cell and its neighbours."
+      ],
+      "evidence_sets": [
+        [
+          80
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        80
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q09",
+      "question": "Why are areas closer to roads more susceptible to landslides?",
+      "reference_answer": "Road construction can destabilize slopes through cutting, excavation and other human disturbance.",
+      "key_points": [
+        "Road construction can destabilize slopes through cutting, excavation and other human disturbance."
+      ],
+      "evidence_sets": [
+        [
+          82
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        82
+      ],
+      "supporting_chunks": [
+        133
+      ],
+      "annotation_rationale": "133 explains slope cutting only. 82 covers other disturbances too.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q10",
+      "question": "How can proximity to rivers influence landslide occurrence?",
+      "reference_answer": "Nearby rivers can erode the banks of a slope. They can also increase soil saturation, raising landslide susceptibility.",
+      "key_points": [
+        "Nearby rivers can erode the banks of a slope.",
+        "They can also increase soil saturation, raising landslide susceptibility."
+      ],
+      "evidence_sets": [
+        [
+          84
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        84
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q11",
+      "question": "What is flow accumulation?",
+      "reference_answer": "Flow accumulation counts the upstream cells that drain into a given cell.",
+      "key_points": [
+        "Flow accumulation counts the upstream cells that drain into a given cell."
+      ],
+      "evidence_sets": [
+        [
+          86
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        86
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q12",
+      "question": "What is the purpose of a landslide inventory map?",
+      "reference_answer": "An inventory map records where past landslides occurred. It provides evidence for relating those occurrences to terrain conditions.",
+      "key_points": [
+        "An inventory map records where past landslides occurred.",
+        "It provides evidence for relating those occurrences to terrain conditions."
+      ],
+      "evidence_sets": [
+        [
+          95
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        95,
+        96
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "The purpose is explained before the encoding formula.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q13",
+      "question": "How does bootstrap aggregation work in Random Forest?",
+      "reference_answer": "Each tree trains on a bootstrap sample drawn with replacement from the training data. About 63% of the original observations appear at least once in a typical sample, leaving the rest for out-of-bag error estimation.",
+      "key_points": [
+        "Each tree trains on a bootstrap sample drawn with replacement from the training data.",
+        "About 63% of the original observations appear at least once in a typical sample, leaving the rest for out-of-bag error estimation."
+      ],
+      "evidence_sets": [
+        [
+          101
+        ]
+      ],
+      "grading_note": "Sampling with replacement per tree is essential. The fraction refers to unique observations. OOB details are optional.",
+      "legacy_relevant_chunks": [
+        101
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q14",
+      "question": "Why does Random Forest use random feature selection?",
+      "reference_answer": "Considering a random subset of features at each split reduces correlation between trees and encourages diverse decision boundaries.",
+      "key_points": [
+        "Considering a random subset of features at each split reduces correlation between trees and encourages diverse decision boundaries."
+      ],
+      "evidence_sets": [
+        [
+          102
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        102
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q15",
+      "question": "How does Random Forest generate its final prediction?",
+      "reference_answer": "For classification, the report describes majority voting across the individual trees. For the continuous susceptibility map, it uses the fraction of trees voting for landslide occurrence.",
+      "key_points": [
+        "For classification, the report describes majority voting across the individual trees.",
+        "For the continuous susceptibility map, it uses the fraction of trees voting for landslide occurrence."
+      ],
+      "evidence_sets": [
+        [
+          103
+        ]
+      ],
+      "grading_note": "Majority voting suffices for the class. The probability is optional. Summation followed by a logistic transformation belongs to XGBoost in chunk 111.",
+      "legacy_relevant_chunks": [
+        103
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q16",
+      "question": "How was the dataset divided for Random Forest training and testing?",
+      "reference_answer": "Random Forest used 80% of the extracted samples for training and 20% for testing.",
+      "key_points": [
+        "Random Forest used 80% of the extracted samples for training and 20% for testing."
+      ],
+      "evidence_sets": [
+        [
+          104
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        104
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q17",
+      "question": "How does the gradient boosting mechanism work in XGBoost?",
+      "reference_answer": "XGBoost adds trees sequentially to correct errors in the current ensemble. Each new tree is chosen to reduce a differentiable loss with a penalty for model complexity.",
+      "key_points": [
+        "XGBoost adds trees sequentially to correct errors in the current ensemble.",
+        "Each new tree is chosen to reduce a differentiable loss with a penalty for model complexity."
+      ],
+      "evidence_sets": [
+        [
+          107,
+          109
+        ],
+        [
+          109
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        109
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q18",
+      "question": "How does regularization help XGBoost?",
+      "reference_answer": "L1 and L2 penalties on leaf weights limit model complexity, reduce overfitting and improve generalization.",
+      "key_points": [
+        "L1 and L2 penalties on leaf weights limit model complexity, reduce overfitting and improve generalization."
+      ],
+      "evidence_sets": [
+        [
+          110
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        110
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q19",
+      "question": "What were the validation ROC-AUC scores of Random Forest and XGBoost?",
+      "reference_answer": "The model comparison reports validation ROC-AUC of about 0.87 for Random Forest and 0.937 for XGBoost.",
+      "key_points": [
+        "The model comparison reports validation ROC-AUC of about 0.87 for Random Forest and 0.937 for XGBoost."
+      ],
+      "evidence_sets": [
+        [
+          123
+        ],
+        [
+          128
+        ]
+      ],
+      "grading_note": "Accept RF around 0.87 and XGBoost 0.93–0.94 from chunk 123. Chunk 120 reports a ROC comparison without explicitly naming the validation split.",
+      "legacy_relevant_chunks": [
+        123,
+        128
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Accept explicitly labelled validation ranges or point estimates.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q20",
+      "question": "According to the SHAP summary plot analysis in Section 6.1.7, which factors were most influential for XGBoost?",
+      "reference_answer": "Slope, TRI and distance to roads were most influential for XGBoost.",
+      "key_points": [
+        "Slope",
+        "Terrain or topographic ruggedness index (TRI)",
+        "Distance to roads"
+      ],
+      "evidence_sets": [
+        [
+          126
+        ]
+      ],
+      "grading_note": "Require the three factors from Section 6.1.7. Do not merge in the conclusion's ranking.",
+      "legacy_relevant_chunks": [
+        126
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Section 6.1.7 directly reports the XGBoost SHAP ranking.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q21",
+      "question": "Which landslide conditioning factors were identified as dominant by both models?",
+      "reference_answer": "Both models identified slope, TRI and distance to roads as dominant in the feature importance analysis.",
+      "key_points": [
+        "Both models identified slope, TRI and distance to roads as dominant in the feature importance analysis."
+      ],
+      "evidence_sets": [
+        [
+          127
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        127
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q22",
+      "question": "What are the five landslide susceptibility zones?",
+      "reference_answer": "The five zones are Very Low, Low, Moderate, High and Very High.",
+      "key_points": [
+        "The five zones are Very Low, Low, Moderate, High and Very High."
+      ],
+      "evidence_sets": [
+        [
+          105
+        ],
+        [
+          113
+        ],
+        [
+          130
+        ]
+      ],
+      "grading_note": "The abstract calls the middle zone Medium. Accept Medium or Moderate.",
+      "legacy_relevant_chunks": [
+        130
+      ],
+      "supporting_chunks": [
+        7
+      ],
+      "annotation_rationale": "Map sections list all five labels. The abstract uses Medium for Moderate.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q23",
+      "question": "What are the main limitations of the developed models?",
+      "reference_answer": "The models were trained for Ilam and may require retraining elsewhere. Input map resolution can hide small landslides. Static inputs miss short-term triggers and changes over time. Only Random Forest and XGBoost were evaluated.",
+      "key_points": [
+        "The models were trained for Ilam and may require retraining elsewhere.",
+        "Input map resolution can hide small landslides.",
+        "Static inputs miss short-term triggers and changes over time.",
+        "Only Random Forest and XGBoost were evaluated."
+      ],
+      "evidence_sets": [
+        [
+          140,
+          141
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        140,
+        141
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q24",
+      "question": "What future enhancements were suggested for the project?",
+      "reference_answer": "The authors proposed adding rainfall time series, soil moisture changes and vegetation dynamics. They also suggested testing more algorithms, including deep learning. Higher-resolution spatial data and larger landslide inventories could improve detection and generalization.",
+      "key_points": [
+        "The authors proposed adding rainfall time series, soil moisture changes and vegetation dynamics.",
+        "They also suggested testing more algorithms, including deep learning.",
+        "Higher-resolution spatial data and larger landslide inventories could improve detection and generalization."
+      ],
+      "evidence_sets": [
+        [
+          142
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        142
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q25",
+      "question": "What are the main conclusions of the landslide susceptibility study?",
+      "reference_answer": "XGBoost outperformed Random Forest in ROC-AUC, precision–recall balance, calibration and generalization. Its maps separated high-risk areas and aligned with observed landslides. The authors recommended XGBoost for regional risk assessment, mitigation and planning.",
+      "key_points": [
+        "XGBoost outperformed Random Forest in ROC-AUC, precision–recall balance, calibration and generalization.",
+        "Its maps separated high-risk areas and aligned with observed landslides.",
+        "The authors recommended XGBoost for regional risk assessment, mitigation and planning."
+      ],
+      "evidence_sets": [
+        [
+          138,
+          139
+        ]
+      ],
+      "grading_note": "Factor lists are optional. Compare claims against their cited section because chunks 126 and 138 disagree.",
+      "legacy_relevant_chunks": [
+        138,
+        139
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q26",
+      "question": "What is the approximate geographical area of Ilam District, and what is its elevation range?",
+      "reference_answer": "Ilam covers approximately 1,703 km². Its elevation ranges from about 140 to 3,636 metres above sea level.",
+      "key_points": [
+        "Ilam covers approximately 1,703 km².",
+        "Its elevation ranges from about 140 to 3,636 metres above sea level."
+      ],
+      "evidence_sets": [
+        [
+          65
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        65
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q27",
+      "question": "What are the four main climatic seasons experienced in Ilam District?",
+      "reference_answer": "Ilam has pre-monsoon (spring), monsoon, post-monsoon (autumn) and winter seasons.",
+      "key_points": [
+        "Ilam has pre-monsoon (spring), monsoon, post-monsoon (autumn) and winter seasons."
+      ],
+      "evidence_sets": [
+        [
+          66
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        66
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q28",
+      "question": "During which months does Ilam receive most of its rainfall, and what drives this seasonal rainfall?",
+      "reference_answer": "Most rain falls from June through September. Monsoon winds from the Bay of Bengal drive this rainfall.",
+      "key_points": [
+        "Most rain falls from June through September.",
+        "Monsoon winds from the Bay of Bengal drive this rainfall."
+      ],
+      "evidence_sets": [
+        [
+          66
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        66
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q29",
+      "question": "What discharge measurements were recorded for Mai Khola at Chisapani and Puwa Khola at Sajbate?",
+      "reference_answer": "Mai Khola at Chisapani recorded about 3.2 m³/s. Puwa Khola at Sajbate recorded about 1.3 m³/s.",
+      "key_points": [
+        "Mai Khola at Chisapani recorded about 3.2 m³/s.",
+        "Puwa Khola at Sajbate recorded about 1.3 m³/s."
+      ],
+      "evidence_sets": [
+        [
+          67
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        67
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q30",
+      "question": "How do the tributaries of the Kankai River system contribute to regional flood dynamics?",
+      "reference_answer": "The tributaries combine to feed the Kankai basin. Heavy monsoon rainfall increases runoff and peak discharge, which can raise river levels to alert stages downstream.",
+      "key_points": [
+        "The tributaries combine to feed the Kankai basin.",
+        "Heavy monsoon rainfall increases runoff and peak discharge, which can raise river levels to alert stages downstream."
+      ],
+      "evidence_sets": [
+        [
+          67,
+          68
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        67,
+        68
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q31",
+      "question": "What was Ilam District's approximate population in the 2021 census, and how many urban and rural municipalities does it have?",
+      "reference_answer": "The 2021 census population was approximately 279,534. Ilam had four urban and six rural municipalities.",
+      "key_points": [
+        "The 2021 census population was approximately 279,534.",
+        "Ilam had four urban and six rural municipalities."
+      ],
+      "evidence_sets": [
+        [
+          69
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        69
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q32",
+      "question": "What types of infrastructure were damaged during the October 2025 rainfall disaster in Ilam?",
+      "reference_answer": "The disaster damaged roads, bridges, buildings, drinking water systems and irrigation infrastructure.",
+      "key_points": [
+        "The disaster damaged roads, bridges, buildings, drinking water systems and irrigation infrastructure."
+      ],
+      "evidence_sets": [
+        [
+          70
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        70
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q33",
+      "question": "Which features of Ilam's terrain and rainfall pattern are associated with landslide occurrence in the report?",
+      "reference_answer": "Steep hilly terrain and intense monsoon rainfall increase landslide susceptibility.",
+      "key_points": [
+        "Steep or hilly terrain",
+        "Intense monsoon rainfall"
+      ],
+      "evidence_sets": [
+        [
+          37
+        ],
+        [
+          65,
+          70
+        ]
+      ],
+      "grading_note": "Require steep or hilly terrain and intense monsoon rain. Specific months are optional.",
+      "legacy_relevant_chunks": [
+        65,
+        66,
+        70
+      ],
+      "supporting_chunks": [
+        66
+      ],
+      "annotation_rationale": "Terrain and intense monsoon rainfall suffice. Months are optional.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q34",
+      "question": "Which organization provided the land-cover data used in the study?",
+      "reference_answer": "The International Centre for Integrated Mountain Development (ICIMOD) provided the land-cover data.",
+      "key_points": [
+        "The International Centre for Integrated Mountain Development (ICIMOD) provided the land-cover data."
+      ],
+      "evidence_sets": [
+        [
+          71
+        ],
+        [
+          89
+        ]
+      ],
+      "grading_note": "Either source identifies ICIMOD. Its acronym alone is sufficient.",
+      "legacy_relevant_chunks": [
+        71
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Both excerpts independently identify ICIMOD.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q35",
+      "question": "What was the spatial resolution of the Copernicus DEM used in the study?",
+      "reference_answer": "The Copernicus DEM had a spatial resolution of 30 metres.",
+      "key_points": [
+        "The Copernicus DEM had a spatial resolution of 30 metres."
+      ],
+      "evidence_sets": [
+        [
+          71
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        71
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q36",
+      "question": "Which data source was used to obtain the road and river network information?",
+      "reference_answer": "OpenStreetMap (OSM) supplied the road network. It also supplied the river and stream network.",
+      "key_points": [
+        "OpenStreetMap (OSM) supplied the road network.",
+        "It also supplied the river and stream network."
+      ],
+      "evidence_sets": [
+        [
+          71,
+          72
+        ]
+      ],
+      "grading_note": "Both rows support the shared answer. One statement explicitly covering both networks is sufficient.",
+      "legacy_relevant_chunks": [
+        71,
+        72
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "The two source rows separately cover rivers and roads.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q37",
+      "question": "How can elevation influence landslide occurrence in the study area?",
+      "reference_answer": "Higher elevations often coincide with steeper terrain and greater gravitational instability, which can increase susceptibility.",
+      "key_points": [
+        "Higher elevations often coincide with steeper terrain and greater gravitational instability, which can increase susceptibility."
+      ],
+      "evidence_sets": [
+        [
+          73
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        73
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q38",
+      "question": "Why can steeper slopes increase the likelihood of landslides?",
+      "reference_answer": "Steeper slopes increase shear stress and reduce slope stability.",
+      "key_points": [
+        "Steeper slopes increase shear stress and reduce slope stability."
+      ],
+      "evidence_sets": [
+        [
+          74
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        74
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q39",
+      "question": "How is aspect derived from elevation gradients, and how are its values expressed?",
+      "reference_answer": "The report computes aspect using atan2 of the y and x elevation gradients, respectively. It expresses the direction in degrees clockwise from north, from 0° to 360°.",
+      "key_points": [
+        "The report computes aspect using atan2 of the y and x elevation gradients, respectively.",
+        "It expresses the direction in degrees clockwise from north, from 0° to 360°."
+      ],
+      "evidence_sets": [
+        [
+          76
+        ]
+      ],
+      "grading_note": "Grade the report’s stated formula and direction convention. Avoid requiring a particular programming syntax.",
+      "legacy_relevant_chunks": [
+        76
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q40",
+      "question": "How are upslope contributing area and local slope combined to calculate the Topographic Wetness Index?",
+      "reference_answer": "TWI = ln(As / tan(β)), where As is the upslope contributing area and β is the local slope angle in radians.",
+      "key_points": [
+        "TWI = ln(As / tan(β)), where As is the upslope contributing area and β is the local slope angle in radians."
+      ],
+      "evidence_sets": [
+        [
+          79
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        78,
+        79
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "The equation defines both variables.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q41",
+      "question": "How is the Terrain Ruggedness Index calculated from a central cell and its neighboring cells?",
+      "reference_answer": "TRI is the mean of the absolute elevation differences between the central cell and each neighbouring cell.",
+      "key_points": [
+        "TRI is the mean of the absolute elevation differences between the central cell and each neighbouring cell."
+      ],
+      "evidence_sets": [
+        [
+          80
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        80
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q42",
+      "question": "How is the shortest distance from a raster cell to the nearest road determined?",
+      "reference_answer": "Calculate the straight-line distance from the cell to points along the road network and take the minimum.",
+      "key_points": [
+        "Calculate the straight-line distance from the cell to points along the road network and take the minimum."
+      ],
+      "evidence_sets": [
+        [
+          82
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        82
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q43",
+      "question": "What two physical processes explain the influence of river proximity on landslide susceptibility?",
+      "reference_answer": "Bank erosion and increased soil saturation can destabilize slopes near rivers.",
+      "key_points": [
+        "Bank erosion and increased soil saturation can destabilize slopes near rivers."
+      ],
+      "evidence_sets": [
+        [
+          84
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        84
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q44",
+      "question": "How is flow accumulation calculated using upstream cells and flow direction?",
+      "reference_answer": "Use the flow directions to identify all upstream cells draining into the target cell. Count each contributing cell once.",
+      "key_points": [
+        "Use the flow directions to identify all upstream cells draining into the target cell.",
+        "Count each contributing cell once."
+      ],
+      "evidence_sets": [
+        [
+          86
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        86
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q45",
+      "question": "How does land cover differ from land use?",
+      "reference_answer": "Land cover describes the physical or biophysical surface. Land use describes how people use the land.",
+      "key_points": [
+        "Land cover describes the physical or biophysical surface.",
+        "Land use describes how people use the land."
+      ],
+      "evidence_sets": [
+        [
+          88
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        88
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q46",
+      "question": "What integer codes represent forest, riverbed, and built-up area in the study's land-cover classification?",
+      "reference_answer": "Forest is 4, riverbed is 5 and built-up area is 6.",
+      "key_points": [
+        "Forest is 4, riverbed is 5 and built-up area is 6."
+      ],
+      "evidence_sets": [
+        [
+          89
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        89
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q47",
+      "question": "Why are land-cover categories represented by discrete integer values in the raster dataset?",
+      "reference_answer": "Land cover consists of distinct categories. Unique integer codes represent these classes in the raster for processing and use by the classifier.",
+      "key_points": [
+        "Land cover consists of distinct categories.",
+        "Unique integer codes represent these classes in the raster for processing and use by the classifier."
+      ],
+      "evidence_sets": [
+        [
+          89
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        89,
+        90
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "The text explains the categorical raster encoding.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q48",
+      "question": "Why were all raster datasets reprojected to a uniform Coordinate Reference System?",
+      "reference_answer": "Reprojecting the rasters to a common CRS ensured correct spatial alignment across layers.",
+      "key_points": [
+        "Reprojecting the rasters to a common CRS ensured correct spatial alignment across layers."
+      ],
+      "evidence_sets": [
+        [
+          91
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        91
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q49",
+      "question": "In which software were the raster layers aligned, and what consistency was alignment intended to achieve?",
+      "reference_answer": "The team aligned the rasters in QGIS. The goal was consistent spatial alignment and a common resolution across layers.",
+      "key_points": [
+        "The team aligned the rasters in QGIS.",
+        "The goal was consistent spatial alignment and a common resolution across layers."
+      ],
+      "evidence_sets": [
+        [
+          92
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        92
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q50",
+      "question": "Which resampling method was applied to continuous raster datasets?",
+      "reference_answer": "Continuous rasters were resampled using bilinear interpolation.",
+      "key_points": [
+        "Continuous rasters were resampled using bilinear interpolation."
+      ],
+      "evidence_sets": [
+        [
+          92
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        92
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q51",
+      "question": "Which terrain-related parameters were generated from the DEM during preprocessing?",
+      "reference_answer": "The report lists slope, aspect and hydrological indices as DEM derivatives.",
+      "key_points": [
+        "The report lists slope, aspect and hydrological indices as DEM derivatives."
+      ],
+      "evidence_sets": [
+        [
+          93
+        ],
+        [
+          71
+        ]
+      ],
+      "grading_note": "Accept specific hydrological examples such as TWI and flow accumulation.",
+      "legacy_relevant_chunks": [
+        93
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q52",
+      "question": "How were raster-layer values converted into feature values for the landslide and non-landslide sample locations?",
+      "reference_answer": "The team sampled every conditioning-factor raster at each landslide and non-landslide point to obtain its feature values.",
+      "key_points": [
+        "The team sampled every conditioning-factor raster at each landslide and non-landslide point to obtain its feature values."
+      ],
+      "evidence_sets": [
+        [
+          94
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        94
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q53",
+      "question": "How many landslide points and non-landslide points were used to prepare the final inventory map?",
+      "reference_answer": "The inventory used 321 landslide points and 314 non-landslide points.",
+      "key_points": [
+        "The inventory used 321 landslide points and 314 non-landslide points."
+      ],
+      "evidence_sets": [
+        [
+          95
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        95
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q54",
+      "question": "What numerical labels were assigned to landslide-affected and non-landslide cells in the inventory raster?",
+      "reference_answer": "Landslide cells were coded 1 and non-landslide cells were coded 0.",
+      "key_points": [
+        "Landslide cells were coded 1 and non-landslide cells were coded 0."
+      ],
+      "evidence_sets": [
+        [
+          95
+        ],
+        [
+          96
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        95,
+        96
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Each excerpt specifies both binary labels.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q55",
+      "question": "How were recorded landslide locations converted into a binary raster inventory map?",
+      "reference_answer": "Recorded events were mapped as points and rasterized at the resolution of the other thematic layers. Landslide cells received 1 and other cells received 0.",
+      "key_points": [
+        "Recorded events were mapped as points and rasterized at the resolution of the other thematic layers.",
+        "Landslide cells received 1 and other cells received 0."
+      ],
+      "evidence_sets": [
+        [
+          95
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        95,
+        96
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "The point-to-raster procedure and values appear together.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q56",
+      "question": "What range can correlation values take in the conditioning-factor correlation heatmap, and what do the endpoints represent?",
+      "reference_answer": "Correlations range from −1 to +1. The endpoints represent perfect negative and perfect positive correlation, respectively.",
+      "key_points": [
+        "Correlations range from −1 to +1.",
+        "The endpoints represent perfect negative and perfect positive correlation, respectively."
+      ],
+      "evidence_sets": [
+        [
+          115
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        115
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q57",
+      "question": "What relationship was observed between slope and TRI in the correlation analysis, and why?",
+      "reference_answer": "Slope and TRI were strongly positively correlated because steeper terrain tended to have greater local elevation differences.",
+      "key_points": [
+        "Slope and TRI were strongly positively correlated because steeper terrain tended to have greater local elevation differences."
+      ],
+      "evidence_sets": [
+        [
+          115
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        115
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q58",
+      "question": "What information about conditioning factors was examined using boxplots?",
+      "reference_answer": "The boxplots summarized the distributions, variability and outliers of the conditioning factors.",
+      "key_points": [
+        "The boxplots summarized the distributions, variability and outliers of the conditioning factors."
+      ],
+      "evidence_sets": [
+        [
+          116
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        116
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q59",
+      "question": "Which conditioning factors showed wider distributions in the boxplot analysis?",
+      "reference_answer": "Slope and TRI showed wider spreads.",
+      "key_points": [
+        "Slope and TRI showed wider spreads."
+      ],
+      "evidence_sets": [
+        [
+          116
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        116
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q60",
+      "question": "What does the highly skewed flow-accumulation distribution indicate about drainage areas?",
+      "reference_answer": "A small number of cells had very high flow accumulation, indicating concentrated drainage.",
+      "key_points": [
+        "A small number of cells had very high flow accumulation, indicating concentrated drainage."
+      ],
+      "evidence_sets": [
+        [
+          116
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        116
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q61",
+      "question": "What do Class 0 and Class 1 represent in the landslide class distribution?",
+      "reference_answer": "Class 0 means no recorded landslide and Class 1 means a landslide occurred.",
+      "key_points": [
+        "Class 0 means no recorded landslide and Class 1 means a landslide occurred."
+      ],
+      "evidence_sets": [
+        [
+          117
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        117
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q62",
+      "question": "Which major stages are included in the machine-learning model development lifecycle described in the report?",
+      "reference_answer": "The team identified and collected data, preprocessed them, engineered features and explored the dataset. They split the data, selected and trained models, and evaluated performance. They tuned parameters, retrained and re-evaluated models, then selected the best performer for susceptibility mapping.",
+      "key_points": [
+        "The team identified and collected data, preprocessed them, engineered features and explored the dataset.",
+        "They split the data, selected and trained models, and evaluated performance.",
+        "They tuned parameters, retrained and re-evaluated models, then selected the best performer for susceptibility mapping."
+      ],
+      "evidence_sets": [
+        [
+          118,
+          119
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        118,
+        119
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q63",
+      "question": "At what stage of the model development lifecycle are model parameters tuned and optimized?",
+      "reference_answer": "Hyperparameters are tuned during model optimization and selection.",
+      "key_points": [
+        "Hyperparameters are tuned during model optimization and selection."
+      ],
+      "evidence_sets": [
+        [
+          119
+        ]
+      ],
+      "grading_note": "The extracted flowchart identifies the stage but does not reliably preserve arrow order.",
+      "legacy_relevant_chunks": [
+        119
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q64",
+      "question": "Which four prediction categories are represented in a confusion matrix?",
+      "reference_answer": "The four categories are true positives, true negatives, false positives and false negatives.",
+      "key_points": [
+        "The four categories are true positives, true negatives, false positives and false negatives."
+      ],
+      "evidence_sets": [
+        [
+          122
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        122
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q65",
+      "question": "What do AUC values of 1.0 and 0.5 indicate when evaluating a classifier?",
+      "reference_answer": "An AUC of 1.0 indicates perfect discrimination. An AUC of 0.5 indicates chance-level discrimination.",
+      "key_points": [
+        "An AUC of 1.0 indicates perfect discrimination.",
+        "An AUC of 0.5 indicates chance-level discrimination."
+      ],
+      "evidence_sets": [
+        [
+          120
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        120
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q66",
+      "question": "How did the precision–recall performance of XGBoost compare with Random Forest?",
+      "reference_answer": "XGBoost maintained higher precision across most recall levels, detecting landslides with fewer false alarms than Random Forest.",
+      "key_points": [
+        "XGBoost maintained higher precision across most recall levels, detecting landslides with fewer false alarms than Random Forest."
+      ],
+      "evidence_sets": [
+        [
+          121
+        ],
+        [
+          128
+        ]
+      ],
+      "grading_note": "Accept equivalent descriptions of the improved precision–recall trade-off.",
+      "legacy_relevant_chunks": [
+        121
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q67",
+      "question": "At approximately how many trees did Random Forest performance stabilize, and how many trees were used for its optimal reported performance?",
+      "reference_answer": "Random Forest stabilized at approximately 150–200 trees. Its best reported performance used 400 trees.",
+      "key_points": [
+        "Random Forest stabilized at approximately 150–200 trees.",
+        "Its best reported performance used 400 trees."
+      ],
+      "evidence_sets": [
+        [
+          123
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        123
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q68",
+      "question": "At approximately how many boosting rounds did XGBoost performance stabilize?",
+      "reference_answer": "XGBoost performance stabilized near 338 boosting rounds.",
+      "key_points": [
+        "XGBoost performance stabilized near 338 boosting rounds."
+      ],
+      "evidence_sets": [
+        [
+          123
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        123
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q69",
+      "question": "What differences in training and validation behavior did the learning curves reveal about Random Forest and XGBoost?",
+      "reference_answer": "Both models benefited from more training data. Random Forest showed mild overfitting with a small training–validation gap. XGBoost maintained higher validation performance with less overfitting.",
+      "key_points": [
+        "Both models benefited from more training data.",
+        "Random Forest showed mild overfitting with a small training–validation gap.",
+        "XGBoost maintained higher validation performance with less overfitting."
+      ],
+      "evidence_sets": [
+        [
+          124
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        124
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q70",
+      "question": "Which model produced better-calibrated probability estimates according to the calibration-curve analysis?",
+      "reference_answer": "XGBoost was better calibrated, with predicted probabilities closer to observed frequencies.",
+      "key_points": [
+        "XGBoost was better calibrated, with predicted probabilities closer to observed frequencies."
+      ],
+      "evidence_sets": [
+        [
+          125
+        ],
+        [
+          128
+        ]
+      ],
+      "grading_note": "Naming XGBoost is sufficient.",
+      "legacy_relevant_chunks": [
+        125
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q71",
+      "question": "What differences were observed between the spatial patterns of the Random Forest and XGBoost susceptibility maps?",
+      "reference_answer": "Both maps identified similar high-risk areas. XGBoost showed more refined and more clearly separated susceptibility patterns.",
+      "key_points": [
+        "Both maps identified similar high-risk areas.",
+        "XGBoost showed more refined and more clearly separated susceptibility patterns."
+      ],
+      "evidence_sets": [
+        [
+          129
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        129
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q72",
+      "question": "Which local administrative area had the highest reported percentage of very-high-susceptibility zones?",
+      "reference_answer": "Sandakpur Gaunpalika had the highest reported very-high-susceptibility share at 31.0%.",
+      "key_points": [
+        "Sandakpur Gaunpalika had the highest reported very-high-susceptibility share at 31.0%."
+      ],
+      "evidence_sets": [
+        [
+          130,
+          131,
+          132
+        ]
+      ],
+      "grading_note": "Chunk 130 gives the column order, 131 contains Sandakpur, and 132 completes the comparison. The question asks for the name. If given, the percentage must refer to Very High alone.",
+      "legacy_relevant_chunks": [
+        130,
+        131
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Checking a maximum requires the column header and all rows.",
+      "reviewed_rule": true
+    },
+    {
+      "id": "Q73",
+      "question": "What spatial relationship was observed between high-susceptibility zones, stream channels, and major roads?",
+      "reference_answer": "High-susceptibility zones frequently occurred near streams. Some areas near major roads also showed high susceptibility.",
+      "key_points": [
+        "High-susceptibility zones frequently occurred near streams.",
+        "Some areas near major roads also showed high susceptibility."
+      ],
+      "evidence_sets": [
+        [
+          133
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        133
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q74",
+      "question": "How did the Maikhola-region landslide event provide a validation case for the XGBoost susceptibility map?",
+      "reference_answer": "A landslide blocked the Mechi Highway in Maikhola on October 5, 2025. The XGBoost map had classified the affected location as highly susceptible, matching the observed event.",
+      "key_points": [
+        "A landslide blocked the Mechi Highway in Maikhola on October 5, 2025.",
+        "The XGBoost map had classified the affected location as highly susceptible, matching the observed event."
+      ],
+      "evidence_sets": [
+        [
+          134
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        134
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    },
+    {
+      "id": "Q75",
+      "question": "What relationship between slope contours and susceptibility classes was observed in the Sandakpur area?",
+      "reference_answer": "Dense, closely spaced slope contours in Sandakpur coincided with high and very high susceptibility zones, linking steeper slopes to greater susceptibility.",
+      "key_points": [
+        "Dense, closely spaced slope contours in Sandakpur coincided with high and very high susceptibility zones, linking steeper slopes to greater susceptibility."
+      ],
+      "evidence_sets": [
+        [
+          136
+        ]
+      ],
+      "legacy_relevant_chunks": [
+        136
+      ],
+      "supporting_chunks": [],
+      "annotation_rationale": "Inherited from the reference-answer file. Pending independent review.",
+      "reviewed_rule": false
+    }
+  ]
+}
