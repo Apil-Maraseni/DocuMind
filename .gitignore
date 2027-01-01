@@ -83,3 +83,4 @@ evaluation/sample_chunks.json
 
 # Individual contextual generation diagnostics
 evaluation/contextual_generation_Q*.json
+evaluation/reconstruction_GH.json
