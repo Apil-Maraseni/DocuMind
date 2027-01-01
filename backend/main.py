@@ -28,6 +28,11 @@ from src.hybrid_retriever import hybrid_retrieve
 
 from src.answer_generator import generate_answer
 
+from src.table_reconstruction import (
+    build_reconstruction_index,
+    append_reconstructed_evidence,
+    MAX_EXTRA_CHARS,
+)
 from src.table_enricher import (
     build_table_index,
     enrich_table_candidates,
@@ -57,6 +62,7 @@ FINAL_K = 5
 # Hierarchical contextual enrichment
 ENABLE_CONTEXT_ENRICHMENT = True
 ENABLE_TABLE_ENRICHMENT = True
+ENABLE_TABLE_RECONSTRUCTION = True
 
 # Document chunking configuration
 CHUNK_SIZE = 200
@@ -90,6 +96,7 @@ documents = {}
 context_indexes = {}
 # Each document owns a separate (tables, chunk_to_table) tuple.
 table_indexes = {}
+reconstruction_indexes = {}
 
 DOCUMENTS_DIR.mkdir(
     parents=True,
@@ -135,6 +142,15 @@ def register_document(document):
         document["filename"], len(table_index[0]), len(table_index[1])
     )
     table_indexes[document_id] = table_index
+    reconstruction_indexes.pop(document_id, None)
+    if ENABLE_TABLE_RECONSTRUCTION:
+        try:
+            reconstruction = build_reconstruction_index(document)
+            reconstruction_indexes[document_id] = reconstruction
+            logger.info("Strategy H | %s | %d reconstructed tables",
+                        document_id, len(reconstruction.tables))
+        except Exception:
+            logger.exception("Table reconstruction unavailable for %s. Keeping Strategy G.", document_id)
 
     context_indexes[document_id] = context_index
 
@@ -219,6 +235,7 @@ def load_saved_documents():
 
     context_indexes.clear()
     table_indexes.clear()
+    reconstruction_indexes.clear()
 
     loaded_count = 0
 
@@ -424,6 +441,7 @@ async def lifespan(app: FastAPI):
 
         context_indexes.clear()
         table_indexes.clear()
+        reconstruction_indexes.clear()
 
         app.state.embedding_model = None
 
@@ -492,6 +510,7 @@ def health_check():
 
         "context_indexes_loaded": len(context_indexes),
         "table_indexes_loaded": len(table_indexes),
+        "reconstruction_indexes_loaded": len(reconstruction_indexes),
 
         "retrieval": {
 
@@ -504,6 +523,8 @@ def health_check():
             "query_expansion": False,
             "table_header_enrichment": ENABLE_TABLE_ENRICHMENT,
             "table_evidence_expansion": ENABLE_TABLE_ENRICHMENT,
+            "table_reconstruction": ENABLE_TABLE_RECONSTRUCTION,
+            "max_extra_chars": MAX_EXTRA_CHARS,
 
             "contextual_enrichment": (
                 ENABLE_CONTEXT_ENRICHMENT
@@ -676,6 +697,7 @@ def delete_document(document_id: str):
 
         context_indexes.pop(document_id, None)
         table_indexes.pop(document_id, None)
+        reconstruction_indexes.pop(document_id, None)
 
         logger.info(
             "Deleted document and context index: %s",
@@ -871,6 +893,7 @@ def upload_pdf(file: UploadFile = File(...)):
 
         context_indexes.pop(document_id, None)
         table_indexes.pop(document_id, None)
+        reconstruction_indexes.pop(document_id, None)
 
         raise
 
@@ -884,6 +907,7 @@ def upload_pdf(file: UploadFile = File(...)):
 
         context_indexes.pop(document_id, None)
         table_indexes.pop(document_id, None)
+        reconstruction_indexes.pop(document_id, None)
 
         logger.exception("PDF processing failed.")
 
@@ -972,7 +996,7 @@ def retrieve_candidates(
     model
 ):
     """
-    Retrieve up to 40 candidates per selected document.
+    Retrieve up to CANDIDATE_K candidates per selected document.
 
     Hybrid retrieval operates on original chunk text and
     original embeddings.
@@ -989,7 +1013,7 @@ def retrieve_candidates(
         if not chunks:
             continue
 
-        # Handle documents containing fewer than 40 chunks.
+        # Handle documents containing fewer than CANDIDATE_K chunks.
 
         candidate_depth = min(
             CANDIDATE_K,
@@ -1139,7 +1163,13 @@ def build_sources(retrieved_chunks):
             "rerank_score": chunk["rerank_score"],
             "table_number": chunk.get("table_number"),
             "table_anchor_index": chunk.get("table_anchor_index"),
-            "outside_candidate_pool": chunk.get("outside_candidate_pool", False)
+            "outside_candidate_pool": chunk.get("outside_candidate_pool", False),
+            "table_reconstructed": bool(chunk.get("table_reconstructed")),
+            "chunk_indices": chunk.get("chunk_indices", [chunk["chunk_index"]]),
+            "pages_by_chunk": chunk.get("pages_by_chunk", {}),
+            "row_origins": chunk.get("row_origins", []),
+            "table_header_index": chunk.get("table_header_index"),
+            "table_caption_index": chunk.get("table_caption_index"),
         }
 
         for chunk in retrieved_chunks
@@ -1254,14 +1284,14 @@ def ask_question(request: QuestionRequest):
             )
 
         # ----------------------------------------------------
-        # 2b. STRATEGY E: TABLE HEADERS BEFORE RERANKING
+        # 2b. STRATEGY G: TABLE HEADERS BEFORE RERANKING
         header_time = 0.0
         if ENABLE_TABLE_ENRICHMENT:
             header_start = time.perf_counter()
             candidates = enrich_table_candidates(candidates, table_indexes)
             header_time = time.perf_counter() - header_start
             logger.info(
-                "Strategy E | Header-enriched candidates: %d/%d | %.3f ms",
+                "Strategy G | Header-enriched candidates: %d/%d | %.3f ms",
                 sum(bool(c.get("table_header_enriched")) for c in candidates),
                 len(candidates), header_time * 1000
             )
@@ -1302,7 +1332,7 @@ def ask_question(request: QuestionRequest):
             )
             expansion_time = time.perf_counter() - expansion_start
             logger.info(
-                "Strategy E | Table siblings: %d | Outside pool: %d | %.3f ms",
+                "Strategy G | Table siblings: %d | Outside pool: %d | %.3f ms",
                 sum(bool(c.get("table_expanded")) for c in retrieved_chunks),
                 sum(bool(c.get("outside_candidate_pool")) for c in retrieved_chunks),
                 expansion_time * 1000
@@ -1317,6 +1347,25 @@ def ask_question(request: QuestionRequest):
                 detail="No relevant chunks remained after reranking."
             )
 
+        # Preserve source numbering by appending only after final selection.
+        reconstruction_time = 0.0
+        if ENABLE_TABLE_RECONSTRUCTION:
+            start_h = time.perf_counter()
+            original_count = len(retrieved_chunks)
+            try:
+                retrieved_chunks = append_reconstructed_evidence(
+                    retrieved_chunks, reconstruction_indexes,
+                    max_extra_chars=MAX_EXTRA_CHARS,
+                )
+            except Exception:
+                logger.exception("Strategy H failed. Keeping original sources.")
+            reconstruction_time = time.perf_counter() - start_h
+            if len(retrieved_chunks) > original_count:
+                extra = retrieved_chunks[-1]
+                logger.info("Strategy H | Source %d | Table %s | Chunks %s | %d chars",
+                            len(retrieved_chunks), extra["table_number"],
+                            extra["chunk_indices"], len(extra["text"]))
+
         pipeline_time = (
 
             retrieval_time
@@ -1326,6 +1375,7 @@ def ask_question(request: QuestionRequest):
             + header_time
             + reranking_time
             + expansion_time
+            + reconstruction_time
         )
 
         logger.info(
@@ -1471,3 +1521,4 @@ def ask_question(request: QuestionRequest):
             status_code=500,
             detail="Failed to process the question."
         ) from error
+
