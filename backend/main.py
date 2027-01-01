@@ -28,6 +28,7 @@ from src.hybrid_retriever import hybrid_retrieve
 
 from src.answer_generator import generate_answer
 
+from src.temporal_reranker import apply_temporal_reranking
 from src.table_reconstruction import (
     build_reconstruction_index,
     append_reconstructed_evidence,
@@ -63,6 +64,7 @@ FINAL_K = 5
 ENABLE_CONTEXT_ENRICHMENT = True
 ENABLE_TABLE_ENRICHMENT = True
 ENABLE_TABLE_RECONSTRUCTION = True
+ENABLE_TEMPORAL_RERANKING = True
 
 # Document chunking configuration
 CHUNK_SIZE = 200
@@ -524,6 +526,7 @@ def health_check():
             "table_header_enrichment": ENABLE_TABLE_ENRICHMENT,
             "table_evidence_expansion": ENABLE_TABLE_ENRICHMENT,
             "table_reconstruction": ENABLE_TABLE_RECONSTRUCTION,
+            "temporal_reranking": ENABLE_TEMPORAL_RERANKING,
             "max_extra_chars": MAX_EXTRA_CHARS,
 
             "contextual_enrichment": (
@@ -1167,6 +1170,9 @@ def build_sources(retrieved_chunks):
             "table_reconstructed": bool(chunk.get("table_reconstructed")),
             "chunk_indices": chunk.get("chunk_indices", [chunk["chunk_index"]]),
             "pages_by_chunk": chunk.get("pages_by_chunk", {}),
+            "temporal_promoted": bool(chunk.get("temporal_promoted")),
+            "temporal_original_rank": chunk.get("temporal_original_rank"),
+            "temporal_replaced_chunk_index": chunk.get("temporal_replaced_chunk_index"),
             "row_origins": chunk.get("row_origins", []),
             "table_header_index": chunk.get("table_header_index"),
             "table_caption_index": chunk.get("table_caption_index"),
@@ -1348,6 +1354,24 @@ def ask_question(request: QuestionRequest):
             )
 
         # Preserve source numbering by appending only after final selection.
+        # Strategy B operates on the final Strategy G selection before H.
+        temporal_start = time.perf_counter()
+        if ENABLE_TEMPORAL_RERANKING:
+            try:
+                retrieved_chunks = apply_temporal_reranking(
+                    question, ranked_candidates, retrieved_chunks, selected_documents
+                )
+            except Exception:
+                logger.exception("Temporal reranking failed. Retaining Strategy G.")
+            if retrieved_chunks[-1].get("temporal_promoted"):
+                promoted = retrieved_chunks[-1]
+                logger.info(
+                    "Strategy B | Chunk %d | Rank %d -> %d | Replaced chunk %d",
+                    promoted["chunk_index"], promoted["temporal_original_rank"],
+                    len(retrieved_chunks), promoted["temporal_replaced_chunk_index"],
+                )
+        temporal_time = time.perf_counter() - temporal_start
+
         reconstruction_time = 0.0
         if ENABLE_TABLE_RECONSTRUCTION:
             start_h = time.perf_counter()
@@ -1375,6 +1399,7 @@ def ask_question(request: QuestionRequest):
             + header_time
             + reranking_time
             + expansion_time
+            + temporal_time
             + reconstruction_time
         )
 
@@ -1521,4 +1546,5 @@ def ask_question(request: QuestionRequest):
             status_code=500,
             detail="Failed to process the question."
         ) from error
+
 
