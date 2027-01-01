@@ -4,8 +4,8 @@
         question, ranked_candidates, retrieved_chunks, selected_documents
     )
 
-Only single-document English month comparisons were benchmarked. The model
-query and original chunk dictionaries are never edited. No external dependencies.
+Strict gates multi-document use of Strategy B on a unanimous top five.
+The query and original chunk dictionaries are never edited. No external dependencies.
 """
 from __future__ import annotations
 
@@ -88,6 +88,72 @@ def normalize(q: str) -> str:
 
 
 def apply_temporal_reranking(
+    question: str,
+    ranked_candidates: Sequence[Chunk],
+    retrieved_chunks: Sequence[Chunk],
+    selected_documents: Sequence[Chunk],
+    *,
+    enabled: bool = True,
+    strict_multidoc: bool = True,
+) -> list[Chunk]:
+    """Use Strategy B directly for one PDF, or via Strict for multiple PDFs.
+
+    strict_multidoc=False reproduces the previous multi-document baseline.
+    The public original rank is global. Strict also records the local rank.
+    """
+    if len(selected_documents) <= 1:
+        return _strategy_b(question, ranked_candidates, retrieved_chunks,
+                           selected_documents, enabled=enabled)
+
+    final = list(retrieved_chunks)
+    if not enabled or not strict_multidoc or len(final) != FINAL_SIZE:
+        return final
+    if not isinstance(question, str) or not intent(normalize(question)):
+        return final
+
+    # Reject ambiguous selections and rankings from outside the selection.
+    docs = {}
+    for doc in selected_documents:
+        uid = doc.get("document_id")
+        if not uid or uid in docs:
+            return final
+        docs[uid] = doc
+
+    target = final[0].get("document_id")
+    if target not in docs or any(c.get("document_id") != target for c in final):
+        return final
+
+    # Strict needs the untouched global prefix. In this case the same five
+    # chunks also lead the document-local ranking. Strategy B checks all
+    # existing table flags, local indices and duplicate IDs before promotion.
+    prefix = ranked_candidates[:FINAL_SIZE]
+    if len(prefix) != FINAL_SIZE or any(
+        c.get("document_id") != target or c.get("chunk_index") != f.get("chunk_index")
+        for c, f in zip(prefix, final)
+    ):
+        return final
+
+    local = []
+    global_positions = []
+    for rank, candidate in enumerate(ranked_candidates, 1):
+        uid = candidate.get("document_id")
+        if uid not in docs:
+            return final
+        if uid == target and len(local) < SCAN_DEPTH:
+            local.append(candidate)
+            global_positions.append(rank)
+
+    result = _strategy_b(question, local, final, [docs[target]])
+    if result[-1] is final[-1]:
+        return final
+    local_rank = result[-1]["temporal_original_rank"]
+    result[-1] = dict(result[-1], temporal_local_rank=local_rank,
+                      temporal_original_rank=global_positions[local_rank - 1],
+                      temporal_strategy="strict_multidoc")
+    return result
+
+
+def _strategy_b(
     question: str,
     ranked_candidates: Sequence[Chunk],
     retrieved_chunks: Sequence[Chunk],
@@ -185,14 +251,38 @@ def _self_test():
     for protected in (top[:4], top + [ranked[5]], top[:4]+[ranked[7]],
                       top[:4]+[dict(top[4], table_expanded=True)]):
         assert apply_temporal_reranking(q, ranked, protected, [doc]) == protected
+    # Distractors share local chunk numbers. Local rank 11 becomes global 14.
+    other = dict(document_id="other", chunks=deepcopy(chunks))
+    foreign = [dict(c, document_id="other") for c in ranked[:3]]
+    full = top + foreign + ranked[5:]
+    selected = [doc, other]
+    snapshot = deepcopy((selected, full, top))
+    for selection in (selected, selected[::-1]):
+        result = apply_temporal_reranking(q, full, top, selection)
+        assert result[:4] == top[:4] and len(result) == 5
+        assert result[-1]["document_id"] == "demo"
+        assert result[-1]["chunk_index"] == 10
+        assert result[-1]["temporal_original_rank"] == 14
+        assert result[-1]["temporal_local_rank"] == 11
+        assert result[-1]["temporal_replaced_chunk_index"] == 4
+        assert apply_temporal_reranking(q, full, result, selection) == result
+    assert apply_temporal_reranking(q, full, top, selected, enabled=False) == top
+    assert apply_temporal_reranking(q, full, top, selected, strict_multidoc=False) == top
+    assert apply_temporal_reranking("What is unemployment?", full, top, selected) == top
+    mixed_top = top[:4] + foreign[:1]
+    assert apply_temporal_reranking(q, mixed_top + ranked[4:], mixed_top, selected) == mixed_top
+    assert apply_temporal_reranking(q, mixed_top + ranked[4:], top, selected) == top
+    for flag in ("table_expanded", "table_reconstructed", "outside_candidate_pool", "temporal_promoted"):
+        guarded = [dict(top[0], **{flag: True})] + top[1:]
+        assert apply_temporal_reranking(q, full, guarded, selected) == guarded
+    assert (selected, full, top) == snapshot
     chunks[2]["text"] = chunks[10]["text"]
     assert apply_temporal_reranking(q, ranked, top, [doc]) == top
     chunks[15]["text"] = chunks[10]["text"]
     chunks[2]["text"] = chunks[10]["text"] = "Other material."
     assert apply_temporal_reranking(q, ranked, top, [doc]) == top
-    print("Strategy B self-test passed.")
+    print("Strategy B and Strict self-tests passed.")
 
 
 if __name__ == "__main__":
     _self_test()
-
