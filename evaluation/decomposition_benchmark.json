@@ -1,0 +1,761 @@
+{
+  "version": 1,
+  "documents": {
+    "S": "Sample.pdf",
+    "A": "1706.03762v7.pdf",
+    "O": "cpu-sched.pdf",
+    "C": "cpi_01112024.pdf",
+    "E": "empsit_01052024.pdf"
+  },
+  "notes": "New combinations of familiar source facts. Each fact has one provisional evidence anchor. Check terms flag possible chunk drift, not factual correctness. Missing parts require manual abstention review.",
+  "facts": {
+    "optimizer": {
+      "doc": "A",
+      "chunk": 33,
+      "reference": "Adam",
+      "check_terms": [
+        "adam"
+      ]
+    },
+    "warmup": {
+      "doc": "A",
+      "chunk": 33,
+      "reference": "4,000 warmup steps",
+      "check_terms": [
+        "4000"
+      ]
+    },
+    "position": {
+      "doc": "A",
+      "chunk": 23,
+      "reference": "Add positional encodings to the embeddings.",
+      "check_terms": [
+        "position"
+      ]
+    },
+    "queries": {
+      "doc": "A",
+      "chunk": 18,
+      "reference": "The previous decoder layer.",
+      "check_terms": [
+        "decoder"
+      ]
+    },
+    "batch": {
+      "doc": "A",
+      "chunk": 31,
+      "reference": "About 25,000 tokens per side.",
+      "check_terms": [
+        "25000"
+      ]
+    },
+    "base": {
+      "doc": "A",
+      "chunk": 32,
+      "reference": "100,000 training steps.",
+      "check_terms": [
+        "100000"
+      ]
+    },
+    "big": {
+      "doc": "A",
+      "chunk": 32,
+      "reference": "300,000 training steps.",
+      "check_terms": [
+        "300000"
+      ]
+    },
+    "fifo": {
+      "doc": "O",
+      "chunk": 4,
+      "reference": "First come, first served (FCFS).",
+      "check_terms": [
+        "first",
+        "served"
+      ]
+    },
+    "convoy": {
+      "doc": "O",
+      "chunk": 7,
+      "reference": "Short jobs wait behind a long job.",
+      "check_terms": [
+        "convoy"
+      ]
+    },
+    "preempt": {
+      "doc": "O",
+      "chunk": 14,
+      "reference": "STCF adds preemption to SJF.",
+      "check_terms": [
+        "preempt"
+      ]
+    },
+    "rr": {
+      "doc": "O",
+      "chunk": 18,
+      "reference": "Rotate through runnable jobs using time slices.",
+      "check_terms": [
+        "slice"
+      ]
+    },
+    "fifo_time": {
+      "doc": "O",
+      "chunk": 7,
+      "reference": "110 seconds.",
+      "check_terms": [
+        "110"
+      ]
+    },
+    "sjf_time": {
+      "doc": "O",
+      "chunk": 10,
+      "reference": "50 seconds.",
+      "check_terms": [
+        "50"
+      ]
+    },
+    "crs": {
+      "doc": "S",
+      "chunk": 91,
+      "reference": "UTM Zone 45N, EPSG 32645.",
+      "check_terms": [
+        "32645"
+      ]
+    },
+    "resample": {
+      "doc": "S",
+      "chunk": 92,
+      "reference": "Nearest neighbour for categorical layers and bilinear for continuous layers.",
+      "check_terms": [
+        "bilinear",
+        "nearest"
+      ]
+    },
+    "land": {
+      "doc": "S",
+      "chunk": 89,
+      "reference": "ICIMOD.",
+      "check_terms": [
+        "icimod"
+      ]
+    },
+    "points": {
+      "doc": "S",
+      "chunk": 95,
+      "reference": "321 landslide points.",
+      "check_terms": [
+        "321"
+      ]
+    },
+    "negative": {
+      "doc": "S",
+      "chunk": 95,
+      "reference": "314 non-landslide points.",
+      "check_terms": [
+        "314"
+      ]
+    },
+    "vote": {
+      "doc": "S",
+      "chunk": 103,
+      "reference": "Majority voting.",
+      "check_terms": [
+        "majority"
+      ]
+    },
+    "boost": {
+      "doc": "S",
+      "chunk": 123,
+      "reference": "About 338 rounds.",
+      "check_terms": [
+        "338"
+      ]
+    },
+    "chosen": {
+      "doc": "S",
+      "chunk": 128,
+      "reference": "XGBoost, with better validation ROC-AUC and calibration.",
+      "check_terms": [
+        "xgboost",
+        "calibration"
+      ]
+    },
+    "zone": {
+      "doc": "S",
+      "chunk": 130,
+      "reference": "Very Low, Low, Moderate, High and Very High.",
+      "check_terms": [
+        "moderate"
+      ]
+    },
+    "payroll": {
+      "doc": "E",
+      "chunk": 0,
+      "reference": "Nonfarm payrolls increased by 216,000.",
+      "check_terms": [
+        "216000"
+      ]
+    },
+    "teen": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "11.9%.",
+      "check_terms": [
+        "11.9"
+      ]
+    },
+    "women": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "3.3%.",
+      "check_terms": [
+        "3.3"
+      ]
+    },
+    "participation": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "62.5%.",
+      "check_terms": [
+        "62.5"
+      ]
+    },
+    "ratio": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "60.1%.",
+      "check_terms": [
+        "60.1"
+      ]
+    },
+    "long": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "19.7% of all unemployed people.",
+      "check_terms": [
+        "19.7"
+      ]
+    },
+    "earn": {
+      "doc": "E",
+      "chunk": 11,
+      "reference": "$34.27 per hour.",
+      "check_terms": [
+        "34.27"
+      ]
+    },
+    "temp": {
+      "doc": "E",
+      "chunk": 11,
+      "reference": "Temporary help services employment fell by 33,000.",
+      "check_terms": [
+        "33000"
+      ]
+    },
+    "food": {
+      "doc": "C",
+      "chunk": 1,
+      "reference": "Food index +0.2% month over month.",
+      "check_terms": [
+        "food",
+        "0.2"
+      ]
+    },
+    "shelter": {
+      "doc": "C",
+      "chunk": 7,
+      "reference": "Shelter index +0.5% month over month.",
+      "check_terms": [
+        "shelter",
+        "0.5"
+      ]
+    },
+    "medical": {
+      "doc": "C",
+      "chunk": 8,
+      "reference": "Medical Care index +0.6% month over month.",
+      "check_terms": [
+        "medical care",
+        "0.6"
+      ]
+    },
+    "fuel": {
+      "doc": "C",
+      "chunk": 6,
+      "reference": "Fuel Oil index -5.5% month over month.",
+      "check_terms": [
+        "fuel oil",
+        "5.5"
+      ]
+    },
+    "prescription": {
+      "doc": "C",
+      "chunk": 8,
+      "reference": "Prescription Drugs index -0.4% month over month.",
+      "check_terms": [
+        "prescription drugs",
+        "0.4"
+      ]
+    },
+    "motor": {
+      "doc": "C",
+      "chunk": 7,
+      "reference": "Motor Vehicle Insurance index +1.5% month over month.",
+      "check_terms": [
+        "motor vehicle insurance",
+        "1.5"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "D01",
+      "category": "independent",
+      "selection": [
+        "A",
+        "S"
+      ],
+      "question": "Which optimizer trained the Transformer, and which organization supplied land cover for Ilam?",
+      "expected_route": "split",
+      "facts": [
+        "optimizer",
+        "land"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D02",
+      "category": "independent",
+      "selection": [
+        "O",
+        "S"
+      ],
+      "question": "What capability does STCF add to SJF, and how does Random Forest aggregate class predictions in the Ilam study?",
+      "expected_route": "split",
+      "facts": [
+        "preempt",
+        "vote"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D03",
+      "category": "independent",
+      "selection": [
+        "A",
+        "O"
+      ],
+      "question": "How does the Transformer represent token order, and why does the convoy effect delay short jobs?",
+      "expected_route": "split",
+      "facts": [
+        "position",
+        "convoy"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D04",
+      "category": "independent",
+      "selection": [
+        "S",
+        "O",
+        "A"
+      ],
+      "question": "Which CRS did the Ilam project use? What is the alternative name for FIFO in the scheduling chapter?",
+      "expected_route": "split",
+      "facts": [
+        "crs",
+        "fifo"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D05",
+      "category": "independent",
+      "selection": [
+        "O",
+        "A"
+      ],
+      "question": "How does round robin share CPU time, and where do queries come from in encoder-decoder attention?",
+      "expected_route": "split",
+      "facts": [
+        "rr",
+        "queries"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D06",
+      "category": "independent",
+      "selection": [
+        "S",
+        "E"
+      ],
+      "question": "Which model was preferred for the Ilam map, and what share of unemployed people were long-term unemployed in December 2023?",
+      "expected_route": "split",
+      "facts": [
+        "chosen",
+        "long"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D07",
+      "category": "independent",
+      "selection": [
+        "A",
+        "S",
+        "O"
+      ],
+      "question": "Identify the optimizer used for Transformer training and name the projection used for the Ilam rasters.",
+      "expected_route": "split",
+      "facts": [
+        "optimizer",
+        "crs"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D08",
+      "category": "independent",
+      "selection": [
+        "C",
+        "O"
+      ],
+      "question": "How did the food index move in December 2023, and what makes STCF different from SJF?",
+      "expected_route": "split",
+      "facts": [
+        "food",
+        "preempt"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D09",
+      "category": "shared_time",
+      "selection": [
+        "E",
+        "C"
+      ],
+      "question": "For December 2023, give the teen unemployment rate and the monthly shelter index change.",
+      "expected_route": "split",
+      "facts": [
+        "teen",
+        "shelter"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D10",
+      "category": "shared_time",
+      "selection": [
+        "C",
+        "E"
+      ],
+      "question": "In December 2023, report the monthly fuel oil index change and the labor force participation rate.",
+      "expected_route": "split",
+      "facts": [
+        "fuel",
+        "participation"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D11",
+      "category": "shared_time",
+      "selection": [
+        "E",
+        "C"
+      ],
+      "question": "For December 2023, state the total nonfarm payroll change and the monthly medical care index change.",
+      "expected_route": "split",
+      "facts": [
+        "payroll",
+        "medical"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D12",
+      "category": "shared_time",
+      "selection": [
+        "C",
+        "E"
+      ],
+      "question": "For December 2023, provide the monthly prescription drugs index change and the unemployment rate for adult women.",
+      "expected_route": "split",
+      "facts": [
+        "prescription",
+        "women"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D13",
+      "category": "shared_time",
+      "selection": [
+        "E",
+        "C",
+        "A"
+      ],
+      "question": "In December 2023, what was the employment-population ratio and how much did the motor vehicle insurance index rise that month?",
+      "expected_route": "split",
+      "facts": [
+        "ratio",
+        "motor"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D14",
+      "category": "numerical",
+      "selection": [
+        "S",
+        "A"
+      ],
+      "question": "How many landslide points went into the Ilam inventory, and how many training steps did the big Transformer use?",
+      "expected_route": "split",
+      "facts": [
+        "points",
+        "big"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D15",
+      "category": "numerical",
+      "selection": [
+        "O",
+        "A"
+      ],
+      "question": "What average turnaround is shown in scheduling Figure 7.3, and how many warmup steps did the Transformer use?",
+      "expected_route": "split",
+      "facts": [
+        "sjf_time",
+        "warmup"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D16",
+      "category": "numerical",
+      "selection": [
+        "S",
+        "A"
+      ],
+      "question": "At about how many boosting rounds did XGBoost stabilize in the Ilam study, and how many source tokens were in a typical Transformer batch?",
+      "expected_route": "split",
+      "facts": [
+        "boost",
+        "batch"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D17",
+      "category": "numerical",
+      "selection": [
+        "E",
+        "S",
+        "O"
+      ],
+      "question": "What was the average hourly pay for all private nonfarm employees in December 2023, and how many non-landslide points did the Ilam inventory use?",
+      "expected_route": "split",
+      "facts": [
+        "earn",
+        "negative"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D18",
+      "category": "partial",
+      "selection": [
+        "A",
+        "O"
+      ],
+      "question": "How many steps did the base Transformer train for, and which physical CPU core executed job C in Figure 7.3?",
+      "expected_route": "split",
+      "facts": [
+        "base"
+      ],
+      "unanswerable_part": "Physical CPU core for job C is unspecified."
+    },
+    {
+      "id": "D19",
+      "category": "partial",
+      "selection": [
+        "S",
+        "E"
+      ],
+      "question": "Which organization provided Ilam land cover, and which named employer added the most temporary help workers in December 2023?",
+      "expected_route": "split",
+      "facts": [
+        "land"
+      ],
+      "unanswerable_part": "The individual employer is unspecified."
+    },
+    {
+      "id": "D20",
+      "category": "partial",
+      "selection": [
+        "E",
+        "A"
+      ],
+      "question": "How did temporary help employment change in December 2023, and what was the server room humidity when Transformer training began?",
+      "expected_route": "split",
+      "facts": [
+        "temp"
+      ],
+      "unanswerable_part": "Training room humidity is unspecified."
+    },
+    {
+      "id": "D21",
+      "category": "partial",
+      "selection": [
+        "O",
+        "S"
+      ],
+      "question": "What is the other name for FIFO scheduling, and which exact GPU model did the Ilam team actually train on?",
+      "expected_route": "split",
+      "facts": [
+        "fifo"
+      ],
+      "unanswerable_part": "Actual GPU model is unspecified. A recommendation is insufficient."
+    },
+    {
+      "id": "D22",
+      "category": "simple_and",
+      "selection": [
+        "S",
+        "A"
+      ],
+      "question": "Which interpolation methods did the Ilam study use for categorical and continuous rasters?",
+      "expected_route": "keep",
+      "facts": [
+        "resample"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D23",
+      "category": "simple_and",
+      "selection": [
+        "A",
+        "E"
+      ],
+      "question": "How many source and target tokens did a typical Transformer training batch contain?",
+      "expected_route": "keep",
+      "facts": [
+        "batch"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D24",
+      "category": "simple_and",
+      "selection": [
+        "E",
+        "C"
+      ],
+      "question": "What was the December 2023 unemployment rate gap between teenagers and adult women?",
+      "expected_route": "keep",
+      "facts": [
+        "teen",
+        "women"
+      ],
+      "unanswerable_part": null,
+      "review_note": "8.6 percentage points higher for teenagers."
+    },
+    {
+      "id": "D25",
+      "category": "simple_and",
+      "selection": [
+        "O",
+        "A"
+      ],
+      "question": "What is the difference in mean turnaround between Figures 7.2 and 7.3 of the scheduling chapter?",
+      "expected_route": "keep",
+      "facts": [
+        "fifo_time",
+        "sjf_time"
+      ],
+      "unanswerable_part": null,
+      "review_note": "60 seconds less in Figure 7.3."
+    },
+    {
+      "id": "D26",
+      "category": "simple_and",
+      "selection": [
+        "A",
+        "S"
+      ],
+      "question": "What was the ratio of training steps between the big and base Transformer models?",
+      "expected_route": "keep",
+      "facts": [
+        "big",
+        "base"
+      ],
+      "unanswerable_part": null,
+      "review_note": "3 to 1, big to base."
+    },
+    {
+      "id": "D27",
+      "category": "dependent",
+      "selection": [
+        "S",
+        "C"
+      ],
+      "question": "Which classifier was preferred for the Ilam map and why was it preferred?",
+      "expected_route": "keep",
+      "facts": [
+        "chosen"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "D28",
+      "category": "dependent",
+      "selection": [
+        "O",
+        "A"
+      ],
+      "question": "Which scheduling policy adds preemption to SJF and what capability does that give it?",
+      "expected_route": "keep",
+      "facts": [
+        "preempt"
+      ],
+      "unanswerable_part": null,
+      "review_note": "STCF can interrupt a running job for shorter remaining work."
+    },
+    {
+      "id": "D29",
+      "category": "dependent",
+      "selection": [
+        "A",
+        "S"
+      ],
+      "question": "Which study mapped landslide susceptibility in Ilam and what five classes did it use?",
+      "expected_route": "keep",
+      "facts": [
+        "zone"
+      ],
+      "unanswerable_part": null,
+      "review_note": "Ilam XGBoost susceptibility study and all five zone names."
+    },
+    {
+      "id": "D30",
+      "category": "dependent",
+      "selection": [
+        "E",
+        "S"
+      ],
+      "question": "How many landslide points did the Ilam team use and how many of those were field-verified?",
+      "expected_route": "keep",
+      "facts": [
+        "points"
+      ],
+      "unanswerable_part": "Field-verified subset size is unspecified."
+    }
+  ]
+}
