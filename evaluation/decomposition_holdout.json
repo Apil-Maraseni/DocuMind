@@ -1,0 +1,1025 @@
+{
+  "version": "holdout-v4-1",
+  "scope": "40 new prompts on five previously used documents. Some facts recur. This is a question holdout, not a document holdout.",
+  "documents": {
+    "S": "Sample.pdf",
+    "A": "1706.03762v7.pdf",
+    "O": "cpu-sched.pdf",
+    "C": "cpi_01112024.pdf",
+    "E": "empsit_01052024.pdf"
+  },
+  "facts": {
+    "act": {
+      "doc": "S",
+      "chunk": 134,
+      "reference": "A landslide blocked the Mechi Highway on October 5, 2025.",
+      "check_terms": [
+        "mechi",
+        "october"
+      ]
+    },
+    "area": {
+      "doc": "S",
+      "chunk": 65,
+      "reference": "About 1,703 square kilometres.",
+      "check_terms": [
+        "1703"
+      ]
+    },
+    "bag": {
+      "doc": "S",
+      "chunk": 101,
+      "reference": "Bootstrap samples are drawn with replacement.",
+      "check_terms": [
+        "replacement"
+      ]
+    },
+    "base": {
+      "doc": "A",
+      "chunk": 32,
+      "reference": "100,000 training steps.",
+      "check_terms": [
+        "100000"
+      ]
+    },
+    "batch": {
+      "doc": "A",
+      "chunk": 31,
+      "reference": "About 25,000 tokens per side.",
+      "check_terms": [
+        "25000"
+      ]
+    },
+    "big": {
+      "doc": "A",
+      "chunk": 32,
+      "reference": "300,000 training steps.",
+      "check_terms": [
+        "300000"
+      ]
+    },
+    "classes": {
+      "doc": "S",
+      "chunk": 117,
+      "reference": "Class 0 means no recorded landslide and Class 1 means landslide.",
+      "check_terms": [
+        "class 0",
+        "class 1"
+      ]
+    },
+    "convoy": {
+      "doc": "O",
+      "chunk": 7,
+      "reference": "Short jobs wait behind a long job.",
+      "check_terms": [
+        "convoy"
+      ]
+    },
+    "cropland": {
+      "doc": "S",
+      "chunk": 89,
+      "reference": "Cropland is coded 7.",
+      "check_terms": [
+        "cropland"
+      ]
+    },
+    "dem": {
+      "doc": "S",
+      "chunk": 71,
+      "reference": "Copernicus DEM at 30 m resolution.",
+      "check_terms": [
+        "copernicus",
+        "30m"
+      ]
+    },
+    "earn": {
+      "doc": "E",
+      "chunk": 11,
+      "reference": "$34.27 per hour.",
+      "check_terms": [
+        "34.27"
+      ]
+    },
+    "epsg": {
+      "doc": "S",
+      "chunk": 91,
+      "reference": "EPSG 32645.",
+      "check_terms": [
+        "32645"
+      ]
+    },
+    "fifo": {
+      "doc": "O",
+      "chunk": 4,
+      "reference": "First come, first served (FCFS).",
+      "check_terms": [
+        "first",
+        "served"
+      ]
+    },
+    "fifo_time": {
+      "doc": "O",
+      "chunk": 7,
+      "reference": "110 seconds.",
+      "check_terms": [
+        "110"
+      ]
+    },
+    "food": {
+      "doc": "C",
+      "chunk": 1,
+      "reference": "Food index +0.2% month over month.",
+      "check_terms": [
+        "food",
+        "0.2"
+      ]
+    },
+    "forest": {
+      "doc": "S",
+      "chunk": 89,
+      "reference": "Forest is coded 4.",
+      "check_terms": [
+        "forest"
+      ]
+    },
+    "fuel": {
+      "doc": "C",
+      "chunk": 6,
+      "reference": "Fuel Oil index -5.5% month over month.",
+      "check_terms": [
+        "fuel oil",
+        "5.5"
+      ]
+    },
+    "height": {
+      "doc": "S",
+      "chunk": 65,
+      "reference": "About 140 to 3,636 metres above sea level.",
+      "check_terms": [
+        "3636"
+      ]
+    },
+    "learning": {
+      "doc": "S",
+      "chunk": 110,
+      "reference": "Shrinkage scales the contribution of new trees.",
+      "check_terms": [
+        "shrinkage"
+      ]
+    },
+    "long": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "19.7% of all unemployed people.",
+      "check_terms": [
+        "19.7"
+      ]
+    },
+    "medical": {
+      "doc": "C",
+      "chunk": 8,
+      "reference": "Medical Care index +0.6% month over month.",
+      "check_terms": [
+        "medical care",
+        "0.6"
+      ]
+    },
+    "monsoon": {
+      "doc": "S",
+      "chunk": 66,
+      "reference": "June through September, driven by monsoon winds from the Bay of Bengal.",
+      "check_terms": [
+        "bengal"
+      ]
+    },
+    "motor": {
+      "doc": "C",
+      "chunk": 7,
+      "reference": "Motor Vehicle Insurance index +1.5% month over month.",
+      "check_terms": [
+        "motor vehicle insurance",
+        "1.5"
+      ]
+    },
+    "negative": {
+      "doc": "S",
+      "chunk": 95,
+      "reference": "314 non-landslide points.",
+      "check_terms": [
+        "314"
+      ]
+    },
+    "oob": {
+      "doc": "S",
+      "chunk": 101,
+      "reference": "Approximately 63% of distinct training samples per tree.",
+      "check_terms": [
+        "63"
+      ]
+    },
+    "optimizer": {
+      "doc": "A",
+      "chunk": 33,
+      "reference": "Adam",
+      "check_terms": [
+        "adam"
+      ]
+    },
+    "participation": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "62.5%.",
+      "check_terms": [
+        "62.5"
+      ]
+    },
+    "payroll": {
+      "doc": "E",
+      "chunk": 0,
+      "reference": "Nonfarm payrolls increased by 216,000.",
+      "check_terms": [
+        "216000"
+      ]
+    },
+    "points": {
+      "doc": "S",
+      "chunk": 95,
+      "reference": "321 landslide points.",
+      "check_terms": [
+        "321"
+      ]
+    },
+    "position": {
+      "doc": "A",
+      "chunk": 23,
+      "reference": "Add positional encodings to the embeddings.",
+      "check_terms": [
+        "position"
+      ]
+    },
+    "preempt": {
+      "doc": "O",
+      "chunk": 14,
+      "reference": "STCF adds preemption to SJF.",
+      "check_terms": [
+        "preempt"
+      ]
+    },
+    "prescription": {
+      "doc": "C",
+      "chunk": 8,
+      "reference": "Prescription Drugs index -0.4% month over month.",
+      "check_terms": [
+        "prescription drugs",
+        "0.4"
+      ]
+    },
+    "queries": {
+      "doc": "A",
+      "chunk": 18,
+      "reference": "The previous decoder layer.",
+      "check_terms": [
+        "decoder"
+      ]
+    },
+    "ratio": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "60.1%.",
+      "check_terms": [
+        "60.1"
+      ]
+    },
+    "river": {
+      "doc": "S",
+      "chunk": 71,
+      "reference": "OpenStreetMap (OSM) supplied the river and stream data.",
+      "check_terms": [
+        "openstreetmap",
+        "streams"
+      ]
+    },
+    "road": {
+      "doc": "S",
+      "chunk": 72,
+      "reference": "OpenStreetMap (OSM) supplied the road data.",
+      "check_terms": [
+        "openstreetmap",
+        "roads"
+      ]
+    },
+    "rr": {
+      "doc": "O",
+      "chunk": 18,
+      "reference": "Rotate through runnable jobs using time slices.",
+      "check_terms": [
+        "slice"
+      ]
+    },
+    "shap": {
+      "doc": "S",
+      "chunk": 126,
+      "reference": "Slope, TRI and distance to road in the XGBoost SHAP summary.",
+      "check_terms": [
+        "shap",
+        "road"
+      ]
+    },
+    "shelter": {
+      "doc": "C",
+      "chunk": 7,
+      "reference": "Shelter index +0.5% month over month.",
+      "check_terms": [
+        "shelter",
+        "0.5"
+      ]
+    },
+    "sjf_time": {
+      "doc": "O",
+      "chunk": 10,
+      "reference": "50 seconds.",
+      "check_terms": [
+        "50"
+      ]
+    },
+    "slope": {
+      "doc": "S",
+      "chunk": 115,
+      "reference": "Strong positive correlation between slope and TRI.",
+      "check_terms": [
+        "positive",
+        "tri"
+      ]
+    },
+    "split": {
+      "doc": "S",
+      "chunk": 104,
+      "reference": "80% for training and 20% for testing.",
+      "check_terms": [
+        "0.8",
+        "0.2"
+      ]
+    },
+    "teen": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "11.9%.",
+      "check_terms": [
+        "11.9"
+      ]
+    },
+    "temp": {
+      "doc": "E",
+      "chunk": 11,
+      "reference": "Temporary help services employment fell by 33,000.",
+      "check_terms": [
+        "33000"
+      ]
+    },
+    "trees": {
+      "doc": "S",
+      "chunk": 123,
+      "reference": "400 trees for the reported optimum.",
+      "check_terms": [
+        "400"
+      ]
+    },
+    "twi": {
+      "doc": "S",
+      "chunk": 115,
+      "reference": "Negative correlation between slope and TWI.",
+      "check_terms": [
+        "negative",
+        "twi"
+      ]
+    },
+    "warmup": {
+      "doc": "A",
+      "chunk": 33,
+      "reference": "4,000 warmup steps",
+      "check_terms": [
+        "4000"
+      ]
+    },
+    "water": {
+      "doc": "S",
+      "chunk": 84,
+      "reference": "Bank erosion and increased soil saturation.",
+      "check_terms": [
+        "erosion",
+        "saturation"
+      ]
+    },
+    "women": {
+      "doc": "E",
+      "chunk": 4,
+      "reference": "3.3%.",
+      "check_terms": [
+        "3.3"
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "HV01",
+      "category": "independent",
+      "selection": [
+        "S",
+        "A"
+      ],
+      "question": "How much land does Ilam District cover, and where do the queries in Transformer encoder-decoder attention originate?",
+      "expected_route": "split",
+      "facts": [
+        "area",
+        "queries"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV02",
+      "category": "independent",
+      "selection": [
+        "O",
+        "S"
+      ],
+      "question": "Explain why short jobs suffer from the convoy effect. Which numerical label denotes forest in the Ilam land-cover raster?",
+      "expected_route": "split",
+      "facts": [
+        "convoy",
+        "forest"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV03",
+      "category": "independent",
+      "selection": [
+        "A",
+        "S",
+        "O"
+      ],
+      "question": "How many warmup steps were used for the Transformer? When does Ilam receive most of its rain?",
+      "expected_route": "split",
+      "facts": [
+        "warmup",
+        "monsoon"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV04",
+      "category": "independent",
+      "selection": [
+        "S",
+        "O"
+      ],
+      "question": "Name the highway blocked by the October 2025 Maikhola landslide and describe how round robin allocates processor time.",
+      "expected_route": "split",
+      "facts": [
+        "act",
+        "rr"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV05",
+      "category": "independent",
+      "selection": [
+        "A",
+        "E"
+      ],
+      "question": "What was the size of a typical Transformer training batch in target tokens, and how many payroll jobs were added in December 2023?",
+      "expected_route": "split",
+      "facts": [
+        "batch",
+        "payroll"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV06",
+      "category": "independent",
+      "selection": [
+        "C",
+        "A"
+      ],
+      "question": "How much did the shelter price index rise in December 2023? How does the Transformer encode token position?",
+      "expected_route": "split",
+      "facts": [
+        "shelter",
+        "position"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV07",
+      "category": "independent",
+      "selection": [
+        "O",
+        "S",
+        "E"
+      ],
+      "question": "What is the average turnaround in scheduling Figure 7.2; what elevation range does the Ilam study report?",
+      "expected_route": "split",
+      "facts": [
+        "fifo_time",
+        "height"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV08",
+      "category": "independent",
+      "selection": [
+        "E",
+        "S"
+      ],
+      "question": "Give the December 2023 share of long-term unemployment. Also explain how the landslide study used bootstrap sampling.",
+      "expected_route": "split",
+      "facts": [
+        "long",
+        "bag"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV09",
+      "category": "independent",
+      "selection": [
+        "S",
+        "A"
+      ],
+      "question": "How does shrinkage affect new trees in the Ilam model, and how many steps were used to train the base Transformer?",
+      "expected_route": "split",
+      "facts": [
+        "learning",
+        "base"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV10",
+      "category": "independent",
+      "selection": [
+        "C",
+        "O",
+        "A"
+      ],
+      "question": "Report the December 2023 monthly change in fuel oil prices and describe the scheduling convoy effect.",
+      "expected_route": "split",
+      "facts": [
+        "fuel",
+        "convoy"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV11",
+      "category": "shared_time",
+      "selection": [
+        "C",
+        "E"
+      ],
+      "question": "For December 2023, give the monthly food index change and the unemployment rate for adult women.",
+      "expected_route": "split",
+      "facts": [
+        "food",
+        "women"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV12",
+      "category": "shared_time",
+      "selection": [
+        "E",
+        "C"
+      ],
+      "question": "During December 2023, how did temporary help employment change and how did the shelter index move that month?",
+      "expected_route": "split",
+      "facts": [
+        "temp",
+        "shelter"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV13",
+      "category": "shared_time",
+      "selection": [
+        "E",
+        "C"
+      ],
+      "question": "What was the teenage unemployment rate in December 2023, and how did prescription drug prices change that month?",
+      "expected_route": "split",
+      "facts": [
+        "teen",
+        "prescription"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV14",
+      "category": "shared_time",
+      "selection": [
+        "C",
+        "E",
+        "A"
+      ],
+      "question": "In December 2023, report the monthly motor vehicle insurance index change and the total nonfarm payroll change.",
+      "expected_route": "split",
+      "facts": [
+        "motor",
+        "payroll"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV15",
+      "category": "shared_time",
+      "selection": [
+        "E",
+        "C"
+      ],
+      "question": "For December 2023, what share of unemployed people were long-term unemployed and what was the monthly change in the medical care index?",
+      "expected_route": "split",
+      "facts": [
+        "long",
+        "medical"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV16",
+      "category": "shared_time",
+      "selection": [
+        "C",
+        "E"
+      ],
+      "question": "For December 2023, provide the monthly fuel oil price change and the average hourly pay for all private nonfarm employees.",
+      "expected_route": "split",
+      "facts": [
+        "fuel",
+        "earn"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV17",
+      "category": "acronym",
+      "selection": [
+        "S",
+        "O"
+      ],
+      "question": "Which DEM supplied elevation data for Ilam, and how does STCF extend SJF?",
+      "expected_route": "split",
+      "facts": [
+        "dem",
+        "preempt"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV18",
+      "category": "acronym",
+      "selection": [
+        "S",
+        "A"
+      ],
+      "question": "What EPSG code identifies the Ilam CRS? Which optimizer did the Transformer authors use?",
+      "expected_route": "split",
+      "facts": [
+        "epsg",
+        "optimizer"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV19",
+      "category": "acronym",
+      "selection": [
+        "O",
+        "S"
+      ],
+      "question": "What does the scheduling text call FIFO besides FIFO, and how did TWI correlate with slope in Ilam?",
+      "expected_route": "split",
+      "facts": [
+        "fifo",
+        "twi"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV20",
+      "category": "acronym",
+      "selection": [
+        "A",
+        "S"
+      ],
+      "question": "How many training steps did the big Transformer require, and which variables led the XGBoost SHAP summary in the Ilam study?",
+      "expected_route": "split",
+      "facts": [
+        "big",
+        "shap"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV21",
+      "category": "acronym",
+      "selection": [
+        "S",
+        "O",
+        "A"
+      ],
+      "question": "How many trees gave optimal RF performance in Ilam, and what turnaround time did SJF achieve in Figure 7.3?",
+      "expected_route": "split",
+      "facts": [
+        "trees",
+        "sjf_time"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV22",
+      "category": "acronym",
+      "selection": [
+        "S",
+        "O"
+      ],
+      "question": "What does the Ilam report say about the slope–TRI correlation, and what is the mean FIFO turnaround in Figure 7.2?",
+      "expected_route": "split",
+      "facts": [
+        "slope",
+        "fifo_time"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV23",
+      "category": "dependent",
+      "selection": [
+        "S",
+        "C"
+      ],
+      "question": "Which highway was blocked near Maikhola and on what date did that happen?",
+      "expected_route": "keep",
+      "facts": [
+        "act"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV24",
+      "category": "dependent",
+      "selection": [
+        "A",
+        "S"
+      ],
+      "question": "How many steps did the big Transformer train for and how many more was that than the base model?",
+      "expected_route": "keep",
+      "facts": [
+        "big",
+        "base"
+      ],
+      "unanswerable_part": null,
+      "review_note": "200,000 more steps."
+    },
+    {
+      "id": "HV25",
+      "category": "dependent",
+      "selection": [
+        "O",
+        "C"
+      ],
+      "question": "In the scheduling example, what average turnaround did Figure 7.3 achieve and by how much did it improve on Figure 7.2?",
+      "expected_route": "keep",
+      "facts": [
+        "sjf_time",
+        "fifo_time"
+      ],
+      "unanswerable_part": null,
+      "review_note": "50 seconds, an improvement of 60 seconds."
+    },
+    {
+      "id": "HV26",
+      "category": "dependent",
+      "selection": [
+        "S",
+        "E"
+      ],
+      "question": "Which source supplied road data for Ilam and did the river data come from that same source?",
+      "expected_route": "keep",
+      "facts": [
+        "road",
+        "river"
+      ],
+      "unanswerable_part": null,
+      "review_note": "Both came from OpenStreetMap."
+    },
+    {
+      "id": "HV27",
+      "category": "dependent",
+      "selection": [
+        "E",
+        "S"
+      ],
+      "question": "What was the December 2023 unemployment rate for adult women and how far below the teenage rate was it?",
+      "expected_route": "keep",
+      "facts": [
+        "women",
+        "teen"
+      ],
+      "unanswerable_part": null,
+      "review_note": "3.3%, lower by 8.6 percentage points."
+    },
+    {
+      "id": "HV28",
+      "category": "dependent",
+      "selection": [
+        "S",
+        "A"
+      ],
+      "question": "What proportion of samples is used by each Random Forest tree and how are those samples drawn?",
+      "expected_route": "keep",
+      "facts": [
+        "oob",
+        "bag"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV29",
+      "category": "partial",
+      "selection": [
+        "A",
+        "S"
+      ],
+      "question": "How many warmup steps did the Transformer use, and what random seed did the Ilam team use for Random Forest?",
+      "expected_route": "split",
+      "facts": [
+        "warmup"
+      ],
+      "unanswerable_part": "Random Forest seed."
+    },
+    {
+      "id": "HV30",
+      "category": "partial",
+      "selection": [
+        "O",
+        "C"
+      ],
+      "question": "What was the monthly change in the medical care index in December 2023, and what was the exact energy consumption of job A in scheduling Figure 7.2?",
+      "expected_route": "split",
+      "facts": [
+        "medical"
+      ],
+      "unanswerable_part": "Energy in joules for job A."
+    },
+    {
+      "id": "HV31",
+      "category": "partial",
+      "selection": [
+        "S",
+        "E"
+      ],
+      "question": "Which exact release of QGIS was installed for the Ilam analysis, and what was the labor force participation rate in December 2023?",
+      "expected_route": "split",
+      "facts": [
+        "participation"
+      ],
+      "unanswerable_part": "Installed QGIS version."
+    },
+    {
+      "id": "HV32",
+      "category": "partial",
+      "selection": [
+        "E",
+        "A"
+      ],
+      "question": "How many nonfarm payroll jobs were added in December 2023? What serial number identified the server used to train the Transformer?",
+      "expected_route": "split",
+      "facts": [
+        "payroll"
+      ],
+      "unanswerable_part": "Transformer training server serial number."
+    },
+    {
+      "id": "HV33",
+      "category": "partial",
+      "selection": [
+        "O",
+        "S"
+      ],
+      "question": "What was the average turnaround in Figure 7.3, and how long in seconds did it take to train the Ilam Random Forest?",
+      "expected_route": "split",
+      "facts": [
+        "sjf_time"
+      ],
+      "unanswerable_part": "Random Forest training duration."
+    },
+    {
+      "id": "HV34",
+      "category": "partial",
+      "selection": [
+        "A",
+        "C"
+      ],
+      "question": "What wattage did the third Transformer GPU draw at step 500, and how did the food index change in December 2023?",
+      "expected_route": "split",
+      "facts": [
+        "food"
+      ],
+      "unanswerable_part": "Measured wattage at that training step."
+    },
+    {
+      "id": "HV35",
+      "category": "simple_and",
+      "selection": [
+        "S",
+        "O"
+      ],
+      "question": "What do the class labels 0 and 1 mean in the Ilam landslide dataset?",
+      "expected_route": "keep",
+      "facts": [
+        "classes"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV36",
+      "category": "simple_and",
+      "selection": [
+        "A",
+        "S"
+      ],
+      "question": "What training and testing proportions were used for the Ilam Random Forest?",
+      "expected_route": "keep",
+      "facts": [
+        "split"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV37",
+      "category": "simple_and",
+      "selection": [
+        "S",
+        "E"
+      ],
+      "question": "How many labelled points were there in total across the landslide and non-landslide classes?",
+      "expected_route": "keep",
+      "facts": [
+        "points",
+        "negative"
+      ],
+      "unanswerable_part": null,
+      "review_note": "635 points."
+    },
+    {
+      "id": "HV38",
+      "category": "simple_and",
+      "selection": [
+        "E",
+        "A"
+      ],
+      "question": "What was the difference between the labor force participation rate and the employment-population ratio in December 2023?",
+      "expected_route": "keep",
+      "facts": [
+        "participation",
+        "ratio"
+      ],
+      "unanswerable_part": null,
+      "review_note": "2.4 percentage points."
+    },
+    {
+      "id": "HV39",
+      "category": "simple_and",
+      "selection": [
+        "S",
+        "O"
+      ],
+      "question": "Which two land-cover codes correspond to forest and cropland in the Ilam classification?",
+      "expected_route": "keep",
+      "facts": [
+        "forest",
+        "cropland"
+      ],
+      "unanswerable_part": null
+    },
+    {
+      "id": "HV40",
+      "category": "simple_and",
+      "selection": [
+        "E",
+        "S"
+      ],
+      "question": "What does the Ilam report say about riverbank erosion and soil saturation as mechanisms of slope instability?",
+      "expected_route": "keep",
+      "facts": [
+        "water"
+      ],
+      "unanswerable_part": null
+    }
+  ]
+}
